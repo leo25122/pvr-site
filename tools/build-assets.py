@@ -44,6 +44,8 @@ JOBS = [
     ("drive-list",          L("drive_list"),       (0, 0, 1424, 364),      1516),     # cut above the LOG panel
     ("drive-detail",        L("drive_detail"),     (0, 0, 1264, 681),      1516),
     ("drive-question",      L("drive_question"),   (0, 0, 593, 290),       593),
+    # -- the question about the usage data (harness scenario HNEWS), without the numbers of the help --
+    ("usage-window",        L("usage_window"),     None,                   544),
     # -- Advanced analysis: the real window on the bench's signals --
     ("analysis-adv",        A("01_power_quality"),  (0, 0, 1464, 861),     1516),
     ("analysis-adv-step",   A("02_step_response"),  (0, 0, 1464, 861),     1184),
