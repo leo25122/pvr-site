@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
+</head>
+<body data-title-it="PVR FastCapture: un campione a ogni scan del PLC" data-title-en="PVR FastCapture: one sample at every PLC scan"
+      data-desc-it="FastCapture salva nel PLC un campione di ogni segnale a ogni scan, con il tempo della CPU a 0,1 µs. Per S7-1500 e S7-1200, con caricamento in RUN."
+      data-desc-en="FastCapture stores in the PLC one sample of every signal at every scan, with the CPU time to 0.1 µs. For S7-1500 and S7-1200, loaded in RUN.">
+
+<header class="top"></header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">PVR</a> / <b data-it>FastCapture</b><b data-en>FastCapture</b></p>
+      <h1 data-it>PVR FastCapture: ogni scan, con il tempo del PLC</h1>
+      <h1 data-en>PVR FastCapture: every scan, at the PLC's own time</h1>
+      <p class="lead" data-it>Una lettura di rete è una fotografia scattata quando la CPU trova il tempo di rispondere: decine di millisecondi l'una dall'altra, e gli scan in mezzo non li vede nessuno. FastCapture mette il campionamento dentro il PLC: un piccolo blocco salva un campione di ogni segnale ogni volta che viene eseguito, con il tempo esatto in cui il PLC l'ha preso, a 0,1 µs.</p>
+      <p class="lead" data-en>A network read is a snapshot taken whenever the CPU finds the time to answer: tens of milliseconds apart, and nobody sees the scans in between. FastCapture puts the sampling inside the PLC: a small block stores one sample of every signal each time it runs, with the exact time at which the PLC took it, to 0.1 µs.</p>
+    </div>
+  </section>
+
+<section class="sec" id="fastcapture">
+  <span id="ring"></span>
+  <div class="wrap">
+
+    <div class="split wide-l indent">
+      <div>
+        <h3 data-it>Si adatta a qualunque ciclo</h3>
+        <h3 data-en>It follows any cycle</h3>
+        <p style="color:var(--ink-2)" data-it>Ogni campione porta l'orologio del PLC a 0,1 µs. Nel PLC non si imposta nessun tempo di campionamento: il blocco si chiama dove servono i segnali e la registrazione segue il ciclo reale di chi lo chiama.</p>
+        <p style="color:var(--ink-2)" data-en>Every sample carries the PLC's clock to 0.1 µs. No sampling time is set in the PLC: the block is called where the signals are needed and the recording follows the real cycle of whatever calls it.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th><span data-it>Chiamato in</span><span data-en>Called in</span></th><th><span data-it>Cosa si vede</span><span data-en>What you see</span></th></tr></thead>
+            <tbody>
+              <tr><td><span data-it>un OB ciclico</span><span data-en>a cyclic interrupt OB</span></td><td><span data-it>ogni ciclo di quell'OB, con il jitter che ha davvero</span><span data-en>every cycle of that OB, with the jitter it really has</span></td></tr>
+              <tr><td>OB1</td><td><span data-it>ogni scan, corto o lungo: uno scan da 12 ms invece di 3 compare da 12 ms</span><span data-en>every scan, short or long: a 12 ms scan instead of 3 shows as 12 ms</span></td></tr>
+              <tr><td><span data-it>una vostra FC</span><span data-en>one of your FCs</span></td><td><span data-it>ogni volta che quella FC gira davvero; quando non viene eseguita non c'è campione, e il vuoto è l'informazione</span><span data-en>every time that FC really runs; when it is not executed there is no sample, and the gap is the information</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--ink-2)" data-it>Accanto ai segnali c'è un canale in più, <strong>Cycle_us</strong>: il tempo dal campione precedente. È il tempo di scan di quel blocco istante per istante, sullo stesso asse dei segnali.</p>
+        <p style="color:var(--ink-2)" data-en>Next to the signals there is one more channel, <strong>Cycle_us</strong>: the time since the previous sample. It is the scan time of that block moment by moment, on the same axis as the signals.</p>
+        <div class="editor" style="margin-top:26px">
+          <div class="bar" data-it>Nel programma del PLC</div><div class="bar" data-en>In the PLC program</div>
+          <div class="code"><span class="f">"FC_PVR_FastCaptureMap"</span>();<br><span class="f">"FC_PVR_FastCapture"</span>(Enable := <span class="n">TRUE</span>, MinGap_us := <span class="n">0</span>);</div>
+        </div>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>I tre blocchi li genera il programma e si caricano con la CPU in RUN: nessun tipo di dato utente, nessun caricamento completo. PVR trova il blocco da solo, anche con Enable ancora a FALSE, e parte quando Enable diventa TRUE.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>The program generates the three blocks and they load with the CPU in RUN: no user data type, no full download. PVR finds the block by itself, even while Enable is still FALSE, and starts when Enable goes TRUE.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>I nomi veri dei segnali arrivano dal programma: tasto destro sul nodo <b>PVR FastCapture</b> dell'albero → <em>Take the signal names from TIA</em>. PVR legge nel progetto aperto in TIA Portal che cosa è stato messo su ogni slot — in tutto il programma, in un blocco o in un file esportato — in SCL, LAD e FBD, e dà ai canali quel nome. Vince l'ultimo appoggio che il PLC esegue, nell'ordine di esecuzione (gli OB rete dopo rete, ogni FC e FB nel punto in cui è chiamato); uno slot scritto in più posti è segnalato, con il percorso di chiamata.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>The real names of the signals come from the program: right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PVR reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>Le finestre di dettaglio Live tengono <strong>ogni campione</strong> di un canale FastCapture all'istante del PLC, come il file registrato, fin da quando il canale è aggiunto — non da quando la finestra si apre — per quanto la memoria dei grafici permette (512 MB predefiniti). Un passo di 0,75 ms nel PLC è un punto ogni 0,75 ms, a qualunque ingrandimento. Le corsie della vista Chart mostrano, per ogni slot (fino a 50 al secondo), il campione <strong>più basso e il più alto</strong> ai loro istanti: un impulso di un solo campione si vede, come nel file, e ogni punto della corsia è un campione preso dal PLC.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every slot (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-it>Una <strong>formula</strong> su un canale FastCapture è calcolata a ogni passo anche a schermo: corsia, finestra di dettaglio e valore in lista seguono il passo del PLC, con la stessa regola del file (anche una formula con un canale di rete, o una formula di formula).</p>
+        <p style="color:var(--ink-2);margin-top:14px" data-en>A <strong>formula</strong> on a FastCapture channel is computed at every step on screen too: its lane, its detail window and its value in the list follow the PLC's step, with the file's own rule (a formula with a network channel too, or a formula of a formula).</p>
+      </div>
+      <div>
+        <figure class="schema">
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
+  <title data-it>Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms</title>
+  <title data-en>Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms</title>
+  <rect x="96" y="22" width="604" height="268" fill="#fff"/>
+  <line x1="96.0" y1="22" x2="96.0" y2="290" stroke="#eef1f5"/>
+  <line x1="164.6" y1="22" x2="164.6" y2="290" stroke="#eef1f5"/>
+  <line x1="233.3" y1="22" x2="233.3" y2="290" stroke="#eef1f5"/>
+  <line x1="301.9" y1="22" x2="301.9" y2="290" stroke="#eef1f5"/>
+  <line x1="370.5" y1="22" x2="370.5" y2="290" stroke="#eef1f5"/>
+  <line x1="439.2" y1="22" x2="439.2" y2="290" stroke="#eef1f5"/>
+  <line x1="507.8" y1="22" x2="507.8" y2="290" stroke="#eef1f5"/>
+  <line x1="576.5" y1="22" x2="576.5" y2="290" stroke="#eef1f5"/>
+  <line x1="645.1" y1="22" x2="645.1" y2="290" stroke="#eef1f5"/>
+  <g fill="#3d4b5c" font-weight="700">
+    <text x="8" y="47">OB1</text>
+    <text x="8" y="91" data-it>FastCapture</text><text x="8" y="91" data-en>FastCapture</text>
+    <text x="8" y="127" data-it>Lettura rete</text><text x="8" y="127" data-en>Network read</text>
+    <text x="8" y="176">Cycle_us</text>
+  </g>
+  <rect x="96.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="116.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="140.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="161.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="188.7" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="209.2" y="32" width="82.4" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="291.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="312.2" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="329.4" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="350.0" y="32" width="48.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="398.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="418.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="442.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="463.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="490.7" y="32" width="61.8" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="552.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="573.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="593.6" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="610.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="631.4" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="658.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="679.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <text x="250.4" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">12 ms</text>
+  <text x="521.5" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">9 ms</text>
+  <line x1="96" y1="86" x2="700" y2="86" stroke="#c9d6e4"/>
+  <circle cx="96.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="116.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="140.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="161.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="188.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="209.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="291.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="312.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="329.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="350.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="398.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="418.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="442.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="463.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="490.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="552.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="573.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="593.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="610.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="631.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="658.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="679.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <line x1="96" y1="122" x2="700" y2="122" stroke="#e3e8ee"/>
+  <circle cx="137.2" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="411.7" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="686.3" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <line x1="96" y1="270.0" x2="700" y2="270.0" stroke="#b8c3cf"/>
+  <line x1="96" y1="227.1" x2="700" y2="227.1" stroke="#eef1f5"/>
+  <text x="90" y="231.1" text-anchor="end" fill="#6a7684">5 ms</text>
+  <line x1="96" y1="184.3" x2="700" y2="184.3" stroke="#eef1f5"/>
+  <text x="90" y="188.3" text-anchor="end" fill="#6a7684">10 ms</text>
+  <path d="M116.6,244.3 L140.6,244.3 L140.6,240.0 L161.2,240.0 L161.2,244.3 L188.7,244.3 L188.7,235.7 L209.2,235.7 L209.2,244.3 L291.6,244.3 L291.6,167.1 L312.2,167.1 L312.2,244.3 L329.4,244.3 L329.4,248.6 L350.0,248.6 L350.0,244.3 L398.0,244.3 L398.0,210.0 L418.6,210.0 L418.6,244.3 L442.6,244.3 L442.6,240.0 L463.2,240.0 L463.2,244.3 L490.7,244.3 L490.7,235.7 L552.4,235.7 L552.4,192.9 L573.0,192.9 L573.0,244.3 L593.6,244.3 L593.6,244.3 L610.8,244.3 L610.8,248.6 L631.4,248.6 L631.4,244.3 L658.8,244.3 L658.8,235.7 L679.4,235.7 L679.4,244.3 L700.0,244.3" fill="none" stroke="#0b5c52" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="291.6" y1="161.1" x2="321.6" y2="147.1" stroke="#071f3c"/>
+  <text x="325.6" y="150.1" fill="#071f3c" font-weight="700" data-it>lo scan lungo, con il suo tempo esatto</text>
+  <text x="325.6" y="150.1" fill="#071f3c" font-weight="700" data-en>the long scan, at its exact time</text>
+  <g fill="#6a7684">
+    <text x="96.0" y="306" text-anchor="middle">0 ms</text>
+    <text x="233.3" y="306" text-anchor="middle">20 ms</text>
+    <text x="370.5" y="306" text-anchor="middle">40 ms</text>
+    <text x="507.8" y="306" text-anchor="middle">60 ms</text>
+    <text x="645.1" y="306" text-anchor="middle">80 ms</text>
+  </g>
+  <rect x="96" y="22" width="604" height="268" fill="none" stroke="#b8c3cf"/>
+  <circle cx="102" cy="322" r="3.2" fill="#1e6fc7"/><text x="110" y="326" fill="#0f1b2b" data-it>campione nel PLC, con il suo tempo</text><text x="110" y="326" fill="#0f1b2b" data-en>sample in the PLC, with its time</text>
+  <circle cx="372" cy="322" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/><text x="381" y="326" fill="#0f1b2b" data-it>quello che vede una lettura di rete</text><text x="381" y="326" fill="#0f1b2b" data-en>what a network read sees</text>
+</svg>
+          <figcaption>
+            <span data-it>Schema: scan di OB1 di durata diversa. FastCapture ha un campione a ogni scan, ognuno al suo tempo; una lettura di rete ogni 40 ms ne vede uno ogni tanto e non sa quale.</span>
+            <span data-en>Schematic: OB1 scans of different lengths. FastCapture has one sample per scan, each at its own time; a network read every 40 ms sees one now and then and cannot tell which.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="indent" style="margin-top:64px" data-it>Dove fa la differenza</h3>
+    <h3 class="indent" style="margin-top:64px" data-en>Where it makes the difference</h3>
+    <ul class="checks indent cols" style="margin-top:22px" data-it>
+      <li><h3>Il comando arrivato tardi</h3><p>Una valvola, un bloccaggio, un taglio che ogni tanto avviene in ritardo: con Cycle_us accanto al comando si vede se in quel momento si è allungato lo scan del PLC o se il ritardo è fuori.</p></li>
+      <li><h3>Il tempo di ciclo, scan per scan</h3><p>Non solo il minimo e il massimo che TIA mostra online: ogni singolo scan, insieme a quello che facevano i segnali in quel momento.</p></li>
+      <li><h3>Un passo di una sequenza</h3><p>Chiamato nella FC di un passo: ogni esecuzione di quella FC, quanto è durata e quando ha smesso di essere chiamata.</p></li>
+      <li><h3>I picchi tra due letture</h3><p>Un picco di pressione o di coppia di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture lo ha, con il suo valore e il suo tempo.</p></li>
+      <li><h3>L'OB ciclico che salta il periodo</h3><p>In un OB a 2 ms, Cycle_us mostra ogni superamento e il jitter mentre il resto del programma gira, senza fermare nulla.</p></li>
+      <li><h3>Segnali dello stesso scan</h3><p>I valori salvati nella stessa chiamata sono coerenti tra loro: confrontando un encoder con un'uscita a camme si confronta quello che il PLC ha visto in quello scan.</p></li>
+    </ul>
+    <ul class="checks indent cols" style="margin-top:22px" data-en>
+      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
+      <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
+      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
+      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
+      <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
+      <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
+    </ul>
+
+    <div class="split wide-r indent" style="margin-top:56px">
+      <figure>
+        <div class="win flat" style="max-width:460px">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR FastCapture</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async" data-zoom="assets/img/dialog-fastcapture.webp" alt="PVR FastCapture export dialog: PLC time on every sample, the cycle expected, signals per data type, buffer depth, the PLC memory and how many KB a second PVR reads." data-alt-it="Finestra di esportazione di PVR FastCapture: ora del PLC su ogni campione, ciclo previsto, segnali per tipo di dato, profondità del buffer, memoria del PLC e quanti KB al secondo legge PVR.">
+        </div>
+        <figcaption><span data-it>Prima di generare i blocchi: quanti DB servono, memoria nel PLC, secondi di interruzione coperti e quanti KB al secondo dovrà leggere PVR.</span><span data-en>Before the blocks are generated: how many DBs are needed, PLC memory, seconds of interruption covered and how many KB a second PVR will read.</span></figcaption>
+      </figure>
+      <div>
+        <h3 data-it>Garantito, e misurato</h3>
+        <h3 data-en>Guaranteed, and measured</h3>
+        <p style="color:var(--ink-2)" data-it>Nel dialogo si sceglie quanti secondi di interruzione della lettura il buffer deve coprire: il programma calcola i blocchi necessari e, se non basta un DB da 64 KB, distribuisce il buffer su più DB (fino a 8), tutti generati insieme. In funzione PVR confronta quello che il PLC produce con quello che il collegamento porta davvero e con le pause tra le letture, e dice <strong>«garantito»</strong> oppure perché no, prima che si perda un campione.</p>
+        <p style="color:var(--ink-2)" data-en>In the dialog you choose how many seconds of interruption of the reading the buffer must cover: the program works out the blocks needed and, when one 64 KB DB is not enough, spreads the buffer over several DBs (up to 8), all generated together. While running, PVR compares what the PLC produces with what the link really carries and with the gaps between reads, and says <strong>“guaranteed”</strong> or why not, before a single sample is lost.</p>
+        <p style="color:var(--ink-2)" data-it>Il blocco misura sé stesso a ogni chiamata e scrive nel proprio DB quanto costa: tempo di esecuzione, quota di CPU, campioni e byte al secondo. Si leggono online in TIA e PVR li mostra accanto al proprio traffico e, se la CPU risponde via SNMP, al traffico totale della porta del PLC con la quota di PVR. Sono mostrati, mai registrati. Un campione perso viene comunque contato e dichiarato: un buco non diventa mai un valore fermo.</p>
+        <p style="color:var(--ink-2)" data-en>The block measures itself on every call and writes what it costs into its own DB: run time, CPU share, samples and bytes a second. You read them online in TIA, and PVR shows them next to its own traffic and, if the CPU answers SNMP, next to the whole traffic of the PLC port with PVR's share. They are shown, never recorded. A lost sample is still counted and stated: a hole never turns into a value that stands still.</p>
+        <figure style="margin-top:22px">
+<pre class="log" data-it><span class="t">[08:49:36.972]</span>  <span class="k">[HS]</span> FastCapture: 14 segnali × 3000 slot, 26 B/campione, 90.202 B in 3 DB. Ogni campione porta il tempo del PLC (100 ns): segue l'OB o la FC che lo chiama.
+<span class="t">[08:49:36.986]</span>  <span class="k">[HS]</span> Buffer FastCapture in 3 DB: DB_PVR_FastCapture = DB180, DB_PVR_FastCapture_B2 = DB700, DB_PVR_FastCapture_B3 = DB701.
+<span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture è garantito: collegamento usato all'1 %, buffer di 3,0 s contro una pausa massima di 254 ms tra due letture. …</pre>
+<pre class="log" data-en><span class="t">[08:49:36.972]</span>  <span class="k">[HS]</span> FastCapture: 14 signals × 3000 slots, 26 B/sample, 90,202 B in 3 data block(s). Every sample carries the PLC's own time (100 ns): it follows whatever OB or FC calls it.
+<span class="t">[08:49:36.986]</span>  <span class="k">[HS]</span> FastCapture buffer in 3 data blocks: DB_PVR_FastCapture = DB180, DB_PVR_FastCapture_B2 = DB700, DB_PVR_FastCapture_B3 = DB701.
+<span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture is guaranteed: link 1 % used, buffer 3.0 s against a longest gap of 254 ms. …</pre>
+          <figcaption><span data-it>Estratto del registro dell'applicazione (tradotto per il sito).</span><span data-en>An extract of the application log.</span></figcaption>
+        </figure>
+        <p style="color:var(--ink-2)" data-it>Requisiti: S7-1500 (firmware 2.5 o successivo) o S7-1200 (firmware 4.2 o successivo), DB non ottimizzati, PUT/GET abilitato. Fino a 100 segnali per blocco. Il tempo è quello in cui il blocco viene eseguito: un ingresso aggiornato dal bus ogni millisecondo resta vecchio quanto il suo ultimo aggiornamento. I blocchi generati da versioni precedenti continuano a funzionare.</p>
+        <p style="color:var(--ink-2)" data-en>Requirements: S7-1500 (firmware 2.5 or later) or S7-1200 (firmware 4.2 or later), non-optimised DBs, PUT/GET enabled. Up to 100 signals per block. The time is when the block runs: an input updated by the bus every millisecond is as old as its last update. Blocks generated by earlier versions keep working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer></footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

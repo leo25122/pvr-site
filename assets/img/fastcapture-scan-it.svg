@@ -1,0 +1,90 @@
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
+  <title>Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms</title>
+  
+  <rect x="96" y="22" width="604" height="268" fill="#fff"/>
+  <line x1="96.0" y1="22" x2="96.0" y2="290" stroke="#eef1f5"/>
+  <line x1="164.6" y1="22" x2="164.6" y2="290" stroke="#eef1f5"/>
+  <line x1="233.3" y1="22" x2="233.3" y2="290" stroke="#eef1f5"/>
+  <line x1="301.9" y1="22" x2="301.9" y2="290" stroke="#eef1f5"/>
+  <line x1="370.5" y1="22" x2="370.5" y2="290" stroke="#eef1f5"/>
+  <line x1="439.2" y1="22" x2="439.2" y2="290" stroke="#eef1f5"/>
+  <line x1="507.8" y1="22" x2="507.8" y2="290" stroke="#eef1f5"/>
+  <line x1="576.5" y1="22" x2="576.5" y2="290" stroke="#eef1f5"/>
+  <line x1="645.1" y1="22" x2="645.1" y2="290" stroke="#eef1f5"/>
+  <g fill="#3d4b5c" font-weight="700">
+    <text x="8" y="47">OB1</text>
+    <text x="8" y="91">FastCapture</text>
+    <text x="8" y="127">Lettura rete</text>
+    <text x="8" y="176">Cycle_us</text>
+  </g>
+  <rect x="96.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="116.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="140.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="161.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="188.7" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="209.2" y="32" width="82.4" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="291.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="312.2" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="329.4" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="350.0" y="32" width="48.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="398.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="418.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="442.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="463.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="490.7" y="32" width="61.8" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="552.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="573.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="593.6" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="610.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="631.4" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="658.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="679.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <text x="250.4" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">12 ms</text>
+  <text x="521.5" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">9 ms</text>
+  <line x1="96" y1="86" x2="700" y2="86" stroke="#c9d6e4"/>
+  <circle cx="96.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="116.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="140.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="161.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="188.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="209.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="291.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="312.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="329.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="350.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="398.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="418.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="442.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="463.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="490.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="552.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="573.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="593.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="610.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="631.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="658.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="679.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <line x1="96" y1="122" x2="700" y2="122" stroke="#e3e8ee"/>
+  <circle cx="137.2" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="411.7" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="686.3" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <line x1="96" y1="270.0" x2="700" y2="270.0" stroke="#b8c3cf"/>
+  <line x1="96" y1="227.1" x2="700" y2="227.1" stroke="#eef1f5"/>
+  <text x="90" y="231.1" text-anchor="end" fill="#6a7684">5 ms</text>
+  <line x1="96" y1="184.3" x2="700" y2="184.3" stroke="#eef1f5"/>
+  <text x="90" y="188.3" text-anchor="end" fill="#6a7684">10 ms</text>
+  <path d="M116.6,244.3 L140.6,244.3 L140.6,240.0 L161.2,240.0 L161.2,244.3 L188.7,244.3 L188.7,235.7 L209.2,235.7 L209.2,244.3 L291.6,244.3 L291.6,167.1 L312.2,167.1 L312.2,244.3 L329.4,244.3 L329.4,248.6 L350.0,248.6 L350.0,244.3 L398.0,244.3 L398.0,210.0 L418.6,210.0 L418.6,244.3 L442.6,244.3 L442.6,240.0 L463.2,240.0 L463.2,244.3 L490.7,244.3 L490.7,235.7 L552.4,235.7 L552.4,192.9 L573.0,192.9 L573.0,244.3 L593.6,244.3 L593.6,244.3 L610.8,244.3 L610.8,248.6 L631.4,248.6 L631.4,244.3 L658.8,244.3 L658.8,235.7 L679.4,235.7 L679.4,244.3 L700.0,244.3" fill="none" stroke="#0b5c52" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="291.6" y1="161.1" x2="321.6" y2="147.1" stroke="#071f3c"/>
+  <text x="325.6" y="150.1" fill="#071f3c" font-weight="700">lo scan lungo, con il suo tempo esatto</text>
+  
+  <g fill="#6a7684">
+    <text x="96.0" y="306" text-anchor="middle">0 ms</text>
+    <text x="233.3" y="306" text-anchor="middle">20 ms</text>
+    <text x="370.5" y="306" text-anchor="middle">40 ms</text>
+    <text x="507.8" y="306" text-anchor="middle">60 ms</text>
+    <text x="645.1" y="306" text-anchor="middle">80 ms</text>
+  </g>
+  <rect x="96" y="22" width="604" height="268" fill="none" stroke="#b8c3cf"/>
+  <circle cx="102" cy="322" r="3.2" fill="#1e6fc7"/><text x="110" y="326" fill="#0f1b2b">campione nel PLC, con il suo tempo</text>
+  <circle cx="372" cy="322" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/><text x="381" y="326" fill="#0f1b2b">quello che vede una lettura di rete</text>
+</svg>

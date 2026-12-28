@@ -14,41 +14,16 @@
       data-desc-it="Domande frequenti su licenza, requisiti, installazione, attivazione, uso e supporto di PVR."
       data-desc-en="Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.">
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.1</small></a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="scada.html">SCADA</a>
-      <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
-      <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
-      <a href="faq.html" class="here">FAQ</a>
-    </nav>
-    <div class="tools">
-      <div class="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="btn btn-sm" href="index.html#download"><span data-it>Scarica</span><span data-en>Download</span></a>
-      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
-    </div>
-  </div>
-  <div class="menu">
-    <a href="index.html">Home</a>
-    <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a>
-    <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a>
-    <a href="faq.html">FAQ</a>
-    <a href="index.html#download" data-it>Scarica</a><a href="index.html#download" data-en>Download</a>
-  </div>
-</header>
+<header class="top"></header>
 
 <main>
   <section class="doc-head">
     <div class="wrap">
     <p class="crumb"><a href="index.html">PVR</a> / <b data-it>FAQ</b><b data-en>FAQ</b></p>
-      <h1 data-it>Licenza, requisiti e procedure</h1>
-      <h1 data-en>Licensing, requirements and procedures</h1>
-      <p class="lead" data-it>Risposte pratiche per preparare il PC, richiedere e attivare una licenza e risolvere i problemi più comuni. Le domande generali sono nella <a href="index.html#faq">pagina principale</a>.</p>
-      <p class="lead" data-en>Practical answers for preparing the PC, requesting and activating a licence and solving the most common problems. The general questions are on the <a href="index.html#faq">main page</a>.</p>
+      <h1 data-it>Domande frequenti</h1>
+      <h1 data-en>Frequently asked questions</h1>
+      <p class="lead" data-it>Risposte pratiche per preparare il PC, richiedere e attivare una licenza e risolvere i problemi più comuni.</p>
+      <p class="lead" data-en>Practical answers for preparing the PC, requesting and activating a licence and solving the most common problems.</p>
     </div>
   </section>
 
@@ -58,6 +33,7 @@
         <aside class="toc">
           <h4 data-it>Indice delle domande</h4><h4 data-en>Question index</h4>
           <ol>
+            <li><a href="#faq"><span data-it>Domande generali</span><span data-en>General questions</span></a></li>
             <li><a href="#gruppo-a"><span data-it>Prima di acquistare</span><span data-en>Before you buy</span></a></li>
             <li><a href="#gruppo-b"><span data-it>Richiesta della licenza</span><span data-en>Requesting a licence</span></a></li>
             <li><a href="#gruppo-c"><span data-it>Attivazione</span><span data-en>Activation</span></a></li>
@@ -72,12 +48,102 @@
         </aside>
 
         <div>
+          <article class="doc-sec" id="faq">
+            <h2><span data-it>Domande generali</span><span data-en>General questions</span></h2>
+            <div class="faq">
+      <details id="faq-sola-lettura">
+        <summary><span data-it>Interferisce con il PLC in produzione?</span><span data-en>Does it interfere with a PLC in production?</span></summary>
+        <div class="a">
+          <span data-it>No. Legge soltanto: non scrive variabili, non modifica il programma e non cambia lo stato della CPU. Il numero di richieste contemporanee è limitato e durante la registrazione viene mostrato quanto del collegamento viene usato; su una rete condivisa l'HMI ha la precedenza.</span>
+          <span data-en>No. It only reads: it does not write variables, change the program or change the CPU state. The number of simultaneous requests is limited, and while recording the program shows how much of the connection it is using; on a shared network the HMI has priority.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Arriva a 1 ms?</span><span data-en>Can it reach 1 ms?</span></summary>
+        <div class="a">
+          <span data-it>Dipende dalla CPU, dal numero di canali e dalla rete; l'applicazione non è il fattore limitante. Se la CPU risponde in tempo, 1 ms si mantiene; altrimenti il programma misura il periodo reale e propone l'intervallo raggiungibile. Per avere ogni campione garantito, il campionamento si sposta nella CPU con <a href="fastcapture.html">PVR FastCapture</a>.</span>
+          <span data-en>It depends on the CPU, the number of channels and the network; the application is not the limiting factor. If the CPU answers in time, 1 ms is held; otherwise the program measures the real period and suggests the interval that can be reached. For every sample guaranteed, sampling moves into the CPU with <a href="fastcapture.html">PVR FastCapture</a>.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Posso vedere ogni scan di OB1, o ogni esecuzione di una mia FC?</span><span data-en>Can I see every OB1 scan, or every execution of one of my FCs?</span></summary>
+        <div class="a">
+          <span data-it>Sì, con PVR FastCapture: si richiama il suo blocco in OB1 o dentro la FC, e ogni esecuzione diventa un campione con il tempo esatto del PLC. Il canale Cycle_us mostra quanto è durato ogni scan. Il limite è quanto il collegamento riesce a leggere: il programma lo calcola prima e lo controlla durante la registrazione.</span>
+          <span data-en>Yes, with PVR FastCapture: its block is called in OB1 or inside the FC, and every execution becomes a sample at the PLC's exact time. The Cycle_us channel shows how long each scan lasted. The limit is how much the link can read: the program works it out beforehand and checks it during the recording.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>E senza caricare blocchi nel PLC?</span><span data-en>And without loading blocks into the PLC?</span></summary>
+        <div class="a">
+          <span data-it>La lettura di rete funziona senza nulla nel PLC ed è adatta ai segnali che cambiano in decine di millisecondi o più. Non può vedere ogni scan: la CPU risponde quando ha tempo, tra due letture passano molti scan e il tempo di ogni valore è quello di arrivo della risposta. Per vedere ogni scan deve annotarlo il PLC stesso, ed è quello che fa FastCapture.</span>
+          <span data-en>Network reading works with nothing in the PLC and suits signals that change over tens of milliseconds or more. It cannot see every scan: the CPU answers when it has time, many scans pass between two reads and each value's time is when the answer arrived. To see every scan the PLC itself has to note it down, which is what FastCapture does.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Funziona con i blocchi ad accesso ottimizzato?</span><span data-en>Does it work with optimised-access blocks?</span></summary>
+        <div class="a">
+          <span data-it>Sì, con OPC UA o S7comm-Plus, che leggono per nome. Con PUT/GET no, perché questi blocchi non hanno indirizzi assoluti; in quel caso il programma lo segnala invece di restituire zeri.</span>
+          <span data-en>Yes, with OPC UA or S7comm-Plus, which read by name. Not with PUT/GET, because these blocks have no absolute addresses; in that case the program reports it instead of returning zeros.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Serve il progetto TIA?</span><span data-en>Do I need the TIA project?</span></summary>
+        <div class="a">
+          <span data-it>No. Aiuta ad avere i nomi dei segnali, ma su S7-1200/1500 l'elenco e la struttura dei blocchi si leggono dalla CPU. Su S7-300/400 si possono usare la tabella dei simboli della CPU, una tabella dei tag o le sorgenti dei blocchi.</span>
+          <span data-en>No. It helps to get the signal names, but on S7-1200/1500 the block list and structure are read from the CPU. On S7-300/400 you can use the CPU's symbol table, a tag table or the block sources.</span>
+        </div>
+      </details>
+      <details id="faq-free">
+        <summary><span data-it>Cosa posso fare senza licenza?</span><span data-en>What can I do without a licence?</span></summary>
+        <div class="a">
+          <span data-it>Aprire e analizzare le registrazioni, un file alla volta, con grafici, marker, ΔT, frequenza e statistiche. Sono funzioni PRO: acquisizione e registrazione, segnali calcolati, esportazioni (CSV, immagine, appunti), finestre di analisi separate, più file aperti insieme e dashboard web. L'attivazione non richiede internet; se la licenza scade durante una registrazione, questa non si interrompe e il file resta completo.</span>
+          <span data-en>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
+        </div>
+      </details>
+      <details id="faq-scada">
+        <summary><span data-it>Che differenza c'è tra PVR e PVR SCADA Server?</span><span data-en>What is the difference between PVR and PVR SCADA Server?</span></summary>
+        <div class="a">
+          <span data-it>PVR è il registratore e analizzatore: campiona fino a 1 ms (ogni scan con PVR FastCapture) quando c'è un guasto da capire, e gira come applicazione sul PC del tecnico. PVR SCADA Server è il servizio sempre acceso che legge i PLC tutto l'anno da 50 ms in su, tiene lo storico, gli allarmi e le pagine di impianto per i browser, e può scrivere nel PLC con le protezioni. Sono due prodotti nello stesso setup; lo storico del server si esporta come registrazione .drug che PVR apre. <a href="scada.html">La pagina del server</a>.</span>
+          <span data-en>PVR is the recorder and analyser: it samples down to 1 ms (every scan with PVR FastCapture) when a fault has to be understood, and runs as an application on the engineer's PC. PVR SCADA Server is the always-on service that reads the PLCs all year from 50 ms up, keeps the history, the alarms and the plant pages for the browsers, and can write to the PLC with protections. They are two products in one setup; the server's history exports as a .drug recording that PVR opens. <a href="scada.html">The server's page</a>.</span>
+        </div>
+      </details>
+      <details id="faq-internet">
+        <summary><span data-it>Serve internet?</span><span data-en>Does it need internet?</span></summary>
+        <div class="a">
+          <span data-it>No, né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale senza inviare dati d'impianto. Non ci sono servizi cloud né accessi remoti dall'esterno della rete di impianto.</span>
+          <span data-en>No, neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data. There are no cloud services and no remote access from outside the plant network.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Che file produce e come si leggono?</span><span data-en>What files does it produce and how are they read?</span></summary>
+        <div class="a">
+          <span data-it>Un formato binario proprietario e cifrato (.drug), compatto già mentre registra e organizzato in una cartella per giorno. Da qui si esportano in CSV i canali e gli intervalli necessari. Il programma legge anche file CSV e TXT di altri strumenti.</span>
+          <span data-en>A proprietary, encrypted binary format (.drug), compact while it records and organised in one folder per day. From there you export the channels and time spans you need as CSV. The program also reads CSV and TXT files from other tools.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Posso lasciarlo registrare tutta la notte?</span><span data-en>Can I leave it recording all night?</span></summary>
+        <div class="a">
+          <span data-it>Sì. I file ruotano per dimensione; i più vecchi vengono eliminati secondo il periodo di conservazione impostato, senza toccare la registrazione in corso. Ogni riga resta anche sul PC finché non è nel file: se la scrittura si interrompe viene segnalato, e non si perdono righe.</span>
+          <span data-en>Yes. Files rotate by size; the oldest are deleted according to the retention period you set, without touching the recording in progress. Every row is also kept on the PC until it is in the file: if writing stops, this is reported and no rows are lost.</span>
+        </div>
+      </details>
+      <details>
+        <summary><span data-it>Su che PC lo installo?</span><span data-en>What PC do I install it on?</span></summary>
+        <div class="a">
+          <span data-it>Windows 10 o 11 a 64 bit, con accesso IP alla CPU sulla porta 102. L'installazione include il runtime necessario. Va bene anche un PC portatile. Per Windows 7 SP1, a 32 o 64 bit, c'è un setup a parte con le stesse funzioni.</span>
+          <span data-en>64-bit Windows 10 or 11 with IP access to the CPU on port 102. The installer includes the required runtime. A laptop is fine. For Windows 7 SP1, 32 or 64-bit, there is a separate setup with the same functions.</span>
+        </div>
+      </details>
+            </div>
+          </article>
+
           <article class="doc-sec" id="gruppo-a">
             <h2><span data-it>A. Prima di acquistare</span><span data-en>A. Before you buy</span></h2>
             <div class="faq">
               <details id="a-sola-lettura">
                 <summary><span data-it>Il programma scrive nel PLC? Cosa si può fare con la versione Free?</span><span data-en>Does the program write to the PLC? What can I do with the Free version?</span></summary>
-                <div class="a"><span data-it>Le risposte sulla <a href="index.html#faq-sola-lettura">sola lettura</a> e sulle funzioni <a href="index.html#faq-free">Free e PRO</a> sono nelle domande generali della pagina principale.</span><span data-en>The answers about <a href="index.html#faq-sola-lettura">read-only operation</a> and the <a href="index.html#faq-free">Free and PRO features</a> are in the general questions on the main page.</span></div>
+                <div class="a"><span data-it>Le risposte sulla <a href="#faq-sola-lettura">sola lettura</a> e sulle funzioni <a href="#faq-free">Free e PRO</a> sono nelle domande generali, qui sopra.</span><span data-en>The answers about <a href="#faq-sola-lettura">read-only operation</a> and the <a href="#faq-free">Free and PRO features</a> are in the general questions above.</span></div>
               </details>
               <details id="a-connessioni">
                 <summary><span data-it>Quali collegamenti sono supportati e cosa va abilitato sulla CPU?</span><span data-en>Which connections are supported and what must be enabled on the CPU?</span></summary>
@@ -115,7 +181,7 @@
               </details>
               <details id="a-dati">
                 <summary><span data-it>Quali dati escono dal PC?</span><span data-en>What data leaves the PC?</span></summary>
-                <div class="a"><span data-it>I valori del PLC, i nomi dei segnali e i file di registrazione restano sul PC e non vengono caricati su servizi cloud. L'attivazione non richiede internet. Se una connessione è disponibile, il controllo dello stato della licenza invia solo il seriale della licenza e il codice macchina, nessun dato d'impianto. Per l'uso senza internet vedi anche la <a href="index.html#faq-internet">risposta generale</a>.</span><span data-en>PLC values, signal names and recording files stay on the PC and are not uploaded to cloud services. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. For use without internet, see also the <a href="index.html#faq-internet">general answer</a>.</span></div>
+                <div class="a"><span data-it>I valori del PLC, i nomi dei segnali e i file di registrazione restano sul PC e non vengono caricati su servizi cloud. L'attivazione non richiede internet. Se una connessione è disponibile, il controllo dello stato della licenza invia solo il seriale della licenza e il codice macchina, nessun dato d'impianto. Per l'uso senza internet vedi anche la <a href="#faq-internet">risposta generale</a>.</span><span data-en>PLC values, signal names and recording files stay on the PC and are not uploaded to cloud services. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. For use without internet, see also the <a href="#faq-internet">general answer</a>.</span></div>
               </details>
             </div>
           </article>
@@ -338,31 +404,13 @@
               </details>
             </div>
           </article>
-          <p><a class="btn-ghost" href="index.html#faq" data-it>← Torna alle domande generali</a><a class="btn-ghost" href="index.html#faq" data-en>← Back to the general questions</a></p>
         </div>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p style="margin-bottom:6px">
-      <a href="index.html">Home</a> ·
-      <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
-      <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a> ·
-      <a href="faq.html">FAQ</a> ·
-      <a href="whats-new.html" data-it>Novità</a><a href="whats-new.html" data-en>What's new</a> ·
-      <a href="https://github.com/leo25122/pvr-site">GitHub</a>
-    </p>
-    <p style="margin-bottom:6px"><a href="https://license.processvaluerecorder.com/support" data-it>Apri un ticket</a><a href="https://license.processvaluerecorder.com/support" data-en>Open a ticket</a> · <span data-it>Assistenza</span><span data-en>Support</span>: <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> · <span data-it>Informazioni e licenze</span><span data-en>Information and licences</span>: <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></p>
-    <div class="legal">
-      <p><span data-it>PVR · FAQ</span><span data-en>PVR · FAQ</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.</p>
-      <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG.</p>
-    </div>
-  </div>
-</footer>
+<footer><p><span data-it>PVR · FAQ</span><span data-en>PVR · FAQ</span> · © <span data-year>2026</span> Leonardo Dogariu</p></footer>
 
 <dialog class="lb" id="lightbox">
   <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>

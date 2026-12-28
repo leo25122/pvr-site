@@ -34,35 +34,64 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=c75855ba">
+<link rel="stylesheet" href="assets/css/site.css?v=253d4b7c">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Datasheet","item":"https://www.processvaluerecorder.com/datasheet.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
     <nav>
-      <a href="./">Home</a>
-      <a href="quickstart.html">Quick start</a>
-      <a href="datasheet.html" class="here">Datasheet</a>
-      <a href="datasheet-scada.html">SCADA datasheet</a>
-      <a href="faq.html">FAQ</a>
+      <details class="drop">
+        <summary><span>Product</span></summary>
+        <div>
+          <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
+          <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+      <details class="drop here">
+        <summary><span>Resources</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Quick start</b></a>
+          <a href="datasheet.html" class="here" aria-current="page"><b>PVR datasheet</b></a>
+          <a href="datasheet-scada.html"><b>Server datasheet</b></a>
+          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="whats-new.html"><b>What's new</b></a>
+        </div>
+      </details>
+      <a href="support.html">Support</a>
     </nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="Language">
         <a href="it/datasheet.html" hreflang="it" lang="it" data-lang="it">IT</a><span>/</span><a href="datasheet.html" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
       </div>
-      <a class="btn btn-sm" href="./#download"><span>Download</span></a>
+      <a class="btn btn-sm" href="download.html"><span>Download</span></a>
       <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
     </div>
   </div>
   <div class="menu">
-    <a href="./">Home</a>
+    <p>Product</p>
+    <a href="recording.html">Recording</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="connection.html">Connection and limits</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+    <p>Resources</p>
     <a href="quickstart.html">Quick start</a>
-    <a href="datasheet.html">Datasheet</a>
-    <a href="faq.html">FAQ</a>
-    <a href="./#download">Download</a>
+    <a href="datasheet.html" class="here" aria-current="page">PVR datasheet</a>
+    <a href="datasheet-scada.html">Server datasheet</a>
+    <a href="faq.html">Frequent questions</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="download.html">Download</a>
   </div>
 </header>
 
@@ -406,7 +435,7 @@
               <td>a channel computed from the others at every read, shown and recorded like them, also when added during a recording. At every row the recorded column is exactly what the same formula gives in the analysis; functions that need later samples stay in the analysis</td></tr>
           </table>
           <p style="margin-top:16px">
-            <a href="./#calcolati" class="btn-ghost">List of the 175 functions →</a>
+            <a href="analysis.html#calcolati" class="btn-ghost">List of the 175 functions →</a>
           </p>
         </article>
 
@@ -717,18 +746,57 @@
 
 <footer>
   <div class="wrap">
-    <p style="margin-bottom:6px">
-      <a href="./">Home</a> ·
-      <a href="quickstart.html">Quick start</a> ·
-      <a href="datasheet.html">Datasheet</a> ·
-      <a href="faq.html">FAQ</a> ·
-      <a href="whats-new.html">What's new</a> ·
-      <a href="https://github.com/leo25122/pvr-site">GitHub</a>
-    </p>
-    <p style="margin-bottom:6px"><a href="https://license.processvaluerecorder.com/support">Open a ticket</a> · <span>Support</span>: <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> · <span>Information and licences</span>: <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></p>
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
+        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Made by Leonardo Dogariu.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="recording.html">Recording</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Editions</a></li>
+          <li><a href="licence.html">Request a licence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="quickstart.html">Quick start</a></li>
+          <li><a href="datasheet.html">PVR datasheet</a></li>
+          <li><a href="datasheet-scada.html">Server datasheet</a></li>
+          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="whats-new.html">What's new</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
+          <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Information and licences</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><a href="https://license.processvaluerecorder.com/">Licence portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="download.html">Download and install</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site/issues">Report an issue</a></li>
+          <li><a href="EULA.txt">PVR EULA</a></li>
+          <li><a href="EULA_SCADA.txt">Server EULA</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · datasheet DS-PVR-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG.</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
     </div>
   </div>
 </footer>
@@ -739,6 +807,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="assets/js/site.js?v=90671c1a"></script>
+<script src="assets/js/site.js?v=144ecc4d"></script>
 </body>
 </html>

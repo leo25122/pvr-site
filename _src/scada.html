@@ -47,42 +47,7 @@
       data-desc-it="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser."
       data-desc-en="PVR SCADA Server reads S7 and OPC UA PLCs all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.">
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="scada.html" class="here">SCADA</a>
-      <a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a>
-      <a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a>
-      <a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a>
-      <a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a>
-      <a href="datasheet-scada.html" data-it>Scheda tecnica</a><a href="datasheet-scada.html" data-en>Datasheet</a>
-      <a href="faq.html#gruppo-s">FAQ</a>
-    </nav>
-    <div class="tools">
-      <div class="lang" role="group" aria-label="Lingua / Language">
-        <button type="button" data-lang-btn="it" aria-pressed="true">IT</button><span>/</span><button type="button" data-lang-btn="en" aria-pressed="false">EN</button>
-      </div>
-      <a class="btn btn-sm" href="index.html#download"><span data-it>Scarica</span><span data-en>Download</span></a>
-      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
-    </div>
-  </div>
-  <div class="menu">
-    <a href="index.html">Home</a>
-    <a href="#come" data-it>Come funziona</a><a href="#come" data-en>How it works</a>
-    <a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a>
-    <a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a>
-    <a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a>
-    <a href="#comandi" data-it>Comandi al PLC</a><a href="#comandi" data-en>Commands to the PLC</a>
-    <a href="#sicurezza" data-it>Utenti e sicurezza</a><a href="#sicurezza" data-en>Users and security</a>
-    <a href="#limiti" data-it>Cosa non fa</a><a href="#limiti" data-en>What it does not do</a>
-    <a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a>
-    <a href="index.html#download">Download</a>
-    <a href="datasheet-scada.html" data-it>Scheda tecnica</a><a href="datasheet-scada.html" data-en>Datasheet</a>
-    <a href="faq.html#gruppo-s">FAQ</a>
-  </div>
-</header>
+<header class="top"></header>
 
 <main id="top">
 
@@ -100,7 +65,7 @@
         <p class="lead" data-it>Un servizio di Windows legge i PLC tutto il giorno, scrive ogni cambiamento in uno storico che si ripara da solo, valuta gli allarmi e serve le pagine di impianto che il progettista disegna nel browser. Sui PC degli operatori non si installa nulla: si apre un indirizzo.</p>
         <p class="lead" data-en>A Windows service reads the PLCs all day, writes every change into a history that repairs itself, evaluates the alarms and serves the plant pages the designer draws in the browser. Nothing is installed on the operators' PCs: they open an address.</p>
         <div class="actions">
-          <a class="btn" href="index.html#download">
+          <a class="btn" href="download.html">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
             <span data-it>Scarica PVR 3.2.1</span><span data-en>Download PVR 3.2.1</span>
           </a>
@@ -145,6 +110,16 @@
       <li data-n="3"><b>3</b><span data-it>Trend incorporato nella pagina sugli ultimi dieci minuti, con i valori dal vivo che si aggiungono.</span><span data-en>Trend embedded in the page over the last ten minutes, with the live values being added.</span></li>
       <li data-n="4"><b>4</b><span data-it>Lista degli allarmi attivi con il pulsante di conferma, filtrata per priorità e gruppo.</span><span data-en>Active alarm list with the acknowledge button, filtered by priority and group.</span></li>
     </ol>
+    <ul class="onpage">
+      <li><a href="#come"><span data-it>Come funziona</span><span data-en>How it works</span></a></li>
+      <li><a href="#pagine"><span data-it>Pagine</span><span data-en>Pages</span></a></li>
+      <li><a href="#storico"><span data-it>Storico</span><span data-en>History</span></a></li>
+      <li><a href="#allarmi"><span data-it>Allarmi</span><span data-en>Alarms</span></a></li>
+      <li><a href="#comandi"><span data-it>Comandi al PLC</span><span data-en>Commands to the PLC</span></a></li>
+      <li><a href="#sicurezza"><span data-it>Utenti e sicurezza</span><span data-en>Users and security</span></a></li>
+      <li><a href="#limiti"><span data-it>Cosa non fa</span><span data-en>What it does not do</span></a></li>
+      <li><a href="#licenza"><span data-it>Licenza</span><span data-en>Licence</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -152,7 +127,6 @@
 <section class="sec" id="perche">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">01</span>
       <div>
         <h2 data-it>Dopo la messa in servizio l'impianto va seguito tutti i giorni</h2>
         <h2 data-en>After commissioning, the plant has to be watched every day</h2>
@@ -184,7 +158,6 @@
 <section class="sec alt" id="come">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">02</span>
       <div>
         <h2 data-it>Installi il servizio, scrivi i tag, disegni le pagine</h2>
         <h2 data-en>Install the service, enter the tags, draw the pages</h2>
@@ -239,7 +212,6 @@
 <section class="sec" id="pagine">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">03</span>
       <div>
         <h2 data-it>Ogni oggetto ha tutta la sua configurazione, e la spiega</h2>
         <h2 data-en>Every object carries its whole configuration, and explains it</h2>
@@ -302,7 +274,6 @@
 <section class="sec dark" id="storico">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">04</span>
       <div>
         <h2 data-it>Uno storico che non perde nulla e si ripara da solo</h2>
         <h2 data-en>A history that loses nothing and repairs itself</h2>
@@ -353,7 +324,6 @@
 <section class="sec" id="allarmi">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">05</span>
       <div>
         <h2 data-it>Allarmi che non fanno rumore per niente</h2>
         <h2 data-en>Alarms that make no noise for nothing</h2>
@@ -400,7 +370,6 @@
 <section class="sec alt" id="comandi">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">06</span>
       <div>
         <h2 data-it>Comandi al PLC solo dove il progettista li permette</h2>
         <h2 data-en>Commands to the PLC only where the designer allows them</h2>
@@ -429,7 +398,6 @@
 <section class="sec" id="sicurezza">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">07</span>
       <div>
         <h2 data-it>Si apre senza login. Le protezioni le accendi tu</h2>
         <h2 data-en>It opens without a sign-in. The protections are yours to switch on</h2>
@@ -492,7 +460,6 @@
 <section class="sec alt" id="lingue">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">08</span>
       <div>
         <h2 data-it>Nella lingua di chi lo usa, con l'aiuto dentro</h2>
         <h2 data-en>In the language of whoever uses it, with the help inside</h2>
@@ -523,7 +490,6 @@
 <section class="sec" id="insieme">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">09</span>
       <div>
         <h2 data-it>Con PVR: lo storico diventa una registrazione da analizzare</h2>
         <h2 data-en>With PVR: the history becomes a recording to analyse</h2>
@@ -550,7 +516,6 @@
 <section class="sec alt" id="limiti">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">10</span>
       <div>
         <h2 data-it>Cosa non fa</h2><h2 data-en>What it does not do</h2>
       </div>
@@ -582,7 +547,6 @@
 <section class="sec dark" id="licenza">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">11</span>
       <div>
         <h2 data-it>Trenta giorni con tutto, poi una licenza per server</h2>
         <h2 data-en>Thirty days with everything, then one licence per server</h2>
@@ -622,7 +586,6 @@
 <section class="sec" id="download">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">12</span>
       <div>
         <h2 data-it>Un setup per tutto</h2><h2 data-en>One setup for everything</h2>
       </div>
@@ -674,7 +637,6 @@
 <section class="sec alt" id="faq">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">13</span>
       <div>
         <h2 data-it>Domande frequenti</h2><h2 data-en>Frequently asked questions</h2>
       </div>
@@ -729,60 +691,7 @@
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-cols">
-      <div>
-        <a class="brand" href="index.html"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p data-it>Registratore e analizzatore di segnali per PLC S7, e il suo server sempre acceso.</p>
-        <p data-en>Signal recorder and analyser for S7 PLCs, and its always-on server.</p>
-      </div>
-      <div>
-        <h4 data-it>PVR SCADA Server</h4><h4 data-en>PVR SCADA Server</h4>
-        <ul>
-          <li><a href="#come" data-it>Come funziona</a><a href="#come" data-en>How it works</a></li>
-          <li><a href="#pagine" data-it>Pagine</a><a href="#pagine" data-en>Pages</a></li>
-          <li><a href="#storico" data-it>Storico</a><a href="#storico" data-en>History</a></li>
-          <li><a href="#allarmi" data-it>Allarmi</a><a href="#allarmi" data-en>Alarms</a></li>
-          <li><a href="#licenza" data-it>Licenza</a><a href="#licenza" data-en>Licence</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-it>Documentazione</h4><h4 data-en>Documentation</h4>
-        <ul>
-          <li><a href="datasheet-scada.html" data-it>Scheda tecnica del server</a><a href="datasheet-scada.html" data-en>Server datasheet</a></li>
-          <li><a href="datasheet.html" data-it>Scheda tecnica di PVR</a><a href="datasheet.html" data-en>PVR datasheet</a></li>
-          <li><a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="whats-new.html" data-it>Novità</a><a href="whats-new.html" data-en>What's new</a></li>
-          <li><a href="EULA_SCADA.txt">EULA</a> · <a href="THIRD-PARTY-NOTICES-SCADA.txt" data-it>terze parti</a><a href="THIRD-PARTY-NOTICES-SCADA.txt" data-en>third parties</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4 data-it>Contatti</h4><h4 data-en>Contact</h4>
-        <ul>
-          <li><a href="https://license.processvaluerecorder.com/support" data-it>Apri un ticket</a><a href="https://license.processvaluerecorder.com/support" data-en>Open a ticket</a></li>
-          <li><span class="what" data-it>Assistenza</span><span class="what" data-en>Support</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
-          <li><span class="what" data-it>Informazioni e licenze</span><span class="what" data-en>Information and licences</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
-          <li><a href="https://license.processvaluerecorder.com/" data-it>Portale licenze</a><a href="https://license.processvaluerecorder.com/" data-en>Licence portal</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Download</h4>
-        <ul>
-          <li><a href="https://github.com/leo25122/pvr-site/releases/latest" data-it>Ultima versione</a><a href="https://github.com/leo25122/pvr-site/releases/latest" data-en>Latest version</a></li>
-          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
-          <li><a href="https://github.com/leo25122/pvr-site/issues" data-it>Segnala un problema</a><a href="https://github.com/leo25122/pvr-site/issues" data-en>Report an issue</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p data-it>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
-      <p data-en>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
-    </div>
-  </div>
-</footer>
+<footer></footer>
 
 <dialog class="lb" id="lightbox">
   <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>

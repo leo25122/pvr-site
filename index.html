@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=c75855ba">
+<link rel="stylesheet" href="assets/css/site.css?v=253d4b7c">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -53,1011 +53,202 @@
   "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free edition; PRO features enabled by a licence file, activated without internet"}
 }
 </script>
+<script>(function(){var m={"perche":"recording.html","prodotto":"recording.html#prodotto","interfaccia":"recording.html#interfaccia","velocita":"recording.html#velocita","registrazione":"recording.html#registrazione","web":"recording.html#web","analisi":"analysis.html","analisi-avanzata":"analysis.html#analisi-avanzata","calcolati":"analysis.html#calcolati","collegamento":"connection.html","limiti":"connection.html#limiti","fastcapture":"fastcapture.html","ring":"fastcapture.html","scada":"scada.html","edizioni":"editions.html","licenza":"licence.html","download":"download.html","contatti":"support.html","faq":"faq.html#faq","faq-sola-lettura":"faq.html#faq-sola-lettura","faq-free":"faq.html#faq-free","faq-scada":"faq.html#faq-scada","faq-internet":"faq.html#faq-internet"},h=location.hash.slice(1);if(m.hasOwnProperty(h))location.replace(m[h])})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PVR","alternateName":["PVR – Process Value Recorder","Process Value Recorder"],"url":"https://www.processvaluerecorder.com/"}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./" class="here" aria-current="page"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
     <nav>
-      <a href="#prodotto">Product</a>
-      <a href="#analisi">Analysis</a>
-      <a href="#fastcapture">FastCapture</a>
-      <a href="scada.html">SCADA</a>
-      <a href="#edizioni">Editions</a>
-      <a href="quickstart.html">Quick start</a>
-      <a href="datasheet.html">Datasheet</a>
-      <a href="faq.html">FAQ</a>
-      <a href="#contatti">Contact</a>
+      <details class="drop">
+        <summary><span>Product</span></summary>
+        <div>
+          <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
+          <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+      <details class="drop">
+        <summary><span>Resources</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Quick start</b></a>
+          <a href="datasheet.html"><b>PVR datasheet</b></a>
+          <a href="datasheet-scada.html"><b>Server datasheet</b></a>
+          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="whats-new.html"><b>What's new</b></a>
+        </div>
+      </details>
+      <a href="support.html">Support</a>
     </nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="Language">
         <a href="it/" hreflang="it" lang="it" data-lang="it">IT</a><span>/</span><a href="./" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
       </div>
-      <a class="btn btn-sm" href="#download"><span>Download</span></a>
+      <a class="btn btn-sm" href="download.html"><span>Download</span></a>
       <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
     </div>
   </div>
   <div class="menu">
-    <a href="#prodotto">Product</a>
-    <a href="#velocita">Speed</a>
-    <a href="#analisi">Analysis</a>
-    <a href="#analisi-avanzata">Advanced analysis</a>
-    <a href="#calcolati">Computed signals</a>
-    <a href="#collegamento">Connection</a>
-      <a href="#fastcapture">FastCapture</a>
-    <a href="#scada">PVR SCADA Server</a>
-    <a href="#limiti">What it does not do</a>
-    <a href="#edizioni">Editions</a>
-    <a href="#download">Download</a>
+    <p>Product</p>
+    <a href="recording.html">Recording</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="connection.html">Connection and limits</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+    <p>Resources</p>
     <a href="quickstart.html">Quick start</a>
-    <a href="datasheet.html">Datasheet</a>
-    <a href="faq.html">FAQ</a>
-    <a href="#contatti">Contact</a>
+    <a href="datasheet.html">PVR datasheet</a>
+    <a href="datasheet-scada.html">Server datasheet</a>
+    <a href="faq.html">Frequent questions</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="download.html">Download</a>
   </div>
 </header>
 
 <main id="top">
 
 <!-- Opening -->
-<section class="hero">
+<section class="hero home">
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1>Less downtime, more production</h1>
-        <p class="tagline">PVR, the signal recorder for S7-300, 400, 1200 and 1500 PLCs</p>
+        <h1>What was the PLC doing before the stop?</h1>
       </div>
       <div>
-        <p class="lead">PVR connects to the CPU while the line is in production, reads the signals you select and saves them to disk with the exact time of each read. Acquisition runs in a process separate from the user interface, so using the window does not affect sampling times.</p>
+        <p class="lead">PVR records the signals of S7-300, 400, 1200 and 1500 PLCs while the line is in production and saves every value with the time it was read. When the machine stops, you open the recording and measure what changed, and when.</p>
         <div class="actions">
-          <a class="btn" href="#download">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-            <span>Download for Windows</span>
-          </a>
+          <a class="btn" href="download.html"><span>Download for Windows</span></a>
           <a class="btn-line" href="quickstart.html"><span>Quick start</span></a>
         </div>
-        <p class="req">Windows 10 and 11, 64-bit · no runtime to install · works without internet</p>
+        <p class="req">For 64-bit Windows 10 and 11. Works without internet.</p>
       </div>
     </div>
     <div class="ruler" aria-hidden="true"></div>
     <figure class="hero-shot">
-        <div class="win callouts">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Analysis</span><span class="c"><i></i><i></i><i></i></span></div>
-          <div style="position:relative" data-zoom="assets/img/analysis.webp">
-            <img src="assets/img/analysis.webp" width="1516" height="908" decoding="async"
-                 alt="PVR analysis window: signal list, global statistics, three signals on one time axis and the marker tools.">
-            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
-            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
-            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
-            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
-          </div>
-        </div>
-      </figure>
-  </div>
-</section>
-
-<!-- Rating plate -->
-<section class="plate-sec">
-  <div class="wrap">
-    <dl class="plate">
-      <div class="id"><img src="assets/img/pvr-mark-64.png" alt=""><div><b>PVR</b><span><span>version</span> 3.2.1</span></div></div>
-      <div><dt>CPU</dt><dd>S7-300 · 400 · 1200 · 1500</dd></div>
-      <div><dt>Connection</dt><dd>PUT/GET · OPC UA · S7comm-Plus</dd></div>
-      <div><dt>TIA projects</dt><dd>V16 → V21</dd></div>
-      <div><dt>Interval</dt><dd><span>from 1 ms</span><small>if the CPU can keep up</small></dd></div>
-      <div><dt>Computed signals</dt><dd><span>175 functions</span></dd></div>
-      <div><dt>System and licence</dt><dd>Windows 10 / 11<small>activation without internet</small></dd></div>
-    </dl>
-    <ol class="legend">
-      <li data-n="1"><b>1</b><span>The signals in the file, switched on one by one.</span></li>
-      <li data-n="2"><b>2</b><span>Statistics per signal: minimum, maximum, mean, RMS, sample count and period.</span></li>
-      <li data-n="3"><b>3</b><span>Three signals on one time axis, one sample every 10 ms.</span></li>
-      <li data-n="4"><b>4</b><span>Vertical and horizontal markers, zoom and chart copy.</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 01 What it is for -->
-<section class="sec" id="perche">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">01</span>
-      <div>
-        <h2>To understand a stop you need the signals from the seconds before it</h2>
-      </div>
-      <p class="sec-lead">You need the values of those seconds, each with its own time. The tools usually at hand are not enough.</p>
-    </header>
-    <div class="rows indent">
-      <div>
-        <h3>The CPU trace is limited</h3>
-        <p>A small buffer, few signals, and it stops when it is full. A fault that appears rarely may never be captured.</p>
-      </div>
-      <div>
-        <h3>The HMI shows the present</h3>
-        <p>It is made for running the plant, not for reconstructing a 40 ms event that happened hours ago.</p>
-      </div>
-      <div>
-        <h3>An export without timestamps is not enough</h3>
-        <p>Without the time of each read you cannot measure a delay or compare two signals.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 How it works -->
-<section class="sec alt" id="prodotto">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">02</span>
-      <div>
-        <h2>Connect, choose the channels and record</h2>
-      </div>
-      <p class="sec-lead">There is no project to prepare and nothing to load into the CPU: you can record a few minutes after installing.</p>
-    </header>
-    <ol class="process">
-      <li>
-        <div class="node">1</div>
-        <h3>Address and connection type</h3>
-        <p>Enter the CPU's IP address and choose the connection type. The connection test tells you whether a problem lies in the network or in the CPU.</p>
-        <figure class="thumb thumb-fit" data-zoom="assets/img/app-toolbar.webp">
-          <img src="assets/img/app-toolbar-connect.webp" width="392" height="118" loading="lazy" decoding="async" alt="PVR toolbar: PLC IP address, connection mode, Test TCP, S7 setup and Connect.">
-        </figure>
-      </li>
-      <li>
-        <div class="node">2</div>
-        <h3>Signals with their TIA names</h3>
-        <p>Blocks are read from the TIA project, from a tag table or directly from the CPU. You add signals by dragging them into the list.</p>
-        <p>Any signal can be viewed as another type, as in TIA Portal: a WORD as INT or in hexadecimal, a REAL as its bits. Only the view changes, not the recording.</p>
-        <figure class="thumb clip" data-zoom="assets/img/app-tree.webp">
-          <img src="assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async" alt="The data-block browser of PVR listing the PLC's data blocks read from the CPU.">
-        </figure>
-      </li>
-      <li>
-        <div class="node">3</div>
-        <h3>Recording</h3>
-        <p>Before opening the file, the program checks that the CPU can answer at the requested interval. If it cannot, it says so and suggests a longer interval.</p>
-        <p>Or on a trigger: the program keeps the last seconds in memory and writes only around an event, with the seconds before and after it.</p>
-        <p>A channel can also be a formula on the others: it is computed at every read and recorded with them, also when added during a recording.</p>
-        <figure class="thumb" data-zoom="assets/img/app-acquisition.webp">
-          <img src="assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async" alt="Acquisition panel: frequency, period, samples, duration, channels and interval.">
-        </figure>
-      </li>
-    </ol>
-
-    <figure class="fig">
       <div class="win">
-        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Live</span><span class="c"><i></i><i></i><i></i></span></div>
-        <picture data-zoom="assets/img/app-workspace.webp">
-          <source srcset="assets/img/app-workspace.webp" type="image/webp">
-          <img src="assets/img/app-workspace.png" width="1424" height="781" loading="lazy" decoding="async" alt="The Live window of PVR recording the 26 channels of a demonstration line at 10 ms.">
-        </picture>
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR Live</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/app-workspace.webp" width="1424" height="781" decoding="async" data-zoom="assets/img/app-workspace.webp" alt="The Live window of PVR recording the 26 channels of a demonstration line at 10 ms.">
       </div>
-      <figcaption>
-        <span>The Live window during a recording at 10 ms: each channel with its value and its measured period and rate.</span>
-      </figcaption>
+      <figcaption><span>26 channels of a demonstration line, recorded at 10 ms.</span></figcaption>
     </figure>
   </div>
 </section>
 
-<!-- 03 The interface -->
-<section class="sec" id="interfaccia">
+<!-- Rating plate -->
+<section class="plate-sec home">
+  <div class="wrap">
+    <dl class="plate">
+      <div class="id"><img src="assets/img/pvr-mark-64.png" alt=""><div><b>PVR</b><span><span>version</span> 3.2.1</span></div></div>
+      <div><dt>CPU</dt><dd>S7-300, 400, 1200, 1500</dd></div>
+      <div><dt>Connection</dt><dd>PUT/GET, OPC UA, S7comm-Plus</dd></div>
+      <div><dt>TIA projects</dt><dd>V16 to V21</dd></div>
+      <div><dt>Interval</dt><dd><span>from 1 ms</span><small>if the CPU can keep up</small></dd></div>
+      <div><dt>Computed signals</dt><dd><span>175 functions</span></dd></div>
+      <div><dt>System and licence</dt><dd>Windows 10 / 11<small>activation without internet</small></dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- The four parts of the product, one page each -->
+<section class="sec">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">03</span>
-      <div>
-        <h2>Values, charts and analysis in the same window, also while recording</h2>
-      </div>
+      <h2>From the CPU to the chart</h2>
     </header>
-    <dl class="ruled">
-      <div>
-        <dt>Value and read period</dt>
-        <dd>Each channel shows the period at which it is <strong>actually</strong> read and the matching rate, both measured during acquisition.</dd>
-      </div>
-      <div>
-        <dt>Live charts</dt>
-        <dd>Dozens of signals on one time axis, updated while the file is being written.</dd>
-      </div>
-      <div>
-        <dt>Inputs, outputs and memory bits, as well as DBs</dt>
-        <dd>A limit switch and an analogue pressure can be compared on the same chart.</dd>
-      </div>
-      <div>
-        <dt>Analysis during acquisition</dt>
-        <dd>The analysis window used for saved recordings also opens on signals being acquired.</dd>
-      </div>
-      <div>
-        <dt>Measuring with markers</dt>
-        <dd>Two vertical markers give ΔT, frequency and the change of every signal over the interval. The table can be copied.</dd>
-      </div>
-    </dl>
-    <div class="pair">
-      <figure>
-        <div class="win flat">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Active channels</span><span class="c"><i></i><i></i><i></i></span></div>
-          <img src="assets/img/app-io.webp" width="813" height="628" loading="lazy" decoding="async" data-zoom="assets/img/app-io.webp" alt="The list of the channels, each with its value and its measured period and rate.">
+    <div class="areas">
+      <article>
+        <div>
+          <h3><a href="recording.html"><span>Recording</span></a></h3>
+          <p>Drag the channels into the list and press REC. With a trigger, PVR writes only around the event, with the seconds before and after it. If a value is not read, the file keeps a gap: it never becomes zero.</p>
         </div>
-        <figcaption><span>Channel list with the measured value, period and rate.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="win flat">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Chart</span><span class="c"><i></i><i></i><i></i></span></div>
-          <img src="assets/img/app-charts.webp" width="541" height="527" loading="lazy" decoding="async" data-zoom="assets/img/app-charts.webp" alt="Live charts of several PLC signals sharing one time axis.">
+        <img src="assets/img/app-charts-wide.webp" width="1182" height="498" loading="lazy" decoding="async" alt="Live charts of several PLC signals on one time axis.">
+      </article>
+      <article>
+        <div>
+          <h3><a href="analysis.html"><span>Analysis</span></a></h3>
+          <p>Place two markers and read the delay, the frequency and the difference of every signal. The PRO version adds 36 views, including spectrum, harmonics and step response, and channels computed from formulas.</p>
         </div>
-        <figcaption><span>Live chart in the Live window.</span></figcaption>
-      </figure>
+        <img src="assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" alt="Harmonics of a motor current, with the measurements beside the chart.">
+      </article>
+      <article>
+        <div>
+          <h3><a href="fastcapture.html">FastCapture</a></h3>
+          <p>A 4 ms peak slips past a network read every 50 ms. FastCapture is a block that runs in the PLC and stores one sample at every scan, with the PLC's own time. PVR generates the blocks and they load with the CPU in RUN.</p>
+        </div>
+        <img class="whole" src="assets/img/fastcapture-scan-en.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms.">
+      </article>
+      <article>
+        <div>
+          <h3><a href="connection.html"><span>Connection and limits</span></a></h3>
+          <p>PUT/GET reads by address; OPC UA and S7comm-Plus read by name, including the optimised blocks of S7-1200 and 1500. PVR does not write to the PLC. This page also lists everything else it does not do.</p>
+        </div>
+        <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async" alt="S7 connection settings: port, rack, slot, timeouts and connection tests.">
+      </article>
     </div>
   </div>
 </section>
 
-<!-- 04 Speed -->
-<section class="sec dark" id="velocita">
+<!-- The measured figure -->
+<section class="sec dark">
   <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">04</span>
+    <div class="split mid">
       <div>
-        <h2>Acquisition kept separate from the user interface</h2>
+        <h2>100 channels at 1 ms, measured on the bench</h2>
+        <p class="after-h">The test ran on simulated CPUs, with the window deliberately under load. On a plant the limit is the CPU: PVR measures the real period of every channel and warns before recording if the requested interval cannot be reached.</p>
+        <p><a href="recording.html#velocita"><span>How acquisition works</span></a></p>
       </div>
-      <p class="sec-lead">When acquisition runs in the same process as the window, scrolling a list or redrawing a chart is enough to delay a read. In PVR acquisition runs in a separate high-priority process that draws nothing: it reads the PLC and gives each sample the time at which the answer arrived. It also writes the recording: closing the window, or even the application, leaves the recording running; with the recorder service, even with nobody signed in to Windows, and it starts again by itself if the process is ended or the PC restarts.</p>
-    </header>
-    <div class="split indent">
-      <div>
-        <div class="readout">
+      <div class="readout">
           <div><span>Typical period at 1 ms</span><b><span>0.999</span><small>ms</small></b></div>
           <div><span>99th percentile</span><b><span>1.06</span><small>ms</small></b></div>
           <div><span>Worst case</span><b><span>1.30</span><small>ms</small></b></div>
           <div><span>Samples beyond 1.5 ms</span><b>0</b></div>
         </div>
-        <p class="readout-note">Lab test: 100 channels at 1 ms on simulated CPUs, with the window deliberately under load.</p>
-      </div>
-      <div>
-        <div class="note" style="margin-top:0">
-          <b>On a real plant.</b>
-          <span> The limit is the CPU: its response time depends on the model, the number of channels and the network traffic, so there is no single figure for every plant. The program measures the real period, shows it next to each channel and warns before recording if the requested interval cannot be reached.</span>
-        </div>
-        <figure>
-          <div class="win flat" style="max-width:480px">
-            <img src="assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="Status bar of PVR reading: 1 ms does not fit — use 10 ms.">
-          </div>
-          <figcaption><span>On a real CPU: the requested interval could not be reached and the program reported it.</span></figcaption>
-        </figure>
-      </div>
     </div>
   </div>
 </section>
 
-<!-- 05 Recording -->
-<section class="sec" id="registrazione">
+<!-- PVR SCADA Server -->
+<section class="sec">
   <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">05</span>
+    <div class="split wide-r mid">
       <div>
-        <h2>What the recording guarantees</h2>
+        <h2>PVR SCADA Server</h2>
+        <p class="after-h">For the whole year's history, the alarms and the plant pages there is the server, in the same setup. It is a Windows service that reads S7 and OPC UA PLCs; operators use it from the browser, with nothing to install.</p>
+        <p>It runs for 30 days with every function as an evaluation.</p>
+        <p><a class="btn-2" href="scada.html"><span>See the server</span></a></p>
       </div>
-      <p class="sec-lead">An unusable recording is often discovered only after the plant has restarted. That is why the program checks the file while writing it.</p>
-    </header>
-    <div class="split wide-r">
-      <ul class="checks">
-        <li>
-          <h3>Real timestamps</h3>
-          <p>Each sample carries the time it was read, taken by the acquisition process and not by the user interface.</p>
-        </li>
-        <li>
-          <h3>No invented values</h3>
-          <p>A value that was not read stays missing and appears as such in the analysis. It is not replaced with zero, which would look like a real measurement.</p>
-        </li>
-        <li>
-          <h3>Checked before recording</h3>
-          <p>The requested interval is tested on the CPU before the first file is opened. If it cannot be reached, the program suggests the one the CPU can sustain.</p>
-        </li>
-        <li>
-          <h3>Monitored writing</h3>
-          <p>Writing to disk is monitored for the whole recording and disk space is managed automatically. If writing stops, the program reports it immediately.</p>
-        </li>
-      </ul>
-      <div>
-        <figure class="schema">
-<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
-  <title>Schematic: a trace with a 3-second gap where the link was lost, two markers and ΔT</title>
-  <defs>
-    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-      <line x1="0" y1="0" x2="0" y2="7" stroke="#d48a8a" stroke-width="1.2"/>
-    </pattern>
-  </defs>
-  <rect x="64" y="34" width="636" height="228" fill="#fff"/>
-  <line x1="64.0" y1="34" x2="64.0" y2="262" stroke="#e3e8ee"/><line x1="127.6" y1="34" x2="127.6" y2="262" stroke="#e3e8ee"/><line x1="191.2" y1="34" x2="191.2" y2="262" stroke="#e3e8ee"/><line x1="254.8" y1="34" x2="254.8" y2="262" stroke="#e3e8ee"/><line x1="318.4" y1="34" x2="318.4" y2="262" stroke="#e3e8ee"/><line x1="382.0" y1="34" x2="382.0" y2="262" stroke="#e3e8ee"/><line x1="445.6" y1="34" x2="445.6" y2="262" stroke="#e3e8ee"/><line x1="509.2" y1="34" x2="509.2" y2="262" stroke="#e3e8ee"/><line x1="572.8" y1="34" x2="572.8" y2="262" stroke="#e3e8ee"/><line x1="636.4" y1="34" x2="636.4" y2="262" stroke="#e3e8ee"/><line x1="700.0" y1="34" x2="700.0" y2="262" stroke="#e3e8ee"/><line x1="64" y1="34" x2="700" y2="34" stroke="#eef1f5"/><line x1="64" y1="72" x2="700" y2="72" stroke="#eef1f5"/><line x1="64" y1="110" x2="700" y2="110" stroke="#eef1f5"/><line x1="64" y1="148" x2="700" y2="148" stroke="#eef1f5"/><line x1="64" y1="186" x2="700" y2="186" stroke="#eef1f5"/><line x1="64" y1="224" x2="700" y2="224" stroke="#eef1f5"/><line x1="64" y1="262" x2="700" y2="262" stroke="#eef1f5"/>
-  <rect x="254.8" y="34" width="190.8" height="228" fill="url(#hatch)" opacity=".55"/>
-  <rect x="254.8" y="34" width="190.8" height="228" fill="none" stroke="#c0605a" stroke-dasharray="3 3"/>
-  <rect x="272.2" y="118" width="156" height="44" fill="#fff" stroke="#c0605a"/>
-  <text x="350.2" y="136" text-anchor="middle" fill="#b3261e" font-weight="700">NaN</text>
-  <text x="350.2" y="152" text-anchor="middle" fill="#3d4b5c">connection lost</text>
-  <path d="M64.0,118.0 L65.3,114.5 L66.5,113.6 L67.8,113.1 L69.1,111.0 L70.4,107.0 L71.6,102.9 L72.9,101.4 L74.2,103.1 L75.4,106.4 L76.7,108.4 L78.0,107.9 L79.3,106.0 L80.5,105.2 L81.8,106.8 L83.1,109.8 L84.4,111.5 L85.6,110.2 L86.9,106.2 L88.2,102.2 L89.4,100.2 L90.7,100.3 L92.0,100.6 L93.3,98.7 L94.5,94.5 L95.8,90.3 L97.1,88.5 L98.3,89.9 L99.6,93.1 L100.9,95.2 L102.2,95.2 L103.4,94.3 L104.7,95.0 L106.0,98.5 L107.2,103.7 L108.5,108.0 L109.8,109.4 L111.1,108.3 L112.3,107.1 L113.6,107.8 L114.9,110.4 L116.2,112.6 L117.4,112.2 L118.7,109.2 L120.0,105.6 L121.2,104.1 L122.5,105.5 L123.8,108.4 L125.1,110.1 L126.3,109.8 L127.6,108.7 L128.9,109.5 L130.1,113.5 L131.4,119.6 L132.7,125.2 L134.0,128.2 L135.2,129.1 L136.5,130.2 L137.8,133.4 L139.0,138.4 L140.3,142.9 L141.6,144.6 L142.9,143.3 L144.1,141.0 L145.4,140.4 L146.7,142.2 L148.0,144.9 L149.2,146.2 L150.5,144.9 L151.8,142.8 L153.0,142.5 L154.3,145.5 L155.6,150.7 L156.9,155.6 L158.1,158.2 L159.4,159.2 L160.7,160.8 L161.9,164.9 L163.2,171.1 L164.5,176.9 L165.8,180.1 L167.0,180.1 L168.3,179.2 L169.6,179.6 L170.8,182.1 L172.1,185.0 L173.4,185.8 L174.7,183.8 L175.9,180.4 L177.2,178.5 L178.5,179.5 L179.8,182.6 L181.0,185.3 L182.3,185.9 L183.6,185.0 L184.8,185.0 L186.1,187.9 L187.4,193.3 L188.7,198.7 L189.9,201.8 L191.2,202.1 L192.5,201.6 L193.7,202.6 L195.0,205.6 L196.3,208.8 L197.6,209.7 L198.8,207.3 L200.1,203.2 L201.4,200.0 L202.6,199.4 L203.9,200.4 L205.2,200.6 L206.5,198.4 L207.7,194.7 L209.0,192.0 L210.3,192.2 L211.6,195.3 L212.8,198.7 L214.1,200.1 L215.4,199.2 L216.6,197.9 L217.9,198.6 L219.2,201.6 L220.5,204.9 L221.7,206.0 L223.0,203.8 L224.3,199.7 L225.5,196.3 L226.8,195.1 L228.1,195.1 L229.4,193.8 L230.6,189.8 L231.9,183.8 L233.2,178.6 L234.4,176.2 L235.7,176.6 L237.0,177.3 L238.3,176.3 L239.5,173.3 L240.8,170.4 L242.1,169.9 L243.4,172.1 L244.6,175.2 L245.9,176.4 L247.2,174.6 L248.4,171.2 L249.7,168.6 L251.0,168.1 L252.3,168.6 L253.5,167.6 M446.9,197.5 L448.1,193.8 L449.4,187.9 L450.7,182.5 L452.0,179.7 L453.2,179.0 L454.5,178.1 L455.8,175.1 L457.0,170.2 L458.3,165.9 L459.6,164.3 L460.9,165.8 L462.1,168.1 L463.4,168.9 L464.7,167.1 L466.0,164.5 L467.2,163.3 L468.5,164.6 L469.8,166.7 L471.0,167.1 L472.3,164.1 L473.6,158.9 L474.9,154.0 L476.1,151.3 L477.4,150.3 L478.7,148.6 L479.9,144.5 L481.2,138.2 L482.5,132.3 L483.8,129.0 L485.0,128.8 L486.3,129.7 L487.6,129.1 L488.8,126.5 L490.1,123.4 L491.4,122.4 L492.7,124.2 L493.9,127.4 L495.2,129.1 L496.5,127.9 L497.8,124.5 L499.0,121.6 L500.3,120.8 L501.6,121.4 L502.8,121.1 L504.1,117.9 L505.4,112.3 L506.7,106.5 L507.9,103.2 L509.2,102.5 L510.5,102.7 L511.7,101.4 L513.0,98.1 L514.3,94.5 L515.6,93.3 L516.8,95.4 L518.1,99.2 L519.4,102.0 L520.6,102.3 L521.9,100.9 L523.2,100.4 L524.5,102.2 L525.7,105.6 L527.0,107.9 L528.3,107.3 L529.6,103.9 L530.8,100.2 L532.1,98.4 L533.4,99.0 L534.6,99.9 L535.9,98.9 L537.2,95.5 L538.5,91.8 L539.7,90.4 L541.0,92.3 L542.3,96.1 L543.5,99.2 L544.8,100.1 L546.1,99.8 L547.4,100.8 L548.6,104.5 L549.9,110.2 L551.2,115.1 L552.4,117.2 L553.7,116.7 L555.0,115.7 L556.3,116.5 L557.5,119.2 L558.8,121.9 L560.1,122.2 L561.4,119.7 L562.6,116.5 L563.9,115.1 L565.2,116.8 L566.4,120.1 L567.7,122.5 L569.0,122.9 L570.3,122.2 L571.5,123.1 L572.8,127.2 L574.1,133.6 L575.3,139.6 L576.6,143.1 L577.9,144.3 L579.2,145.3 L580.4,148.3 L581.7,153.1 L583.0,157.8 L584.2,159.8 L585.5,158.6 L586.8,156.2 L588.1,155.3 L589.3,156.9 L590.6,159.6 L591.9,161.1 L593.2,160.2 L594.4,158.1 L595.7,157.5 L597.0,160.2 L598.2,165.3 L599.5,170.3 L600.8,173.2 L602.1,174.1 L603.3,175.3 L604.6,178.9 L605.9,184.6 L607.1,190.2 L608.4,193.3 L609.7,193.1 L611.0,191.6 L612.2,191.3 L613.5,193.1 L614.8,195.6 L616.0,196.3 L617.3,194.1 L618.6,190.4 L619.9,187.8 L621.1,188.2 L622.4,190.9 L623.7,193.4 L625.0,193.9 L626.2,192.7 L627.5,192.1 L628.8,194.3 L630.0,199.0 L631.3,204.1 L632.6,206.9 L633.9,206.8 L635.1,205.6 L636.4,205.6 L637.7,207.8 L638.9,210.4 L640.2,210.9 L641.5,208.1 L642.8,203.3 L644.0,199.3 L645.3,197.8 L646.6,198.2 L647.8,198.1 L649.1,195.8 L650.4,191.7 L651.7,188.3 L652.9,187.9 L654.2,190.3 L655.5,193.4 L656.8,194.6 L658.0,193.4 L659.3,191.6 L660.6,191.4 L661.8,193.6 L663.1,196.5 L664.4,197.3 L665.7,194.7 L666.9,190.1 L668.2,185.9 L669.5,184.0 L670.7,183.5 L672.0,182.0 L673.3,177.9 L674.6,171.7 L675.8,166.0 L677.1,163.1 L678.4,163.1 L679.6,163.8 L680.9,162.9 L682.2,159.9 L683.5,156.8 L684.7,155.8 L686.0,157.7 L687.3,160.6 L688.6,161.9 L689.8,160.1 L691.1,156.5 L692.4,153.5 L693.6,152.6 L694.9,152.9 L696.2,152.0 L697.5,148.0 L698.7,141.7 L700.0,135.5" fill="none" stroke="#1e6fc7" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M64.0,240.0 L65.3,240.0 L66.5,240.0 L67.8,240.0 L69.1,240.0 L70.4,240.0 L71.6,240.0 L72.9,240.0 L74.2,240.0 L75.4,240.0 L76.7,240.0 L78.0,240.0 L79.3,240.0 L80.5,240.0 L81.8,240.0 L83.1,240.0 L84.4,240.0 L85.6,240.0 L86.9,240.0 L88.2,240.0 L89.4,240.0 L90.7,240.0 L92.0,240.0 L93.3,240.0 L94.5,240.0 L95.8,240.0 L97.1,240.0 L98.3,240.0 L99.6,240.0 L100.9,240.0 L102.2,240.0 L103.4,240.0 L104.7,240.0 L106.0,240.0 L107.2,240.0 L108.5,240.0 L108.5,214.0 L109.8,214.0 L111.1,214.0 L112.3,214.0 L113.6,214.0 L114.9,214.0 L116.2,214.0 L117.4,214.0 L118.7,214.0 L120.0,214.0 L121.2,214.0 L122.5,214.0 L123.8,214.0 L125.1,214.0 L126.3,214.0 L127.6,214.0 L128.9,214.0 L130.1,214.0 L131.4,214.0 L132.7,214.0 L134.0,214.0 L135.2,214.0 L136.5,214.0 L137.8,214.0 L139.0,214.0 L140.3,214.0 L141.6,214.0 L142.9,214.0 L144.1,214.0 L145.4,214.0 L146.7,214.0 L148.0,214.0 L149.2,214.0 L150.5,214.0 L151.8,214.0 L153.0,214.0 L154.3,214.0 L155.6,214.0 L156.9,214.0 L158.1,214.0 L159.4,214.0 L160.7,214.0 L161.9,214.0 L163.2,214.0 L164.5,214.0 L165.8,214.0 L167.0,214.0 L168.3,214.0 L169.6,214.0 L170.8,214.0 L172.1,214.0 L173.4,214.0 L174.7,214.0 L175.9,214.0 L177.2,214.0 L178.5,214.0 L179.8,214.0 L181.0,214.0 L182.3,214.0 L183.6,214.0 L184.8,214.0 L186.1,214.0 L187.4,214.0 L188.7,214.0 L189.9,214.0 L191.2,214.0 L192.5,214.0 L193.7,214.0 L195.0,214.0 L196.3,214.0 L197.6,214.0 L198.8,214.0 L200.1,214.0 L201.4,214.0 L202.6,214.0 L203.9,214.0 L205.2,214.0 L206.5,214.0 L207.7,214.0 L209.0,214.0 L210.3,214.0 L211.6,214.0 L212.8,214.0 L214.1,214.0 L215.4,214.0 L216.6,214.0 L216.6,240.0 L217.9,240.0 L219.2,240.0 L220.5,240.0 L221.7,240.0 L223.0,240.0 L224.3,240.0 L225.5,240.0 L226.8,240.0 L228.1,240.0 L229.4,240.0 L230.6,240.0 L231.9,240.0 L233.2,240.0 L234.4,240.0 L235.7,240.0 L237.0,240.0 L238.3,240.0 L239.5,240.0 L240.8,240.0 L242.1,240.0 L243.4,240.0 L244.6,240.0 L245.9,240.0 L247.2,240.0 L248.4,240.0 L249.7,240.0 L251.0,240.0 L252.3,240.0 L253.5,240.0 M446.9,240.0 L448.1,240.0 L449.4,240.0 L450.7,240.0 L452.0,240.0 L453.2,240.0 L454.5,240.0 L455.8,240.0 L457.0,240.0 L458.3,240.0 L459.6,240.0 L460.9,240.0 L462.1,240.0 L463.4,240.0 L464.7,240.0 L466.0,240.0 L467.2,240.0 L468.5,240.0 L469.8,240.0 L471.0,240.0 L472.3,240.0 L473.6,240.0 L474.9,240.0 L476.1,240.0 L477.4,240.0 L478.7,240.0 L479.9,240.0 L481.2,240.0 L482.5,240.0 L483.8,240.0 L485.0,240.0 L485.0,214.0 L486.3,214.0 L487.6,214.0 L488.8,214.0 L490.1,214.0 L491.4,214.0 L492.7,214.0 L493.9,214.0 L495.2,214.0 L496.5,214.0 L497.8,214.0 L499.0,214.0 L500.3,214.0 L501.6,214.0 L502.8,214.0 L504.1,214.0 L505.4,214.0 L506.7,214.0 L507.9,214.0 L509.2,214.0 L510.5,214.0 L511.7,214.0 L513.0,214.0 L514.3,214.0 L515.6,214.0 L516.8,214.0 L518.1,214.0 L519.4,214.0 L520.6,214.0 L521.9,214.0 L523.2,214.0 L524.5,214.0 L525.7,214.0 L527.0,214.0 L528.3,214.0 L529.6,214.0 L530.8,214.0 L532.1,214.0 L533.4,214.0 L534.6,214.0 L535.9,214.0 L537.2,214.0 L538.5,214.0 L539.7,214.0 L541.0,214.0 L542.3,214.0 L543.5,214.0 L544.8,214.0 L546.1,214.0 L547.4,214.0 L548.6,214.0 L549.9,214.0 L551.2,214.0 L552.4,214.0 L553.7,214.0 L555.0,214.0 L556.3,214.0 L557.5,214.0 L558.8,214.0 L560.1,214.0 L561.4,214.0 L562.6,214.0 L563.9,214.0 L565.2,214.0 L566.4,214.0 L567.7,214.0 L569.0,214.0 L570.3,214.0 L571.5,214.0 L572.8,214.0 L574.1,214.0 L575.3,214.0 L576.6,214.0 L577.9,214.0 L579.2,214.0 L580.4,214.0 L581.7,214.0 L583.0,214.0 L584.2,214.0 L585.5,214.0 L586.8,214.0 L588.1,214.0 L589.3,214.0 L590.6,214.0 L591.9,214.0 L593.2,214.0 L594.4,214.0 L595.7,214.0 L597.0,214.0 L598.2,214.0 L599.5,214.0 L600.8,214.0 L602.1,214.0 L603.3,214.0 L604.6,214.0 L605.9,214.0 L607.1,214.0 L608.4,214.0 L609.7,214.0 L611.0,214.0 L612.2,214.0 L613.5,214.0 L614.8,214.0 L616.0,214.0 L617.3,214.0 L618.6,214.0 L619.9,214.0 L621.1,214.0 L622.4,214.0 L623.7,214.0 L625.0,214.0 L625.0,240.0 L626.2,240.0 L627.5,240.0 L628.8,240.0 L630.0,240.0 L631.3,240.0 L632.6,240.0 L633.9,240.0 L635.1,240.0 L636.4,240.0 L637.7,240.0 L638.9,240.0 L640.2,240.0 L641.5,240.0 L642.8,240.0 L644.0,240.0 L645.3,240.0 L646.6,240.0 L647.8,240.0 L649.1,240.0 L650.4,240.0 L651.7,240.0 L652.9,240.0 L654.2,240.0 L655.5,240.0 L656.8,240.0 L658.0,240.0 L659.3,240.0 L660.6,240.0 L661.8,240.0 L663.1,240.0 L664.4,240.0 L665.7,240.0 L666.9,240.0 L668.2,240.0 L669.5,240.0 L670.7,240.0 L672.0,240.0 L673.3,240.0 L674.6,240.0 L675.8,240.0 L677.1,240.0 L678.4,240.0 L679.6,240.0 L680.9,240.0 L682.2,240.0 L683.5,240.0 L684.7,240.0 L686.0,240.0 L687.3,240.0 L688.6,240.0 L689.8,240.0 L691.1,240.0 L692.4,240.0 L693.6,240.0 L694.9,240.0 L696.2,240.0 L697.5,240.0 L698.7,240.0 L700.0,240.0" fill="none" stroke="#0b5c52" stroke-width="1.8"/>
-  <line x1="153.0" y1="20" x2="153.0" y2="262" stroke="#071f3c" stroke-dasharray="5 4"/>
-  <line x1="521.9" y1="20" x2="521.9" y2="262" stroke="#071f3c" stroke-dasharray="5 4"/>
-  <rect x="138.0" y="4" width="30" height="17" fill="#071f3c"/>
-  <text x="153.0" y="16" text-anchor="middle" fill="#fff" font-weight="700">M1</text>
-  <rect x="506.9" y="4" width="30" height="17" fill="#071f3c"/>
-  <text x="521.9" y="16" text-anchor="middle" fill="#fff" font-weight="700">M2</text>
-  <line x1="173.0" y1="13" x2="501.9" y2="13" stroke="#071f3c" stroke-width="1"/>
-  <rect x="277.5" y="4" width="120" height="17" fill="#fff"/>
-  <text x="337.5" y="16" text-anchor="middle" fill="#071f3c" font-weight="700">ΔT = 5.800 s</text>
-  <g fill="#6a7684"><text x="64.0" y="282" text-anchor="middle">16:22:38</text><text x="191.2" y="282" text-anchor="middle">16:22:40</text><text x="318.4" y="282" text-anchor="middle">16:22:42</text><text x="445.6" y="282" text-anchor="middle">16:22:44</text><text x="572.8" y="282" text-anchor="middle">16:22:46</text><text x="700.0" y="282" text-anchor="middle">16:22:48</text></g>
-  <line x1="64" y1="302" x2="82" y2="302" stroke="#1e6fc7" stroke-width="2.4"/>
-  <line x1="64" y1="302" x2="82" y2="302" stroke="#1e6fc7" stroke-width="2.4"/><text x="88" y="306" fill="#0f1b2b" font-weight="700">Pressure</text>
-  <line x1="184" y1="302" x2="202" y2="302" stroke="#0b5c52" stroke-width="2.4"/>
-  <line x1="184" y1="302" x2="202" y2="302" stroke="#0b5c52" stroke-width="2.4"/><text x="208" y="306" fill="#0f1b2b" font-weight="700">Valve open</text>
-  <rect x="64" y="34" width="636" height="228" fill="none" stroke="#b8c3cf"/>
-</svg>
-          <figcaption>
-            <span>Schematic: a value that was not read stays a gap in the trace and never becomes zero. The markers measure time across the gap as well.</span>
-          </figcaption>
-        </figure>
-        <figure style="margin-top:22px">
-<pre class="log"><span class="t">[16:17:05.112]</span>  <span class="k">[RATE]</span> One read takes 4 ms (worst of 7: 6 ms) against a 10 ms interval.
-<span class="t">[16:17:05.113]</span>  <span class="k">[RATE]</span> <span class="g">✓</span> 10 ms holds, with 4 ms of the slot to spare.
-<span class="t">[16:17:05.431]</span>  <span class="k">[REC]</span> Started in C:\PVR
-<span class="t">[16:22:41.006]</span>  <span class="k">[LINK]</span> <span class="w">⚠</span> The link has slowed down: a read is taking 14 ms on the wire against the 4 ms this same link managed at its best. …
-<span class="t">[16:22:47.950]</span>  <span class="k">[LINK]</span> <span class="g">✓</span> The link is back to its normal speed.
-<span class="t">[17:02:58.204]</span>  <span class="k">[REC]</span> Stopped – 00:45:53 – 3 file(s) written</pre>
-          <figcaption><span>An extract of the application log.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 06 Analysis -->
-<section class="sec alt" id="analisi">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">06</span>
-      <div>
-        <h2>The same tools for recorded files and for live data</h2>
-      </div>
-      <p class="sec-lead">The analysis window opens both on a recording and on a signal being acquired. Other channels are added by dragging them in and are overlaid on the same chart.</p>
-    </header>
-    <figure>
-      <div class="win">
-        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Detailed analysis</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="assets/img/analysis-4.webp" width="1516" height="910" loading="lazy" decoding="async" data-zoom="assets/img/analysis-4.webp" alt="Marker analysis comparing several signals over a selected interval.">
-      </div>
-      <figcaption><span>Statistics on the left, markers below and a per-signal summary on the right, on one time axis.</span></figcaption>
-    </figure>
-    <div class="ruled" style="margin-top:56px">
-      <div>
-        <h3>Markers and measurements</h3>
-        <p>Vertical and horizontal markers with time difference, value difference and the matching frequency. The comparison table can be copied into a report.</p>
-      </div>
-      <div>
-        <h3>Statistics</h3>
-        <p>Minimum, maximum, peak-to-peak, mean, RMS and standard deviation, over the selected span and over the whole signal, with the number of samples and the real period.</p>
-      </div>
-      <div>
-        <h3><span>Separate analysis windows</span><span class="pro">PRO</span></h3>
-        <p>Each analysis opens in its own window, for example one per monitor, with different zoom levels on the same instant.</p>
-      </div>
-    </div>
-    <div class="pair" style="grid-template-columns:3fr 2fr;margin-top:56px">
       <figure>
-        <div class="win flat"><img src="assets/img/analysis-drawings.webp" width="1172" height="630" loading="lazy" decoding="async" data-zoom="assets/img/analysis-drawings.webp" alt="Detailed analysis window with the drawing bar open: a circle and an arrow on a step, a text, a measure with time, difference and slope, a horizontal line, a rectangle and a hyperbola."></div>
-        <figcaption><span>The drawing bar on a demonstration recording: circle, arrow, text, measure, horizontal line, rectangle and hyperbola.</span></figcaption>
-      </figure>
-      <div>
-        <h3><span>Drawing on the chart</span><span class="pro">PRO</span></h3>
-        <p>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines straighten by themselves, or go to 45°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
-        <p>Drawings go into the exported picture, never into the recording.</p>
-      </div>
-    </div>
-    <div class="pair" style="grid-template-columns:3fr 2fr">
-      <figure>
-        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Marker analysis table: time difference, frequency and per-signal differences between markers."></div>
-        <figcaption><span>ΔT, frequency and every signal's difference between two markers.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="g2" style="gap:14px">
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-stats.webp"><img src="assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Global statistics per signal: min, max, peak-to-peak, average, RMS, standard deviation, sample count and sampling step."></div>
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-summary.webp"><img src="assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Per-signal summary with minimum, maximum, peak-to-peak, average, RMS, sample count and sampling step."></div>
-        </div>
-        <figcaption><span>Overall statistics and the per-signal summary, with the number of samples and the sampling period.</span></figcaption>
+        <div class="win flat"><img src="assets/img/scada-pages.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-pages.webp" alt="A plant page of PVR SCADA Server in the browser, with symbols, values, a trend and the alarm list."></div>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- 07 Advanced analysis -->
-<section class="sec dark" id="analisi-avanzata">
+<!-- Editions and support, in short -->
+<section class="sec alt">
   <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">07</span>
+    <div class="split">
       <div>
-        <h2><span>Advanced analysis on the exact instants</span><span class="pro">PRO</span></h2>
-      </div>
-      <p class="sec-lead"><em>Tools → Advanced analysis…</em> opens a window that measures, calculates and draws the signals with the true instant of every sample, in 100 ns units: every result comes from the samples, never from the pixels of the chart. With the <em>Advanced analysis</em> button of the Live window the same window works on the signals being acquired and gives the same results as the recorded file.</p>
-    </header>
-    <figure>
-      <div class="win">
-        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Advanced analysis</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv.webp" alt="Advanced analysis window: harmonics of a motor current with THD, a table of measurements with their units and two calculations.">
-      </div>
-      <figcaption><span>Harmonics of a current, measurements with their units and two calculations, on demonstration signals sampled at about 1 ms. Under each title the method line says on how many samples, with which spacing and with which resolution the result was computed.</span></figcaption>
-    </figure>
-    <div class="ruled" style="margin-top:56px">
-      <div>
-        <h3>36 views</h3>
-        <p>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings, the cursor and the markers of the other windows, and exports as a picture or as CSV data.</p>
-      </div>
-      <div>
-        <h3>135 measurements and 68 calculations</h3>
-        <p>Measurements in the channel's unit, such as THD, SNR, rise time, overshoot, the delay between two signals and pulse widths: a click on a measurement shows where it was taken. The calculations give new signals (16 filters, derivatives, integrals…) that, on a recording, can be added to the signal list of the main window.</p>
-      </div>
-      <div>
-        <h3>Live as from the file</h3>
-        <p>The same acquisition analysed in Live and then from the recorded file gives the same results in every view, measurement and calculation. Samples that are not evenly spaced are not treated as if they were, and a view that cannot be computed says why instead of showing a misleading result.</p>
-      </div>
-    </div>
-    <div class="pair">
-      <figure>
-        <div class="win flat"><img src="assets/img/analysis-adv-step.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-step.webp" alt="Step response view: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart, and a table with initial and final value, rise time, time constant, overshoot and settling time."></div>
-        <figcaption><span>Step response: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart; initial and final value, rise time, time constant, overshoot and settling time in the table.</span></figcaption>
-      </figure>
-      <figure>
-        <div class="win flat"><img src="assets/img/analysis-adv-pulses.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-pulses.webp" alt="Duration histogram of the periods of a pulse signal, with the mean and ±3σ lines, and a table with count, mean, standard deviation, shortest and longest period."></div>
-        <figcaption><span>Pulses of a sensor: histogram of the periods with the mean and ±3σ; count, mean, standard deviation (the jitter), shortest and longest period in the table.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 08 Computed signals -->
-<section class="sec" id="calcolati">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">08</span>
-      <div>
-        <h2><span>Channels computed from formulas</span><span class="pro">PRO</span></h2>
-      </div>
-    </header>
-    <div class="split wide-r indent" style="align-items:center">
-      <div>
-        <p style="font-size:1.12rem;color:var(--ink-2);margin:0">Derivatives, integrals, filters in Hz, moving-window statistics, edges, timers and frequency analysis. Functions can be combined and applied to other computed channels too; the editor previews the curve as you type.</p>
-      </div>
-      <figure>
-        <div class="win fx">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Expression editor</span><span class="c"><i></i><i></i><i></i></span></div>
-          <div class="fx-code" id="fx-code"><span class="f">DIFF</span>(<span class="f">LPF</span>(<span class="s">Pressure</span>, <span class="n">8</span>))</div>
-          <div class="fx-legend"><span class="raw">input signal</span><span class="res">result</span></div>
-          <canvas id="fx-plot" aria-hidden="true"></canvas>
-          <div class="fx-foot"><span id="fx-label"><span>derivative of a pressure filtered at 8 Hz</span></span><span class="ok">&#10003; ok</span></div>
-        </div>
-        <figcaption><span>Example expressions with the curve preview (demonstration animation).</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="indent" style="margin-top:64px">
-      <h3 style="font-size:1.5rem"><span>The 175 available functions</span></h3>
-      <p style="color:var(--ink-3);margin:0">The list is generated from the application's code and matches the functions the editor accepts.</p>
-      <div class="fw-tools" id="fnwall-tools">
-        <span class="fw-search" id="fnwall-search">
-          <input id="fnwall-q" type="search" placeholder="Search" aria-label="Search a function">
-        </span>
-      </div>
-      <div class="fw" id="fnwall"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 09 Connection -->
-<section class="sec alt" id="collegamento">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">09</span>
-      <div>
-        <h2>Three ways to connect to the CPU</h2>
-      </div>
-      <p class="sec-lead">Choose according to the CPU and the blocks to read. For each value the program shows which connection it came from.</p>
-    </header>
-    <div class="tbl indent">
-      <table>
-        <thead>
-          <tr><th>Connection</th><th>CPU</th><th>Addressing</th><th>Optimised blocks</th><th>Required on the CPU</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>PUT/GET</td><td>S7-300 / 400 / 1200 / 1500</td><td>absolute</td><td class="no">not readable</td><td>PUT/GET access allowed</td></tr>
-          <tr><td>OPC UA</td><td>S7-1200 / 1500</td><td>symbolic</td><td class="yes">readable</td><td>OPC UA server enabled and licensed</td></tr>
-          <tr><td>S7comm-Plus</td><td>S7-1500 ≥ V2.9<br>S7-1200 ≥ V4.5</td><td>symbolic</td><td class="yes">readable</td><td>secure PG/PC and HMI communication</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="split wide-l indent" style="margin-top:48px">
-      <div>
-        <h3>Signal names</h3>
-        <p style="color:var(--ink-2)">Signals keep the names from the TIA project. Names can come from the project (.ap16 → .ap21), from block sources (.db, .scl, .udt), from a tag table (.xlsx, .csv, .asc, .sdf, .seq, .dif), or be read directly from the CPU, even without the project.</p>
-        <div class="note">
-          <b>Optimised blocks.</b>
-          <span> They have no absolute addresses, so they can only be read with OPC UA or S7comm-Plus. The program detects this and reports it instead of returning zeros.</span>
+        <h2>Free to read, PRO to record</h2>
+        <p class="after-h">The Free version opens and analyses recordings, with no expiry and no account. Connecting to the PLC, recording and exporting need a PRO licence, bound to the PC and activated without internet.</p>
+        <div class="actions">
+          <a class="btn" href="licence.html"><span>Request a licence</span></a>
+          <a class="btn-2" href="editions.html"><span>Compare the editions</span></a>
         </div>
       </div>
-      <figure>
-        <div class="win flat" style="max-width:440px">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>S7 connection</span><span class="c"><i></i><i></i><i></i></span></div>
-          <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async" data-zoom="assets/img/dialog-s7.webp" alt="S7 connection settings: TCP port, rack, slot auto, connect and operation timeouts, attempts, PVR FastCapture, TCP test and deep test.">
-        </div>
-        <figcaption><span>Slot &ldquo;auto&rdquo;: S7-300 or S7-1500, the CPU is recognised by itself. A timeout is never taken for a wrong slot.</span></figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- 10 PVR FastCapture, web dashboard -->
-<section class="sec" id="fastcapture">
-  <span id="ring"></span>
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">10</span>
       <div>
-        <h2>PVR FastCapture: every scan, at the PLC's own time</h2>
-      </div>
-      <p class="sec-lead">A network read is a snapshot taken whenever the CPU finds the time to answer: tens of milliseconds apart, and nobody sees the scans in between. FastCapture puts the sampling inside the PLC: a small block stores one sample of every signal each time it runs, with the exact time at which the PLC took it, to 0.1 µs.</p>
-    </header>
-
-    <div class="split wide-l indent">
-      <div>
-        <h3>It follows any cycle</h3>
-        <p style="color:var(--ink-2)">Every sample carries the PLC's clock to 0.1 µs. No sampling time is set in the PLC: the block is called where the signals are needed and the recording follows the real cycle of whatever calls it.</p>
-        <div class="tbl">
-          <table>
-            <thead><tr><th><span>Called in</span></th><th><span>What you see</span></th></tr></thead>
-            <tbody>
-              <tr><td><span>a cyclic interrupt OB</span></td><td><span>every cycle of that OB, with the jitter it really has</span></td></tr>
-              <tr><td>OB1</td><td><span>every scan, short or long: a 12 ms scan instead of 3 shows as 12 ms</span></td></tr>
-              <tr><td><span>one of your FCs</span></td><td><span>every time that FC really runs; when it is not executed there is no sample, and the gap is the information</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p style="color:var(--ink-2)">Next to the signals there is one more channel, <strong>Cycle_us</strong>: the time since the previous sample. It is the scan time of that block moment by moment, on the same axis as the signals.</p>
-        <div class="editor" style="margin-top:26px">
-          <div class="bar">In the PLC program</div>
-          <div class="code"><span class="f">"FC_PVR_FastCaptureMap"</span>();<br><span class="f">"FC_PVR_FastCapture"</span>(Enable := <span class="n">TRUE</span>, MinGap_us := <span class="n">0</span>);</div>
-        </div>
-        <p style="color:var(--ink-2);margin-top:14px">The program generates the three blocks and they load with the CPU in RUN: no user data type, no full download. PVR finds the block by itself, even while Enable is still FALSE, and starts when Enable goes TRUE.</p>
-        <p style="color:var(--ink-2);margin-top:14px">The real names of the signals come from the program: right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PVR reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
-        <p style="color:var(--ink-2);margin-top:14px">The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every slot (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
-        <p style="color:var(--ink-2);margin-top:14px">A <strong>formula</strong> on a FastCapture channel is computed at every step on screen too: its lane, its detail window and its value in the list follow the PLC's step, with the file's own rule (a formula with a network channel too, or a formula of a formula).</p>
-      </div>
-      <div>
-        <figure class="schema">
-<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
-  <title>Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms</title>
-  <rect x="96" y="22" width="604" height="268" fill="#fff"/>
-  <line x1="96.0" y1="22" x2="96.0" y2="290" stroke="#eef1f5"/>
-  <line x1="164.6" y1="22" x2="164.6" y2="290" stroke="#eef1f5"/>
-  <line x1="233.3" y1="22" x2="233.3" y2="290" stroke="#eef1f5"/>
-  <line x1="301.9" y1="22" x2="301.9" y2="290" stroke="#eef1f5"/>
-  <line x1="370.5" y1="22" x2="370.5" y2="290" stroke="#eef1f5"/>
-  <line x1="439.2" y1="22" x2="439.2" y2="290" stroke="#eef1f5"/>
-  <line x1="507.8" y1="22" x2="507.8" y2="290" stroke="#eef1f5"/>
-  <line x1="576.5" y1="22" x2="576.5" y2="290" stroke="#eef1f5"/>
-  <line x1="645.1" y1="22" x2="645.1" y2="290" stroke="#eef1f5"/>
-  <g fill="#3d4b5c" font-weight="700">
-    <text x="8" y="47">OB1</text>
-    <text x="8" y="91">FastCapture</text>
-    <text x="8" y="127">Network read</text>
-    <text x="8" y="176">Cycle_us</text>
-  </g>
-  <rect x="96.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="116.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="140.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="161.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="188.7" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="209.2" y="32" width="82.4" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="291.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="312.2" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="329.4" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="350.0" y="32" width="48.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="398.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="418.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="442.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="463.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="490.7" y="32" width="61.8" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="552.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="573.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="593.6" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="610.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="631.4" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="658.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
-  <rect x="679.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
-  <text x="250.4" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">12 ms</text>
-  <text x="521.5" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">9 ms</text>
-  <line x1="96" y1="86" x2="700" y2="86" stroke="#c9d6e4"/>
-  <circle cx="96.0" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="116.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="140.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="161.2" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="188.7" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="209.2" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="291.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="312.2" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="329.4" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="350.0" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="398.0" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="418.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="442.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="463.2" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="490.7" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="552.4" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="573.0" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="593.6" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="610.8" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="631.4" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="658.8" cy="86" r="3.2" fill="#1e6fc7"/>
-  <circle cx="679.4" cy="86" r="3.2" fill="#1e6fc7"/>
-  <line x1="96" y1="122" x2="700" y2="122" stroke="#e3e8ee"/>
-  <circle cx="137.2" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
-  <circle cx="411.7" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
-  <circle cx="686.3" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
-  <line x1="96" y1="270.0" x2="700" y2="270.0" stroke="#b8c3cf"/>
-  <line x1="96" y1="227.1" x2="700" y2="227.1" stroke="#eef1f5"/>
-  <text x="90" y="231.1" text-anchor="end" fill="#6a7684">5 ms</text>
-  <line x1="96" y1="184.3" x2="700" y2="184.3" stroke="#eef1f5"/>
-  <text x="90" y="188.3" text-anchor="end" fill="#6a7684">10 ms</text>
-  <path d="M116.6,244.3 L140.6,244.3 L140.6,240.0 L161.2,240.0 L161.2,244.3 L188.7,244.3 L188.7,235.7 L209.2,235.7 L209.2,244.3 L291.6,244.3 L291.6,167.1 L312.2,167.1 L312.2,244.3 L329.4,244.3 L329.4,248.6 L350.0,248.6 L350.0,244.3 L398.0,244.3 L398.0,210.0 L418.6,210.0 L418.6,244.3 L442.6,244.3 L442.6,240.0 L463.2,240.0 L463.2,244.3 L490.7,244.3 L490.7,235.7 L552.4,235.7 L552.4,192.9 L573.0,192.9 L573.0,244.3 L593.6,244.3 L593.6,244.3 L610.8,244.3 L610.8,248.6 L631.4,248.6 L631.4,244.3 L658.8,244.3 L658.8,235.7 L679.4,235.7 L679.4,244.3 L700.0,244.3" fill="none" stroke="#0b5c52" stroke-width="1.8" stroke-linejoin="round"/>
-  <line x1="291.6" y1="161.1" x2="321.6" y2="147.1" stroke="#071f3c"/>
-  <text x="325.6" y="150.1" fill="#071f3c" font-weight="700">the long scan, at its exact time</text>
-  <g fill="#6a7684">
-    <text x="96.0" y="306" text-anchor="middle">0 ms</text>
-    <text x="233.3" y="306" text-anchor="middle">20 ms</text>
-    <text x="370.5" y="306" text-anchor="middle">40 ms</text>
-    <text x="507.8" y="306" text-anchor="middle">60 ms</text>
-    <text x="645.1" y="306" text-anchor="middle">80 ms</text>
-  </g>
-  <rect x="96" y="22" width="604" height="268" fill="none" stroke="#b8c3cf"/>
-  <circle cx="102" cy="322" r="3.2" fill="#1e6fc7"/><text x="110" y="326" fill="#0f1b2b">sample in the PLC, with its time</text>
-  <circle cx="372" cy="322" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/><text x="381" y="326" fill="#0f1b2b">what a network read sees</text>
-</svg>
-          <figcaption>
-            <span>Schematic: OB1 scans of different lengths. FastCapture has one sample per scan, each at its own time; a network read every 40 ms sees one now and then and cannot tell which.</span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <h3 class="indent" style="margin-top:64px">Where it makes the difference</h3>
-    <ul class="checks indent cols" style="margin-top:22px">
-      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
-      <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
-      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
-      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
-      <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
-      <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
-    </ul>
-
-    <div class="split wide-r indent" style="margin-top:56px">
-      <figure>
-        <div class="win flat" style="max-width:460px">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR FastCapture</span><span class="c"><i></i><i></i><i></i></span></div>
-          <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async" data-zoom="assets/img/dialog-fastcapture.webp" alt="PVR FastCapture export dialog: PLC time on every sample, the cycle expected, signals per data type, buffer depth, the PLC memory and how many KB a second PVR reads.">
-        </div>
-        <figcaption><span>Before the blocks are generated: how many DBs are needed, PLC memory, seconds of interruption covered and how many KB a second PVR will read.</span></figcaption>
-      </figure>
-      <div>
-        <h3>Guaranteed, and measured</h3>
-        <p style="color:var(--ink-2)">In the dialog you choose how many seconds of interruption of the reading the buffer must cover: the program works out the blocks needed and, when one 64 KB DB is not enough, spreads the buffer over several DBs (up to 8), all generated together. While running, PVR compares what the PLC produces with what the link really carries and with the gaps between reads, and says <strong>“guaranteed”</strong> or why not, before a single sample is lost.</p>
-        <p style="color:var(--ink-2)">The block measures itself on every call and writes what it costs into its own DB: run time, CPU share, samples and bytes a second. You read them online in TIA, and PVR shows them next to its own traffic and, if the CPU answers SNMP, next to the whole traffic of the PLC port with PVR's share. They are shown, never recorded. A lost sample is still counted and stated: a hole never turns into a value that stands still.</p>
-        <figure style="margin-top:22px">
-<pre class="log"><span class="t">[08:49:36.972]</span>  <span class="k">[HS]</span> FastCapture: 14 signals × 3000 slots, 26 B/sample, 90,202 B in 3 data block(s). Every sample carries the PLC's own time (100 ns): it follows whatever OB or FC calls it.
-<span class="t">[08:49:36.986]</span>  <span class="k">[HS]</span> FastCapture buffer in 3 data blocks: DB_PVR_FastCapture = DB180, DB_PVR_FastCapture_B2 = DB700, DB_PVR_FastCapture_B3 = DB701.
-<span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture is guaranteed: link 1 % used, buffer 3.0 s against a longest gap of 254 ms. …</pre>
-          <figcaption><span>An extract of the application log.</span></figcaption>
-        </figure>
-        <p style="color:var(--ink-2)">Requirements: S7-1500 (firmware 2.5 or later) or S7-1200 (firmware 4.2 or later), non-optimised DBs, PUT/GET enabled. Up to 100 signals per block. The time is when the block runs: an input updated by the bus every millisecond is as old as its last update. Blocks generated by earlier versions keep working.</p>
-      </div>
-    </div>
-
-    <div class="split wide-l indent" style="margin-top:72px">
-      <div>
-        <h3 id="web"><span>Values and recording from a browser</span><span class="pro">PRO</span></h3>
-        <p style="color:var(--ink-2)">A Windows service publishes a page that any PC on the plant network can open: live values, recent trend, disk status, start and stop of the recording.</p>
-        <p style="color:var(--ink-2)"><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
-        <div class="note warn">
-          <b>Only on a protected plant network.</b>
-          <span> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
-        </div>
-        <figure style="max-width:440px">
-          <div class="win flat"><img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="In-app hint for the web dashboard button."></div>
-          <figcaption><span>The page opens from the application; the service starts with Windows.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 11 PVR SCADA Server -->
-<section class="sec dark" id="scada">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">11</span>
-      <div>
-        <h2>PVR SCADA Server: the plant, all day, in any browser</h2>
-      </div>
-      <p class="sec-lead">PVR is for when a fault has to be understood. For the rest of the year there is its always-on server, in the same setup: a Windows service reads the S7 and OPC UA PLCs, writes every change into a history that repairs itself, evaluates the alarms and serves the plant pages drawn in the browser. Nothing is installed on the operators' PCs.</p>
-    </header>
-    <figure class="fig" style="margin-top:0">
-      <div class="win">
-        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR SCADA Server · Pages</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="assets/img/scada-pages.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-pages.webp" alt="PVR SCADA Server in the browser: a published plant page with symbols, values, a gauge, a bar, a trend, a table and the alarm list, alive with the PLC values.">
-      </div>
-      <figcaption>
-        <span>A published page, alive with the PLC values: symbols, values, gauge, bar, trend, table and alarm list, drawn in the server's editor.</span>
-      </figcaption>
-    </figure>
-    <ul class="checks indent cols" style="margin-top:48px;color:#dbe4ee">
-      <li><h3 style="color:#fff">Pages drawn in the browser</h3><p style="color:#b8c7d8">17 object types with 106 explained properties, layers, a library, versions never overwritten; publish, and every browser shows the new page.</p></li>
-      <li><h3 style="color:#fff">A history that loses nothing</h3><p style="color:#b8c7d8">Every change for a year, checked, in a second copy, repaired by itself; export as CSV and as a .drug recording that PVR opens.</p></li>
-      <li><h3 style="color:#fff">Alarms and commands with protections</h3><p style="color:#b8c7d8">Alarms with priorities, hysteresis, acknowledgements, email and webhook; writes to the PLC only on the allowed tags, with limits, confirmation, two steps and a register.</p></li>
-      <li><h3 style="color:#fff">Made for the plant network</h3><p style="color:#b8c7d8">It opens without a sign-in; passwords to look, change and command if you want them, or users and roles; audit, HTTPS from the first start, English and Italian with the help inside; a 30-day evaluation with everything, then one licence per server by tag count.</p></li>
-    </ul>
-    <div class="actions indent" style="margin-top:8px">
-      <a class="btn" href="scada.html"><span>All about PVR SCADA Server</span></a>
-      <a class="btn-line" href="datasheet-scada.html"><span>Server datasheet</span></a>
-    </div>
-  </div>
-</section>
-
-<!-- 12 Limitations -->
-<section class="sec alt" id="limiti">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">12</span>
-      <div>
-        <h2>What it does not do</h2>
-      </div>
-      <p class="sec-lead">Worth knowing before you take it to a plant.</p>
-    </header>
-    <ul class="checks minus indent cols">
-      <li><h3>It does not write to the PLC</h3><p>It only reads: it does not force variables, change the program or change the CPU state. Commands to the PLC, with their protections, belong to <a href="scada.html#comandi">PVR SCADA Server</a>.</p></li>
-      <li><h3>It does not guarantee a fixed interval</h3><p>The interval that can be reached depends on the CPU, the channels and the network: it is measured on site and shown.</p></li>
-      <li><h3>It does not read optimised blocks by address</h3><p>These blocks have no absolute addresses; OPC UA or S7comm-Plus is needed.</p></li>
-      <li><h3>It is not a programming environment</h3><p>It does not edit or compile PLC projects and does no hardware diagnostics.</p></li>
-      <li><h3>It is not a historian</h3><p>It is a tool for commissioning and fault finding, not a permanent archive of process data: for the year's history, the alarms and the plant pages there is <a href="scada.html">PVR SCADA Server</a>, in the same setup.</p></li>
-      <li><h3>It does not record without a licence</h3><p>The Free version opens and analyses recordings; connecting to the PLC, recording and exporting need a PRO licence.</p></li>
-      <li><h3>It does not need internet</h3><p>Neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- 13 Editions -->
-<section class="sec" id="edizioni">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">13</span>
-      <div>
-        <h2>Free and PRO</h2>
-      </div>
-      <p class="sec-lead">The <strong>Free version opens and analyses recordings</strong>. Connecting to the PLC, recording and exporting are <strong>PRO</strong> features, enabled by a licence file (.pvrlic) bound to the PC. Activation does not need internet; if a connection is available, the licence status is checked on the portal without sending plant data.</p>
-    </header>
-    <div class="tbl indent">
-      <table class="compare">
-        <thead>
-          <tr><th style="vertical-align:bottom"><span>Feature</span></th><th class="ed">Free</th><th class="ed col-pro">PRO</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><span>Opening .drug, .drug.gz, .csv, .txt</span></td><td class="c"><span>one file at a time</span></td><td class="c col-pro"><span>several files at once, with a synchronised time axis</span></td></tr>
-          <tr><td><span>Charts with several signals on one time axis, zoom and pan</span></td><td class="c"><i class="tick"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Vertical and horizontal markers, ΔT, Δvalue and frequency</span></td><td class="c"><i class="tick"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Statistics over the selected span and over the whole signal</span></td><td class="c"><i class="tick"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Acquisition and recording from S7-300, 400, 1200 and 1500</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>PVR FastCapture: sampling in the PLC at every scan, at the PLC's own time</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Web dashboard on the plant network</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Expression editor with the 175 functions for computed signals</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Advanced analysis on the exact instants: 36 views, 135 measurements and 68 calculations, on the file and live</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Separate analysis windows, for example on two monitors</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>CSV export, high-resolution image and copy to clipboard</span></td><td class="c"><i class="dash"></i></td><td class="c col-pro"><i class="tick"></i></td></tr>
-          <tr><td><span>Activation</span></td><td class="c"><span>no activation, no expiry, no account</span></td><td class="c col-pro"><span>licence file bound to the PC, without internet</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="note indent-m">
-      <b>If the licence expires during a recording.</b>
-      <span> The recording in progress is <strong>not interrupted</strong> and the file stays complete; PRO features switch off when the recording ends. A licence can be time-limited, perpetual or based on recording hours, and it can be reissued if lost.</span>
-    </div>
-  </div>
-</section>
-
-<!-- 14 Download -->
-<section class="sec dark" id="download">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">14</span>
-      <div>
-        <h2>Installation</h2>
-      </div>
-      <p class="sec-lead">PVR 3.2.1 is one product, with one installer for its two programs: Process Value Recorder and PVR SCADA Server. On its Options page you choose one or both; before copying anything the setup checks the PC, and each program has its own uninstaller. The installer contains everything needed: no other component to install. If you already have the program, under this name or the one it had before, the installer takes its place: settings, recordings, licence and the server's data stay (<a href="faq.html#g-nome">details</a>). Close it first.</p>
-    </header>
-    <div class="split wide-l indent">
-      <ol class="process on-dark vertical">
-        <li>
-          <div class="node">1</div>
-          <h3>Download</h3>
-          <p>The file is downloaded from GitHub. If Windows SmartScreen shows a warning, choose More info → Run anyway.</p>
-        </li>
-        <li>
-          <div class="node">2</div>
-          <h3>Install</h3>
-          <p>Choose the components: PVR, PVR SCADA Server or both. PVR installs for your Windows user; its web dashboard is optional. The server asks whether to install the Windows service: Windows asks for permission and the service starts on its own.</p>
-        </li>
-        <li>
-          <div class="node">3</div>
-          <h3>Connect</h3>
-          <p>In PVR enter the CPU address, drag the channels into the list and press REC. In the server open <span class="mono">https://localhost:8086</span>, enter the IP address of the PLC and pick the variables from its list.</p>
-        </li>
-      </ol>
-      <div class="dl-card">
-        <h3>PVR 3.2.1</h3>
-        <p style="color:var(--ink-3);margin:0">PVR + PVR SCADA Server, one setup</p>
-        <dl class="meta">
-          <dt>File</dt><dd>PVR_Setup_v3.2.1.exe</dd>
-          <dt>Size</dt><dd><span>78.1 MB</span></dd>
-          <dt>System</dt><dd><span>Windows 10 / 11, 64-bit · port 102 to the CPU · 8086 for the server's browsers</span></dd>
-        </dl>
-        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-          <span>Download for Windows</span>
-        </a>
-        <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
-          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1_Windows7.exe"><span>PVR 3.2.1 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
-          <span>141.1 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
-        </p>
-        <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
-          <a href="quickstart.html">Quick start</a> ·
-          <a href="whats-new.html">What's new</a> ·
-          <a href="datasheet.html">Datasheet</a> ·
-          <a href="scada.html#download">the server</a> ·
-          <span>no account required</span>
-        </p>
-      </div>
-    </div>
-
-    <div id="licenza" class="lic indent-m">
-      <div>
-        <h3>PRO licence: how to request it</h3>
-        <ol>
-          <li>Open PVR → <em>? → Activate PRO version</em> and copy the <em>Machine Code</em>.</li>
-          <li>Send the request from the licence portal with the code and your details. Every request is checked personally; one per PC is needed.</li>
-          <li>When the request is approved, download the <em>.pvrlic</em> file from the portal (<em>Request status</em>) and import it in the app with <em>Import licence file</em>.</li>
-        </ol>
-        <p class="host">license.processvaluerecorder.com</p>
-      </div>
-      <div class="lic-btns">
-        <a class="btn" href="https://license.processvaluerecorder.com/" target="_blank" rel="noopener"><span>Request a licence</span></a>
-        <a class="btn-line" href="https://license.processvaluerecorder.com/Public/Check" target="_blank" rel="noopener"><span>Request status</span></a>
-      </div>
-    </div>
-
-    <div class="note indent-m" style="margin-top:28px">
-      <b>Right after installation.</b>
-      <span> PVR opens and analyses recordings, one file at a time, with charts, markers and statistics. <strong>Connecting to the PLC and recording</strong> need a PRO licence (see <a href="#edizioni">the editions</a>). Activation does not need internet and the licence is bound to the PC. PVR SCADA Server runs <strong>30 days with every function</strong>; then it needs its own licence per server (see <a href="scada.html#licenza">the server licence</a>).</span>
-    </div>
-  </div>
-</section>
-
-<!-- 15 FAQ -->
-<section class="sec" id="faq">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">15</span>
-      <div>
-        <h2>Frequently asked questions</h2>
-      </div>
-    </header>
-    <div class="faq indent">
-      <details id="faq-sola-lettura">
-        <summary><span>Does it interfere with a PLC in production?</span></summary>
-        <div class="a">
-          <span>No. It only reads: it does not write variables, change the program or change the CPU state. The number of simultaneous requests is limited, and while recording the program shows how much of the connection it is using; on a shared network the HMI has priority.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>Can it reach 1 ms?</span></summary>
-        <div class="a">
-          <span>It depends on the CPU, the number of channels and the network; the application is not the limiting factor. If the CPU answers in time, 1 ms is held; otherwise the program measures the real period and suggests the interval that can be reached. For every sample guaranteed, sampling moves into the CPU with <a href="#fastcapture">PVR FastCapture</a>.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>Can I see every OB1 scan, or every execution of one of my FCs?</span></summary>
-        <div class="a">
-          <span>Yes, with PVR FastCapture: its block is called in OB1 or inside the FC, and every execution becomes a sample at the PLC's exact time. The Cycle_us channel shows how long each scan lasted. The limit is how much the link can read: the program works it out beforehand and checks it during the recording.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>And without loading blocks into the PLC?</span></summary>
-        <div class="a">
-          <span>Network reading works with nothing in the PLC and suits signals that change over tens of milliseconds or more. It cannot see every scan: the CPU answers when it has time, many scans pass between two reads and each value's time is when the answer arrived. To see every scan the PLC itself has to note it down, which is what FastCapture does.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>Does it work with optimised-access blocks?</span></summary>
-        <div class="a">
-          <span>Yes, with OPC UA or S7comm-Plus, which read by name. Not with PUT/GET, because these blocks have no absolute addresses; in that case the program reports it instead of returning zeros.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>Do I need the TIA project?</span></summary>
-        <div class="a">
-          <span>No. It helps to get the signal names, but on S7-1200/1500 the block list and structure are read from the CPU. On S7-300/400 you can use the CPU's symbol table, a tag table or the block sources.</span>
-        </div>
-      </details>
-      <details id="faq-free">
-        <summary><span>What can I do without a licence?</span></summary>
-        <div class="a">
-          <span>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
-        </div>
-      </details>
-      <details id="faq-scada">
-        <summary><span>What is the difference between PVR and PVR SCADA Server?</span></summary>
-        <div class="a">
-          <span>PVR is the recorder and analyser: it samples down to 1 ms (every scan with PVR FastCapture) when a fault has to be understood, and runs as an application on the engineer's PC. PVR SCADA Server is the always-on service that reads the PLCs all year from 50 ms up, keeps the history, the alarms and the plant pages for the browsers, and can write to the PLC with protections. They are two products in one setup; the server's history exports as a .drug recording that PVR opens. <a href="scada.html">The server's page</a>.</span>
-        </div>
-      </details>
-      <details id="faq-internet">
-        <summary><span>Does it need internet?</span></summary>
-        <div class="a">
-          <span>No, neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data. There are no cloud services and no remote access from outside the plant network.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>What files does it produce and how are they read?</span></summary>
-        <div class="a">
-          <span>A proprietary, encrypted binary format (.drug), compact while it records and organised in one folder per day. From there you export the channels and time spans you need as CSV. The program also reads CSV and TXT files from other tools.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>Can I leave it recording all night?</span></summary>
-        <div class="a">
-          <span>Yes. Files rotate by size; the oldest are deleted according to the retention period you set, without touching the recording in progress. Every row is also kept on the PC until it is in the file: if writing stops, this is reported and no rows are lost.</span>
-        </div>
-      </details>
-      <details>
-        <summary><span>What PC do I install it on?</span></summary>
-        <div class="a">
-          <span>64-bit Windows 10 or 11 with IP access to the CPU on port 102. The installer includes the required runtime. A laptop is fine. For Windows 7 SP1, 32 or 64-bit, there is a separate setup with the same functions.</span>
-        </div>
-      </details>
-    </div>
-    <p class="indent" style="margin-top:24px"><a href="faq.html" style="font-weight:600"><span>All questions about licences and procedures →</span></a></p>
-  </div>
-</section>
-
-<section class="sec alt" id="contatti">
-  <div class="wrap">
-    <header class="sec-h">
-      <span class="sec-n">16</span>
-      <div>
-        <h2>Contact</h2>
-      </div>
-      <p class="sec-lead">Open a ticket: choose the category, attach a picture or the log, and follow the answer in one place. Or write an e-mail, in English or in Italian.</p>
-    </header>
-    <p class="indent" style="margin:0 0 34px"><a class="btn" href="https://license.processvaluerecorder.com/support"><span>Open a ticket</span></a></p>
-    <div class="contacts indent">
-      <div>
-        <h3>Technical support</h3>
-        <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a>
-        <p>An error, a PLC that does not answer, a licence that does not activate. Give the version of PVR, the text of the message and the model of the CPU.</p>
-      </div>
-      <div>
-        <h3>Information and licences</h3>
-        <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a>
-        <p>The product, a quotation, the licences for one or more PCs or for a server.</p>
-      </div>
-      <div>
-        <h3>Licence portal</h3>
-        <a href="https://license.processvaluerecorder.com/">license.processvaluerecorder.com</a>
-        <p>Request a licence, see how it is going, download it again.</p>
-      </div>
-      <div>
-        <h3>Before writing</h3>
-        <a href="faq.html"><span>Frequent questions</span></a>
-        <p>Licence, requirements, installation and connection. In the program the manual opens with F1.</p>
+        <h2>Have a fault to understand?</h2>
+        <p class="after-h">Write to <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a>, in English or in Italian, or <a href="https://license.processvaluerecorder.com/support">open a ticket</a> with a picture or the log.</p>
+        <p><a href="support.html"><span>All contacts</span></a></p>
       </div>
     </div>
   </div>
@@ -1070,29 +261,28 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding; and its always-on server.</p>
+        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Made by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
         <ul>
-          <li><a href="#prodotto">How it works</a></li>
-          <li><a href="#velocita">Speed</a></li>
-          <li><a href="#analisi">Analysis</a></li>
-          <li><a href="#analisi-avanzata">Advanced analysis</a></li>
-          <li><a href="#calcolati">Computed signals</a></li>
-          <li><a href="#edizioni">Editions</a></li>
+          <li><a href="recording.html">Recording</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Editions</a></li>
+          <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Documentation</h4>
+        <h4>Resources</h4>
         <ul>
-          <li><a href="datasheet.html">Datasheet</a></li>
-          <li><a href="datasheet-scada.html">Server datasheet</a></li>
           <li><a href="quickstart.html">Quick start</a></li>
-          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="datasheet.html">PVR datasheet</a></li>
+          <li><a href="datasheet-scada.html">Server datasheet</a></li>
+          <li><a href="faq.html">Frequent questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
-          <li><a href="#limiti">What it does not do</a></li>
         </ul>
       </div>
       <div>
@@ -1107,15 +297,18 @@
       <div>
         <h4>Download</h4>
         <ul>
-          <li><a href="https://github.com/leo25122/pvr-site/releases/latest">Latest release</a></li>
+          <li><a href="download.html">Download and install</a></li>
           <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
           <li><a href="https://github.com/leo25122/pvr-site/issues">Report an issue</a></li>
+          <li><a href="EULA.txt">PVR EULA</a></li>
+          <li><a href="EULA_SCADA.txt">Server EULA</a></li>
         </ul>
       </div>
     </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG.</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
     </div>
   </div>
 </footer>
@@ -1126,7 +319,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="assets/js/functions.js?v=d85c45e9"></script>
-<script src="assets/js/site.js?v=90671c1a"></script>
+<script src="assets/js/site.js?v=144ecc4d"></script>
 </body>
 </html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_site.py from _src/fastcapture.html: edit the source, not this page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/fastcapture.html'+location.search+location.hash)})();</script>
+<title>PVR FastCapture: one sample at every PLC scan</title>
+<meta name="description" content="FastCapture stores in the PLC one sample of every signal at every scan, with the CPU time to 0.1 µs. For S7-1500 and S7-1200, loaded in RUN.">
+<link rel="canonical" href="https://www.processvaluerecorder.com/fastcapture.html">
+<link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/fastcapture.html">
+<link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/fastcapture.html">
+<link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/fastcapture.html">
+<meta http-equiv="content-language" content="en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVR">
+<meta property="og:title" content="PVR FastCapture: one sample at every PLC scan">
+<meta property="og:description" content="FastCapture stores in the PLC one sample of every signal at every scan, with the CPU time to 0.1 µs. For S7-1500 and S7-1200, loaded in RUN.">
+<meta property="og:url" content="https://www.processvaluerecorder.com/fastcapture.html">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVR – Process Value Recorder: the signals of an S7 PLC recorded and analysed">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=253d4b7c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FastCapture","item":"https://www.processvaluerecorder.com/fastcapture.html"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <nav>
+      <details class="drop here">
+        <summary><span>Product</span></summary>
+        <div>
+          <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
+          <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
+          <a href="fastcapture.html" class="here" aria-current="page"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+      <details class="drop">
+        <summary><span>Resources</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Quick start</b></a>
+          <a href="datasheet.html"><b>PVR datasheet</b></a>
+          <a href="datasheet-scada.html"><b>Server datasheet</b></a>
+          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="whats-new.html"><b>What's new</b></a>
+        </div>
+      </details>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="it/fastcapture.html" hreflang="it" lang="it" data-lang="it">IT</a><span>/</span><a href="fastcapture.html" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+      </div>
+      <a class="btn btn-sm" href="download.html"><span>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <p>Product</p>
+    <a href="recording.html">Recording</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="fastcapture.html" class="here" aria-current="page">FastCapture</a>
+    <a href="connection.html">Connection and limits</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+    <p>Resources</p>
+    <a href="quickstart.html">Quick start</a>
+    <a href="datasheet.html">PVR datasheet</a>
+    <a href="datasheet-scada.html">Server datasheet</a>
+    <a href="faq.html">Frequent questions</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="download.html">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="./">PVR</a> / <b>FastCapture</b></p>
+      <h1>PVR FastCapture: every scan, at the PLC's own time</h1>
+      <p class="lead">A network read is a snapshot taken whenever the CPU finds the time to answer: tens of milliseconds apart, and nobody sees the scans in between. FastCapture puts the sampling inside the PLC: a small block stores one sample of every signal each time it runs, with the exact time at which the PLC took it, to 0.1 µs.</p>
+    </div>
+  </section>
+
+<section class="sec" id="fastcapture">
+  <span id="ring"></span>
+  <div class="wrap">
+
+    <div class="split wide-l indent">
+      <div>
+        <h3>It follows any cycle</h3>
+        <p style="color:var(--ink-2)">Every sample carries the PLC's clock to 0.1 µs. No sampling time is set in the PLC: the block is called where the signals are needed and the recording follows the real cycle of whatever calls it.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th><span>Called in</span></th><th><span>What you see</span></th></tr></thead>
+            <tbody>
+              <tr><td><span>a cyclic interrupt OB</span></td><td><span>every cycle of that OB, with the jitter it really has</span></td></tr>
+              <tr><td>OB1</td><td><span>every scan, short or long: a 12 ms scan instead of 3 shows as 12 ms</span></td></tr>
+              <tr><td><span>one of your FCs</span></td><td><span>every time that FC really runs; when it is not executed there is no sample, and the gap is the information</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--ink-2)">Next to the signals there is one more channel, <strong>Cycle_us</strong>: the time since the previous sample. It is the scan time of that block moment by moment, on the same axis as the signals.</p>
+        <div class="editor" style="margin-top:26px">
+          <div class="bar">In the PLC program</div>
+          <div class="code"><span class="f">"FC_PVR_FastCaptureMap"</span>();<br><span class="f">"FC_PVR_FastCapture"</span>(Enable := <span class="n">TRUE</span>, MinGap_us := <span class="n">0</span>);</div>
+        </div>
+        <p style="color:var(--ink-2);margin-top:14px">The program generates the three blocks and they load with the CPU in RUN: no user data type, no full download. PVR finds the block by itself, even while Enable is still FALSE, and starts when Enable goes TRUE.</p>
+        <p style="color:var(--ink-2);margin-top:14px">The real names of the signals come from the program: right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PVR reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
+        <p style="color:var(--ink-2);margin-top:14px">The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every slot (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
+        <p style="color:var(--ink-2);margin-top:14px">A <strong>formula</strong> on a FastCapture channel is computed at every step on screen too: its lane, its detail window and its value in the list follow the PLC's step, with the file's own rule (a formula with a network channel too, or a formula of a formula).</p>
+      </div>
+      <div>
+        <figure class="schema">
+<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
+  <title>Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms</title>
+  <rect x="96" y="22" width="604" height="268" fill="#fff"/>
+  <line x1="96.0" y1="22" x2="96.0" y2="290" stroke="#eef1f5"/>
+  <line x1="164.6" y1="22" x2="164.6" y2="290" stroke="#eef1f5"/>
+  <line x1="233.3" y1="22" x2="233.3" y2="290" stroke="#eef1f5"/>
+  <line x1="301.9" y1="22" x2="301.9" y2="290" stroke="#eef1f5"/>
+  <line x1="370.5" y1="22" x2="370.5" y2="290" stroke="#eef1f5"/>
+  <line x1="439.2" y1="22" x2="439.2" y2="290" stroke="#eef1f5"/>
+  <line x1="507.8" y1="22" x2="507.8" y2="290" stroke="#eef1f5"/>
+  <line x1="576.5" y1="22" x2="576.5" y2="290" stroke="#eef1f5"/>
+  <line x1="645.1" y1="22" x2="645.1" y2="290" stroke="#eef1f5"/>
+  <g fill="#3d4b5c" font-weight="700">
+    <text x="8" y="47">OB1</text>
+    <text x="8" y="91">FastCapture</text>
+    <text x="8" y="127">Network read</text>
+    <text x="8" y="176">Cycle_us</text>
+  </g>
+  <rect x="96.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="116.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="140.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="161.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="188.7" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="209.2" y="32" width="82.4" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="291.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="312.2" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="329.4" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="350.0" y="32" width="48.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="398.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="418.6" y="32" width="24.0" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="442.6" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="463.2" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="490.7" y="32" width="61.8" height="22" fill="#fbe3c4" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="552.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="573.0" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="593.6" y="32" width="17.2" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="610.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="631.4" y="32" width="27.5" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="658.8" y="32" width="20.6" height="22" fill="#dbe9f8" stroke="#9fb6cf" stroke-width=".8"/>
+  <rect x="679.4" y="32" width="20.6" height="22" fill="#eef4fb" stroke="#9fb6cf" stroke-width=".8"/>
+  <text x="250.4" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">12 ms</text>
+  <text x="521.5" y="47" text-anchor="middle" fill="#8a4b00" font-weight="700">9 ms</text>
+  <line x1="96" y1="86" x2="700" y2="86" stroke="#c9d6e4"/>
+  <circle cx="96.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="116.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="140.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="161.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="188.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="209.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="291.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="312.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="329.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="350.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="398.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="418.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="442.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="463.2" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="490.7" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="552.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="573.0" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="593.6" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="610.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="631.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="658.8" cy="86" r="3.2" fill="#1e6fc7"/>
+  <circle cx="679.4" cy="86" r="3.2" fill="#1e6fc7"/>
+  <line x1="96" y1="122" x2="700" y2="122" stroke="#e3e8ee"/>
+  <circle cx="137.2" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="411.7" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <circle cx="686.3" cy="122" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/>
+  <line x1="96" y1="270.0" x2="700" y2="270.0" stroke="#b8c3cf"/>
+  <line x1="96" y1="227.1" x2="700" y2="227.1" stroke="#eef1f5"/>
+  <text x="90" y="231.1" text-anchor="end" fill="#6a7684">5 ms</text>
+  <line x1="96" y1="184.3" x2="700" y2="184.3" stroke="#eef1f5"/>
+  <text x="90" y="188.3" text-anchor="end" fill="#6a7684">10 ms</text>
+  <path d="M116.6,244.3 L140.6,244.3 L140.6,240.0 L161.2,240.0 L161.2,244.3 L188.7,244.3 L188.7,235.7 L209.2,235.7 L209.2,244.3 L291.6,244.3 L291.6,167.1 L312.2,167.1 L312.2,244.3 L329.4,244.3 L329.4,248.6 L350.0,248.6 L350.0,244.3 L398.0,244.3 L398.0,210.0 L418.6,210.0 L418.6,244.3 L442.6,244.3 L442.6,240.0 L463.2,240.0 L463.2,244.3 L490.7,244.3 L490.7,235.7 L552.4,235.7 L552.4,192.9 L573.0,192.9 L573.0,244.3 L593.6,244.3 L593.6,244.3 L610.8,244.3 L610.8,248.6 L631.4,248.6 L631.4,244.3 L658.8,244.3 L658.8,235.7 L679.4,235.7 L679.4,244.3 L700.0,244.3" fill="none" stroke="#0b5c52" stroke-width="1.8" stroke-linejoin="round"/>
+  <line x1="291.6" y1="161.1" x2="321.6" y2="147.1" stroke="#071f3c"/>
+  <text x="325.6" y="150.1" fill="#071f3c" font-weight="700">the long scan, at its exact time</text>
+  <g fill="#6a7684">
+    <text x="96.0" y="306" text-anchor="middle">0 ms</text>
+    <text x="233.3" y="306" text-anchor="middle">20 ms</text>
+    <text x="370.5" y="306" text-anchor="middle">40 ms</text>
+    <text x="507.8" y="306" text-anchor="middle">60 ms</text>
+    <text x="645.1" y="306" text-anchor="middle">80 ms</text>
+  </g>
+  <rect x="96" y="22" width="604" height="268" fill="none" stroke="#b8c3cf"/>
+  <circle cx="102" cy="322" r="3.2" fill="#1e6fc7"/><text x="110" y="326" fill="#0f1b2b">sample in the PLC, with its time</text>
+  <circle cx="372" cy="322" r="4" fill="#fff" stroke="#6a7684" stroke-width="1.6"/><text x="381" y="326" fill="#0f1b2b">what a network read sees</text>
+</svg>
+          <figcaption>
+            <span>Schematic: OB1 scans of different lengths. FastCapture has one sample per scan, each at its own time; a network read every 40 ms sees one now and then and cannot tell which.</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="indent" style="margin-top:64px">Where it makes the difference</h3>
+    <ul class="checks indent cols" style="margin-top:22px">
+      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
+      <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
+      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
+      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
+      <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
+      <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
+    </ul>
+
+    <div class="split wide-r indent" style="margin-top:56px">
+      <figure>
+        <div class="win flat" style="max-width:460px">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR FastCapture</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async" data-zoom="assets/img/dialog-fastcapture.webp" alt="PVR FastCapture export dialog: PLC time on every sample, the cycle expected, signals per data type, buffer depth, the PLC memory and how many KB a second PVR reads.">
+        </div>
+        <figcaption><span>Before the blocks are generated: how many DBs are needed, PLC memory, seconds of interruption covered and how many KB a second PVR will read.</span></figcaption>
+      </figure>
+      <div>
+        <h3>Guaranteed, and measured</h3>
+        <p style="color:var(--ink-2)">In the dialog you choose how many seconds of interruption of the reading the buffer must cover: the program works out the blocks needed and, when one 64 KB DB is not enough, spreads the buffer over several DBs (up to 8), all generated together. While running, PVR compares what the PLC produces with what the link really carries and with the gaps between reads, and says <strong>“guaranteed”</strong> or why not, before a single sample is lost.</p>
+        <p style="color:var(--ink-2)">The block measures itself on every call and writes what it costs into its own DB: run time, CPU share, samples and bytes a second. You read them online in TIA, and PVR shows them next to its own traffic and, if the CPU answers SNMP, next to the whole traffic of the PLC port with PVR's share. They are shown, never recorded. A lost sample is still counted and stated: a hole never turns into a value that stands still.</p>
+        <figure style="margin-top:22px">
+<pre class="log"><span class="t">[08:49:36.972]</span>  <span class="k">[HS]</span> FastCapture: 14 signals × 3000 slots, 26 B/sample, 90,202 B in 3 data block(s). Every sample carries the PLC's own time (100 ns): it follows whatever OB or FC calls it.
+<span class="t">[08:49:36.986]</span>  <span class="k">[HS]</span> FastCapture buffer in 3 data blocks: DB_PVR_FastCapture = DB180, DB_PVR_FastCapture_B2 = DB700, DB_PVR_FastCapture_B3 = DB701.
+<span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture is guaranteed: link 1 % used, buffer 3.0 s against a longest gap of 254 ms. …</pre>
+          <figcaption><span>An extract of the application log.</span></figcaption>
+        </figure>
+        <p style="color:var(--ink-2)">Requirements: S7-1500 (firmware 2.5 or later) or S7-1200 (firmware 4.2 or later), non-optimised DBs, PUT/GET enabled. Up to 100 signals per block. The time is when the block runs: an input updated by the bus every millisecond is as old as its last update. Blocks generated by earlier versions keep working.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
+        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Made by Leonardo Dogariu.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="recording.html">Recording</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Editions</a></li>
+          <li><a href="licence.html">Request a licence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="quickstart.html">Quick start</a></li>
+          <li><a href="datasheet.html">PVR datasheet</a></li>
+          <li><a href="datasheet-scada.html">Server datasheet</a></li>
+          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="whats-new.html">What's new</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
+          <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Information and licences</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><a href="https://license.processvaluerecorder.com/">Licence portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="download.html">Download and install</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site/issues">Report an issue</a></li>
+          <li><a href="EULA.txt">PVR EULA</a></li>
+          <li><a href="EULA_SCADA.txt">Server EULA</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
+    <div class="legal">
+      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js?v=144ecc4d"></script>
+</body>
+</html>

@@ -12,14 +12,23 @@ Support: <support@processvaluerecorder.com> · information and licences: <info@p
 ```
 _src/               the SOURCES of the pages: one file per page, both languages in it. Not served by GitHub Pages
                     (a folder whose name starts with _), and marked noindex in case it ever were
-index.html          the product story (hero, workspace, speed, analysis, editions, FAQ)
+                    _header.html and _footer.html: the menu and the foot of every page, written once
+index.html          the home page: what PVR does, in short, and the way to every other page
+recording.html      how to record, the Live window, speed, what the file guarantees, the web page
+analysis.html       markers and statistics, advanced analysis, computed channels with the 175 functions
+fastcapture.html    PVR FastCapture
+connection.html     connections and CPUs, signal names, what PVR does not do
+editions.html       Free and PRO, feature by feature
+licence.html        how to request a licence, for PVR and for the server
+download.html       the setups and the installation: version, file name, size and links of a release are here
+support.html        tickets and addresses
 datasheet.html      the technical datasheet of PVR, DS-PVR-32 — prints as a proper document
 scada.html          the product story of PVR SCADA Server (hero, how it works, pages, history, alarms, licence, FAQ)
 datasheet-scada.html  the technical datasheet of the server, DS-PVRS-32
 faq.html            licensing, requirements and procedures, with the server's own group
 quickstart.html     from installing to the first recorded file, in ten steps
 whats-new.html      what is new in the current version (its source is written by the product's release tools)
-it/                 the same seven pages in Italian
+it/                 the same pages in Italian
 404.html            served by GitHub Pages for unknown paths; the only page that keeps both languages
 sitemap.xml         every page of both languages, each with its other language
 llms.txt            what the site is and where its pages are, for the programs that read it for an AI assistant
@@ -64,7 +73,13 @@ head stops the build.
 The `IT / EN` links at the top lead to the same page in the other language and keep the place in the page; the choice
 is remembered. An English page leads an Italian browser to its Italian page only while no choice was made.
 
-A new page: add its source to `_src` and one line to `PAGES` in `tools/build_site.py`.
+A new page: add its source to `_src`, with an empty `<header class="top"></header>` and `<footer></footer>`, one line to
+`PAGES` in `tools/build_site.py`, and its link to `_src/_header.html` and `_src/_footer.html`. The build puts the shared
+menu and foot in every page, also where a source still has its own (`whats-new.html`, written by the release tools). The
+version beside the logo is in `_src/_header.html`.
+
+The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
+as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.
 
 ## Images
 

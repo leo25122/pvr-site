@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
+</head>
+<body data-title-it="Scarica e installa PVR per Windows" data-title-en="Download and install PVR for Windows"
+      data-desc-it="Il setup di PVR per Windows 10 e 11 a 64 bit, con Process Value Recorder e PVR SCADA Server, e il setup separato per Windows 7 SP1."
+      data-desc-en="The PVR setup for 64-bit Windows 10 and 11, with Process Value Recorder and PVR SCADA Server, and the separate setup for Windows 7 SP1.">
+
+<header class="top"></header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Scarica</b><b data-en>Download</b></p>
+      <h1 data-it>Scarica e installa</h1>
+      <h1 data-en>Download and install</h1>
+      <p class="lead" data-it>PVR 3.2.1 è un solo prodotto, con un solo file di installazione per i suoi due programmi: Process Value Recorder e PVR SCADA Server. Nella pagina Opzioni scegli uno dei due o entrambi; prima di copiare i file il setup controlla il PC, e ogni programma ha il suo disinstallatore. L'installazione contiene tutto il necessario: nessun altro componente da installare. Se hai già il programma, con questo nome o con quello che aveva prima, il setup ne prende il posto: impostazioni, registrazioni, licenza e dati del server restano (<a href="faq.html#g-nome">dettagli</a>). Chiudilo prima.</p>
+      <p class="lead" data-en>PVR 3.2.1 is one product, with one installer for its two programs: Process Value Recorder and PVR SCADA Server. On its Options page you choose one or both; before copying anything the setup checks the PC, and each program has its own uninstaller. The installer contains everything needed: no other component to install. If you already have the program, under this name or the one it had before, the installer takes its place: settings, recordings, licence and the server's data stay (<a href="faq.html#g-nome">details</a>). Close it first.</p>
+    </div>
+  </section>
+
+<section class="sec dark" id="download">
+  <div class="wrap">
+    <div class="split wide-l indent">
+      <ol class="process on-dark vertical">
+        <li>
+          <div class="node">1</div>
+          <h3 data-it>Scarica</h3><h3 data-en>Download</h3>
+          <p data-it>Il file si scarica da GitHub. Se Windows SmartScreen mostra un avviso, scegli Ulteriori informazioni → Esegui comunque.</p>
+          <p data-en>The file is downloaded from GitHub. If Windows SmartScreen shows a warning, choose More info → Run anyway.</p>
+        </li>
+        <li>
+          <div class="node">2</div>
+          <h3 data-it>Installa</h3><h3 data-en>Install</h3>
+          <p data-it>Scegli i componenti: PVR, PVR SCADA Server o entrambi. PVR si installa per il tuo utente Windows; la sua dashboard web è facoltativa. Il server chiede se installare il servizio di Windows: Windows chiede l'autorizzazione e il servizio parte da solo.</p>
+          <p data-en>Choose the components: PVR, PVR SCADA Server or both. PVR installs for your Windows user; its web dashboard is optional. The server asks whether to install the Windows service: Windows asks for permission and the service starts on its own.</p>
+        </li>
+        <li>
+          <div class="node">3</div>
+          <h3 data-it>Collega</h3><h3 data-en>Connect</h3>
+          <p data-it>In PVR inserisci l'indirizzo della CPU, trascina i canali nell'elenco e avvia REC. Nel server apri <span class="mono">https://localhost:8086</span>, scrivi l'indirizzo IP del PLC e scegli le variabili dal suo elenco.</p>
+          <p data-en>In PVR enter the CPU address, drag the channels into the list and press REC. In the server open <span class="mono">https://localhost:8086</span>, enter the IP address of the PLC and pick the variables from its list.</p>
+        </li>
+      </ol>
+      <div class="dl-card">
+        <h3>PVR 3.2.1</h3>
+        <p style="color:var(--ink-3);margin:0" data-it>PVR + PVR SCADA Server, un solo setup</p>
+        <p style="color:var(--ink-3);margin:0" data-en>PVR + PVR SCADA Server, one setup</p>
+        <dl class="meta">
+          <dt>File</dt><dd>PVR_Setup_v3.2.1.exe</dd>
+          <dt data-it>Dimensione</dt><dt data-en>Size</dt><dd><span data-it>78,1 MB</span><span data-en>78.1 MB</span></dd>
+          <dt data-it>Sistema</dt><dt data-en>System</dt><dd><span data-it>Windows 10 / 11, 64 bit · porta 102 verso la CPU · 8086 per i browser del server</span><span data-en>Windows 10 / 11, 64-bit · port 102 to the CPU · 8086 for the server's browsers</span></dd>
+        </dl>
+        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
+          <span data-it>Scarica per Windows</span><span data-en>Download for Windows</span>
+        </a>
+        <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
+          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1_Windows7.exe"><span data-it>PVR 3.2.1 per Windows 7 SP1 (32 e 64 bit)</span><span data-en>PVR 3.2.1 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
+          <span data-it>141,1 MB, installa .NET Framework 4.8 se manca; il server è solo per Windows 10 / 11</span><span data-en>141.1 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
+        </p>
+        <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
+          <a href="quickstart.html" data-it>Guida rapida</a><a href="quickstart.html" data-en>Quick start</a> ·
+          <a href="whats-new.html" data-it>Novità</a><a href="whats-new.html" data-en>What's new</a> ·
+          <a href="datasheet.html" data-it>Scheda tecnica</a><a href="datasheet.html" data-en>Datasheet</a> ·
+          <a href="scada.html#download" data-it>il server</a><a href="scada.html#download" data-en>the server</a> ·
+          <span data-it>nessun account richiesto</span><span data-en>no account required</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="note indent-m" style="margin-top:28px">
+      <b data-it>Subito dopo l'installazione.</b><b data-en>Right after installation.</b>
+      <span data-it> PVR apre e analizza le registrazioni, un file alla volta, con grafici, marker e statistiche. Per <strong>collegarsi al PLC e registrare</strong> serve la licenza PRO (vedi <a href="editions.html">le edizioni</a>). L'attivazione non richiede internet e la licenza è legata al PC. PVR SCADA Server funziona <strong>30 giorni con ogni funzione</strong>; poi serve la sua licenza per server (vedi <a href="scada.html#licenza">la licenza del server</a>).</span>
+      <span data-en> PVR opens and analyses recordings, one file at a time, with charts, markers and statistics. <strong>Connecting to the PLC and recording</strong> need a PRO licence (see <a href="editions.html">the editions</a>). Activation does not need internet and the licence is bound to the PC. PVR SCADA Server runs <strong>30 days with every function</strong>; then it needs its own licence per server (see <a href="scada.html#licenza">the server licence</a>).</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer></footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

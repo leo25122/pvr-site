@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_site.py from _src/analysis.html: edit the source, not this page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/analysis.html'+location.search+location.hash)})();</script>
+<title>Analysing recordings: markers, spectrum, formulas | PVR</title>
+<meta name="description" content="The analysis in PVR: markers, statistics and drawings on the chart, 36 advanced views on the exact instants and 175 functions for computed channels.">
+<link rel="canonical" href="https://www.processvaluerecorder.com/analysis.html">
+<link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/analysis.html">
+<link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/analysis.html">
+<link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/analysis.html">
+<meta http-equiv="content-language" content="en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVR">
+<meta property="og:title" content="Analysing recordings: markers, spectrum, formulas | PVR">
+<meta property="og:description" content="The analysis in PVR: markers, statistics and drawings on the chart, 36 advanced views on the exact instants and 175 functions for computed channels.">
+<meta property="og:url" content="https://www.processvaluerecorder.com/analysis.html">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVR – Process Value Recorder: the signals of an S7 PLC recorded and analysed">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=253d4b7c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://www.processvaluerecorder.com/analysis.html"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <nav>
+      <details class="drop here">
+        <summary><span>Product</span></summary>
+        <div>
+          <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
+          <a href="analysis.html" class="here" aria-current="page"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+      <details class="drop">
+        <summary><span>Resources</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Quick start</b></a>
+          <a href="datasheet.html"><b>PVR datasheet</b></a>
+          <a href="datasheet-scada.html"><b>Server datasheet</b></a>
+          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="whats-new.html"><b>What's new</b></a>
+        </div>
+      </details>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="it/analysis.html" hreflang="it" lang="it" data-lang="it">IT</a><span>/</span><a href="analysis.html" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+      </div>
+      <a class="btn btn-sm" href="download.html"><span>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <p>Product</p>
+    <a href="recording.html">Recording</a>
+    <a href="analysis.html" class="here" aria-current="page">Analysis</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="connection.html">Connection and limits</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+    <p>Resources</p>
+    <a href="quickstart.html">Quick start</a>
+    <a href="datasheet.html">PVR datasheet</a>
+    <a href="datasheet-scada.html">Server datasheet</a>
+    <a href="faq.html">Frequent questions</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="download.html">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="./">PVR</a> / <b>Analysis</b></p>
+      <h1>The same tools for recorded files and for live data</h1>
+      <p class="lead">The analysis window opens both on a recording and on a signal being acquired. Other channels are added by dragging them in and are overlaid on the same chart.</p>
+      <ul class="onpage">
+        <li><a href="#analisi"><span>Markers and statistics</span></a></li>
+        <li><a href="#analisi-avanzata"><span>Advanced analysis</span></a></li>
+        <li><a href="#calcolati"><span>Computed channels</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec alt" id="analisi">
+  <div class="wrap">
+    <figure>
+        <div class="win callouts">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Analysis</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div style="position:relative" data-zoom="assets/img/analysis.webp">
+            <img src="assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
+                 alt="PVR analysis window: signal list, global statistics, three signals on one time axis and the marker tools.">
+            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
+            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
+            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
+            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
+          </div>
+        </div>
+    </figure>
+    <ol class="legend">
+      <li data-n="1"><b>1</b><span>The signals in the file, switched on one by one.</span></li>
+      <li data-n="2"><b>2</b><span>Statistics per signal: minimum, maximum, mean, RMS, sample count and period.</span></li>
+      <li data-n="3"><b>3</b><span>Three signals on one time axis, one sample every 10 ms.</span></li>
+      <li data-n="4"><b>4</b><span>Vertical and horizontal markers, zoom and chart copy.</span></li>
+    </ol>
+    <div class="ruled" style="margin-top:56px">
+      <div>
+        <h3>Markers and measurements</h3>
+        <p>Vertical and horizontal markers with time difference, value difference and the matching frequency. The comparison table can be copied into a report.</p>
+      </div>
+      <div>
+        <h3>Statistics</h3>
+        <p>Minimum, maximum, peak-to-peak, mean, RMS and standard deviation, over the selected span and over the whole signal, with the number of samples and the real period.</p>
+      </div>
+      <div>
+        <h3><span>Separate analysis windows</span><span class="pro">PRO</span></h3>
+        <p>Each analysis opens in its own window, for example one per monitor, with different zoom levels on the same instant.</p>
+      </div>
+    </div>
+    <div class="pair" style="grid-template-columns:3fr 2fr;margin-top:56px">
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-drawings.webp" width="1172" height="630" loading="lazy" decoding="async" data-zoom="assets/img/analysis-drawings.webp" alt="Detailed analysis window with the drawing bar open: a circle and an arrow on a step, a text, a measure with time, difference and slope, a horizontal line, a rectangle and a hyperbola."></div>
+        <figcaption><span>The drawing bar on a demonstration recording: circle, arrow, text, measure, horizontal line, rectangle and hyperbola.</span></figcaption>
+      </figure>
+      <div>
+        <h3><span>Drawing on the chart</span><span class="pro">PRO</span></h3>
+        <p>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines straighten by themselves, or go to 45°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
+        <p>Drawings go into the exported picture, never into the recording.</p>
+      </div>
+    </div>
+    <div class="pair" style="grid-template-columns:3fr 2fr">
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Marker analysis table: time difference, frequency and per-signal differences between markers."></div>
+        <figcaption><span>ΔT, frequency and every signal's difference between two markers.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="g2" style="gap:14px">
+          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-stats.webp"><img src="assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Global statistics per signal: min, max, peak-to-peak, average, RMS, standard deviation, sample count and sampling step."></div>
+          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-summary.webp"><img src="assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Per-signal summary with minimum, maximum, peak-to-peak, average, RMS, sample count and sampling step."></div>
+        </div>
+        <figcaption><span>Overall statistics and the per-signal summary, with the number of samples and the sampling period.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="analisi-avanzata">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2><span>Advanced analysis on the exact instants</span><span class="pro">PRO</span></h2>
+      </div>
+      <p class="sec-lead"><em>Tools → Advanced analysis…</em> opens a window that measures, calculates and draws the signals with the true instant of every sample, in 100 ns units: every result comes from the samples, never from the pixels of the chart. With the <em>Advanced analysis</em> button of the Live window the same window works on the signals being acquired and gives the same results as the recorded file.</p>
+    </header>
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Advanced analysis</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv.webp" alt="Advanced analysis window: harmonics of a motor current with THD, a table of measurements with their units and two calculations.">
+      </div>
+      <figcaption><span>Harmonics of a current, measurements with their units and two calculations, on demonstration signals sampled at about 1 ms. Under each title the method line says on how many samples, with which spacing and with which resolution the result was computed.</span></figcaption>
+    </figure>
+    <div class="ruled" style="margin-top:56px">
+      <div>
+        <h3>36 views</h3>
+        <p>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings, the cursor and the markers of the other windows, and exports as a picture or as CSV data.</p>
+      </div>
+      <div>
+        <h3>135 measurements and 68 calculations</h3>
+        <p>Measurements in the channel's unit, such as THD, SNR, rise time, overshoot, the delay between two signals and pulse widths: a click on a measurement shows where it was taken. The calculations give new signals (16 filters, derivatives, integrals…) that, on a recording, can be added to the signal list of the main window.</p>
+      </div>
+      <div>
+        <h3>Live as from the file</h3>
+        <p>The same acquisition analysed in Live and then from the recorded file gives the same results in every view, measurement and calculation. Samples that are not evenly spaced are not treated as if they were, and a view that cannot be computed says why instead of showing a misleading result.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-adv-step.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-step.webp" alt="Step response view: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart, and a table with initial and final value, rise time, time constant, overshoot and settling time."></div>
+        <figcaption><span>Step response: the ±2 % band, the 10 % and 90 % points, the peak and the first-order model on the chart; initial and final value, rise time, time constant, overshoot and settling time in the table.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat"><img src="assets/img/analysis-adv-pulses.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="assets/img/analysis-adv-pulses.webp" alt="Duration histogram of the periods of a pulse signal, with the mean and ±3σ lines, and a table with count, mean, standard deviation, shortest and longest period."></div>
+        <figcaption><span>Pulses of a sensor: histogram of the periods with the mean and ±3σ; count, mean, standard deviation (the jitter), shortest and longest period in the table.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calcolati">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2><span>Channels computed from formulas</span><span class="pro">PRO</span></h2>
+      </div>
+    </header>
+    <div class="split wide-r indent" style="align-items:center">
+      <div>
+        <p style="font-size:1.12rem;color:var(--ink-2);margin:0">Derivatives, integrals, filters in Hz, moving-window statistics, edges, timers and frequency analysis. Functions can be combined and applied to other computed channels too; the editor previews the curve as you type.</p>
+      </div>
+      <figure>
+        <div class="win fx">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Expression editor</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div class="fx-code" id="fx-code"><span class="f">DIFF</span>(<span class="f">LPF</span>(<span class="s">Pressure</span>, <span class="n">8</span>))</div>
+          <div class="fx-legend"><span class="raw">input signal</span><span class="res">result</span></div>
+          <canvas id="fx-plot" aria-hidden="true"></canvas>
+          <div class="fx-foot"><span id="fx-label"><span>derivative of a pressure filtered at 8 Hz</span></span><span class="ok">&#10003; ok</span></div>
+        </div>
+        <figcaption><span>Example expressions with the curve preview (demonstration animation).</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="indent" style="margin-top:64px">
+      <h3 style="font-size:1.5rem"><span>The 175 available functions</span></h3>
+      <p style="color:var(--ink-3);margin:0">The list is generated from the application's code and matches the functions the editor accepts.</p>
+      <div class="fw-tools" id="fnwall-tools">
+        <span class="fw-search" id="fnwall-search">
+          <input id="fnwall-q" type="search" placeholder="Search" aria-label="Search a function">
+        </span>
+      </div>
+      <div class="fw" id="fnwall"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
+        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Made by Leonardo Dogariu.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="recording.html">Recording</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Editions</a></li>
+          <li><a href="licence.html">Request a licence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="quickstart.html">Quick start</a></li>
+          <li><a href="datasheet.html">PVR datasheet</a></li>
+          <li><a href="datasheet-scada.html">Server datasheet</a></li>
+          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="whats-new.html">What's new</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
+          <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Information and licences</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><a href="https://license.processvaluerecorder.com/">Licence portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="download.html">Download and install</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site/issues">Report an issue</a></li>
+          <li><a href="EULA.txt">PVR EULA</a></li>
+          <li><a href="EULA_SCADA.txt">Server EULA</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
+    <div class="legal">
+      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/functions.js?v=d85c45e9"></script>
+<script src="assets/js/site.js?v=144ecc4d"></script>
+</body>
+</html>

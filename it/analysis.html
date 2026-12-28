@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_site.py from _src/analysis.html: edit the source, not this page. -->
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analisi delle registrazioni: marker, spettro, formule | PVR</title>
+<meta name="description" content="L'analisi di PVR: marker, statistiche e disegni sul grafico, 36 viste avanzate sugli istanti esatti e 175 funzioni per i canali calcolati.">
+<link rel="canonical" href="https://www.processvaluerecorder.com/it/analysis.html">
+<link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/analysis.html">
+<link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/analysis.html">
+<link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/analysis.html">
+<meta http-equiv="content-language" content="it">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVR">
+<meta property="og:title" content="Analisi delle registrazioni: marker, spettro, formule | PVR">
+<meta property="og:description" content="L'analisi di PVR: marker, statistiche e disegni sul grafico, 36 viste avanzate sugli istanti esatti e 175 funzioni per i canali calcolati.">
+<meta property="og:url" content="https://www.processvaluerecorder.com/it/analysis.html">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-it.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVR – Process Value Recorder: i segnali di un PLC S7 registrati e analizzati">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon-192.png">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=253d4b7c">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Analisi","item":"https://www.processvaluerecorder.com/it/analysis.html"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <nav>
+      <details class="drop here">
+        <summary><span>Prodotto</span></summary>
+        <div>
+          <a href="recording.html"><b>Registrazione</b><span>Canali, trigger, tempi di lettura</span></a>
+          <a href="analysis.html" class="here" aria-current="page"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
+          <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Edizioni</a>
+      <a href="licence.html">Licenza</a>
+      <details class="drop">
+        <summary><span>Risorse</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Guida rapida</b></a>
+          <a href="datasheet.html"><b>Scheda tecnica di PVR</b></a>
+          <a href="datasheet-scada.html"><b>Scheda tecnica del server</b></a>
+          <a href="faq.html"><b>Domande frequenti</b></a>
+          <a href="whats-new.html"><b>Novità</b></a>
+        </div>
+      </details>
+      <a href="support.html">Supporto</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Lingua">
+        <a href="analysis.html" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a><span>/</span><a href="../analysis.html" hreflang="en" lang="en" data-lang="en">EN</a>
+      </div>
+      <a class="btn btn-sm" href="download.html"><span>Scarica</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <p>Prodotto</p>
+    <a href="recording.html">Registrazione</a>
+    <a href="analysis.html" class="here" aria-current="page">Analisi</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="connection.html">Collegamento e limiti</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Edizioni</a>
+      <a href="licence.html">Licenza</a>
+    <p>Risorse</p>
+    <a href="quickstart.html">Guida rapida</a>
+    <a href="datasheet.html">Scheda tecnica di PVR</a>
+    <a href="datasheet-scada.html">Scheda tecnica del server</a>
+    <a href="faq.html">Domande frequenti</a>
+    <a href="whats-new.html">Novità</a>
+    <a href="support.html">Supporto</a>
+    <a href="download.html">Scarica</a>
+  </div>
+</header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="./">PVR</a> / <b>Analisi</b></p>
+      <h1>Stessi strumenti per i file registrati e per i dati in acquisizione</h1>
+      <p class="lead">La finestra di analisi si apre sia su una registrazione sia su un segnale in acquisizione. Gli altri canali si aggiungono trascinandoli e vengono sovrapposti sullo stesso grafico.</p>
+      <ul class="onpage">
+        <li><a href="#analisi"><span>Marker e statistiche</span></a></li>
+        <li><a href="#analisi-avanzata"><span>Analisi avanzata</span></a></li>
+        <li><a href="#calcolati"><span>Canali calcolati</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec alt" id="analisi">
+  <div class="wrap">
+    <figure>
+        <div class="win callouts">
+          <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR · Analisi</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div style="position:relative" data-zoom="../assets/img/analysis.webp">
+            <img src="../assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
+                 alt="Finestra di analisi di PVR: elenco dei segnali, statistiche globali, tre segnali su un solo asse del tempo e gli strumenti dei marker.">
+            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
+            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
+            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
+            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
+          </div>
+        </div>
+    </figure>
+    <ol class="legend">
+      <li data-n="1"><b>1</b><span>Segnali del file, attivabili uno per uno.</span></li>
+      <li data-n="2"><b>2</b><span>Statistiche per segnale: minimo, massimo, media, RMS, numero di campioni e periodo.</span></li>
+      <li data-n="3"><b>3</b><span>Tre segnali sullo stesso asse dei tempi, un campione ogni 10 ms.</span></li>
+      <li data-n="4"><b>4</b><span>Marker verticali e orizzontali, zoom e copia del grafico.</span></li>
+    </ol>
+    <div class="ruled" style="margin-top:56px">
+      <div>
+        <h3>Marker e misure</h3>
+        <p>Marker verticali e orizzontali con differenza di tempo, differenza di valore e frequenza corrispondente. La tabella dei confronti si può copiare in un rapporto.</p>
+      </div>
+      <div>
+        <h3>Statistiche</h3>
+        <p>Minimo, massimo, picco-picco, media, RMS e deviazione standard, sul tratto selezionato e sull'intero segnale, con il numero di campioni e il periodo reale.</p>
+      </div>
+      <div>
+        <h3><span>Finestre di analisi separate</span><span class="pro">PRO</span></h3>
+        <p>Ogni analisi si apre in una finestra indipendente, ad esempio una per monitor, con zoom diversi sullo stesso istante.</p>
+      </div>
+    </div>
+    <div class="pair" style="grid-template-columns:3fr 2fr;margin-top:56px">
+      <figure>
+        <div class="win flat"><img src="../assets/img/analysis-drawings.webp" width="1172" height="630" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-drawings.webp" alt="Finestra di analisi dettagliata con la barra di disegno aperta: un cerchio e una freccia su un gradino, un testo, una misura con tempo, differenza e pendenza, una linea orizzontale, un rettangolo e un'iperbole."></div>
+        <figcaption><span>La barra dei disegni su una registrazione dimostrativa: cerchio, freccia, testo, misura, linea orizzontale, rettangolo e iperbole.</span></figcaption>
+      </figure>
+      <div>
+        <h3><span>Disegnare sul grafico</span><span class="pro">PRO</span></h3>
+        <p>Il pulsante <em>Draw</em> apre linee, frecce, forme, curve, testi e un laser per indicare un punto mentre lo si spiega. Le linee si mettono da sole dritte o a 45°. Un disegno ancorato segue il segnale nel Live e resta sul suo istante; uno fermo resta dov'è sullo schermo.</p>
+        <p>I disegni finiscono nell'immagine esportata, mai nella registrazione.</p>
+      </div>
+    </div>
+    <div class="pair" style="grid-template-columns:3fr 2fr">
+      <figure>
+        <div class="win flat"><img src="../assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-markers.webp" alt="Tabella dell'analisi con i marker: differenza di tempo, frequenza e differenze per segnale tra i marker."></div>
+        <figcaption><span>ΔT, frequenza e differenze di ogni segnale fra due marker.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="g2" style="gap:14px">
+          <div class="win flat" style="max-height:210px" data-zoom="../assets/img/analysis-stats.webp"><img src="../assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Statistiche globali per segnale: minimo, massimo, picco-picco, media, RMS, deviazione standard, numero di campioni e passo di campionamento."></div>
+          <div class="win flat" style="max-height:210px" data-zoom="../assets/img/analysis-summary.webp"><img src="../assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Riepilogo per segnale con minimo, massimo, picco-picco, media, RMS, numero di campioni e passo di campionamento."></div>
+        </div>
+        <figcaption><span>Statistiche generali e riepilogo per segnale, con numero di campioni e periodo di campionamento.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="analisi-avanzata">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2><span>Analisi avanzata sugli istanti esatti</span><span class="pro">PRO</span></h2>
+      </div>
+      <p class="sec-lead"><em>Tools → Advanced analysis…</em> apre una finestra che misura, calcola e disegna i segnali con l'istante vero di ogni campione, in unità di 100 ns: ogni risultato viene dai campioni, mai dai pixel del grafico. Con il pulsante <em>Advanced analysis</em> della finestra Live la stessa finestra lavora sui segnali in acquisizione e dà gli stessi risultati del file registrato.</p>
+    </header>
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR · Analisi avanzata</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="../assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-adv.webp" alt="Finestra dell'analisi avanzata: armoniche della corrente di un motore con il THD, una tabella di misure con le loro unità e due calcoli.">
+      </div>
+      <figcaption><span>Armoniche di una corrente, misure con la loro unità e due calcoli, su segnali dimostrativi campionati a circa 1 ms. Sotto ogni titolo la riga del metodo dice su quanti campioni, con quale passo e con quale risoluzione è stato calcolato il risultato.</span></figcaption>
+    </figure>
+    <div class="ruled" style="margin-top:56px">
+      <div>
+        <h3>36 viste</h3>
+        <p>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni, il cursore e i marker delle altre finestre, e si esporta come immagine o come dati CSV.</p>
+      </div>
+      <div>
+        <h3>135 misure e 68 calcoli</h3>
+        <p>Misure con l'unità del canale, come THD, SNR, tempo di salita, sovraelongazione, ritardo fra due segnali e durate degli impulsi: un clic su una misura mostra dove è stata presa. I calcoli danno segnali nuovi (16 filtri, derivate, integrali…) che, su una registrazione, si possono aggiungere all'elenco dei segnali della finestra principale.</p>
+      </div>
+      <div>
+        <h3>Dal vivo come dal file</h3>
+        <p>La stessa acquisizione analizzata nel Live e poi dal file registrato dà gli stessi risultati in tutte le viste, le misure e i calcoli. I campioni non equidistanti non vengono trattati come equidistanti, e una vista che non si può calcolare dice perché invece di mostrare un risultato fuorviante.</p>
+      </div>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="win flat"><img src="../assets/img/analysis-adv-step.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-adv-step.webp" alt="Vista Step response: sul grafico la banda ±2 %, i punti al 10 % e al 90 %, il picco e il modello del primo ordine; in tabella valore iniziale e finale, tempo di salita, costante di tempo, sovraelongazione e tempo di assestamento."></div>
+        <figcaption><span>Risposta al gradino: banda del ±2 %, punti al 10 % e al 90 %, picco e modello del primo ordine sul grafico; valore iniziale e finale, tempo di salita, costante di tempo, sovraelongazione e tempo di assestamento nella tabella.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat"><img src="../assets/img/analysis-adv-pulses.webp" width="1184" height="696" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-adv-pulses.webp" alt="Istogramma delle durate dei periodi di un segnale a impulsi, con le linee della media e di ±3σ, e una tabella con numero, media, deviazione standard, periodo più corto e più lungo."></div>
+        <figcaption><span>Impulsi di un sensore: istogramma dei periodi con la media e ±3σ; numero, media, deviazione standard (il jitter), periodo più corto e più lungo nella tabella.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="calcolati">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2><span>Canali calcolati con formule</span><span class="pro">PRO</span></h2>
+      </div>
+    </header>
+    <div class="split wide-r indent" style="align-items:center">
+      <div>
+        <p style="font-size:1.12rem;color:var(--ink-2);margin:0">Derivate, integrali, filtri in Hz, statistiche su finestra mobile, fronti, temporizzazioni e analisi in frequenza. Le funzioni si possono combinare e applicare anche ad altri canali calcolati; l'editor mostra l'anteprima della curva mentre si scrive.</p>
+      </div>
+      <figure>
+        <div class="win fx">
+          <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>Editor delle espressioni</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div class="fx-code" id="fx-code"><span class="f">DIFF</span>(<span class="f">LPF</span>(<span class="s">Pressure</span>, <span class="n">8</span>))</div>
+          <div class="fx-legend"><span class="raw">segnale di ingresso</span><span class="res">risultato</span></div>
+          <canvas id="fx-plot" aria-hidden="true"></canvas>
+          <div class="fx-foot"><span id="fx-label"><span>derivata di una pressione filtrata a 8 Hz</span></span><span class="ok">&#10003; ok</span></div>
+        </div>
+        <figcaption><span>Esempi di espressioni con l'anteprima della curva (animazione dimostrativa).</span></figcaption>
+      </figure>
+    </div>
+
+    <div class="indent" style="margin-top:64px">
+      <h3 style="font-size:1.5rem"><span>Le 175 funzioni disponibili</span></h3>
+      <p style="color:var(--ink-3);margin:0">L'elenco è generato dal codice dell'applicazione e corrisponde alle funzioni accettate dall'editor.</p>
+      <div class="fw-tools" id="fnwall-tools">
+        <span class="fw-search" id="fnwall-search">
+          <input id="fnwall-q" type="search" placeholder="Cerca" aria-label="Cerca una funzione">
+        </span>
+      </div>
+      <div class="fw" id="fnwall"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
+        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
+      </div>
+      <div>
+        <h4>Prodotto</h4>
+        <ul>
+          <li><a href="recording.html">Registrazione</a></li>
+          <li><a href="analysis.html">Analisi</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Edizioni</a></li>
+          <li><a href="licence.html">Richiedi la licenza</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Risorse</h4>
+        <ul>
+          <li><a href="quickstart.html">Guida rapida</a></li>
+          <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
+          <li><a href="datasheet-scada.html">Scheda tecnica del server</a></li>
+          <li><a href="faq.html">Domande frequenti</a></li>
+          <li><a href="whats-new.html">Novità</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contatti</h4>
+        <ul>
+          <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
+          <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Informazioni e licenze</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><a href="https://license.processvaluerecorder.com/">Portale licenze</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="download.html">Scarica e installa</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site/issues">Segnala un problema</a></li>
+          <li><a href="../EULA.txt">EULA di PVR</a></li>
+          <li><a href="../EULA_SCADA.txt">EULA del server</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
+    <div class="legal">
+      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span>Chiudi</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="../assets/js/functions.js?v=d85c45e9"></script>
+<script src="../assets/js/site.js?v=144ecc4d"></script>
+</body>
+</html>

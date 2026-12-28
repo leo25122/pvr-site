@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=c75855ba">
+<link rel="stylesheet" href="../assets/css/site.css?v=253d4b7c">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -59,36 +59,55 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
     <nav>
-      <a href="./">Home</a>
-      <a href="scada.html" class="here">SCADA</a>
-      <a href="#pagine">Pagine</a>
-      <a href="#storico">Storico</a>
-      <a href="#allarmi">Allarmi</a>
-      <a href="#licenza">Licenza</a>
-      <a href="datasheet-scada.html">Scheda tecnica</a>
-      <a href="faq.html#gruppo-s">FAQ</a>
+      <details class="drop">
+        <summary><span>Prodotto</span></summary>
+        <div>
+          <a href="recording.html"><b>Registrazione</b><span>Canali, trigger, tempi di lettura</span></a>
+          <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
+          <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+        </div>
+      </details>
+      <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
+      <a href="editions.html">Edizioni</a>
+      <a href="licence.html">Licenza</a>
+      <details class="drop">
+        <summary><span>Risorse</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Guida rapida</b></a>
+          <a href="datasheet.html"><b>Scheda tecnica di PVR</b></a>
+          <a href="datasheet-scada.html"><b>Scheda tecnica del server</b></a>
+          <a href="faq.html"><b>Domande frequenti</b></a>
+          <a href="whats-new.html"><b>Novità</b></a>
+        </div>
+      </details>
+      <a href="support.html">Supporto</a>
     </nav>
     <div class="tools">
       <div class="lang" role="group" aria-label="Lingua">
         <a href="scada.html" hreflang="it" lang="it" data-lang="it" aria-current="true">IT</a><span>/</span><a href="../scada.html" hreflang="en" lang="en" data-lang="en">EN</a>
       </div>
-      <a class="btn btn-sm" href="./#download"><span>Scarica</span></a>
+      <a class="btn btn-sm" href="download.html"><span>Scarica</span></a>
       <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
     </div>
   </div>
   <div class="menu">
-    <a href="./">Home</a>
-    <a href="#come">Come funziona</a>
-    <a href="#pagine">Pagine</a>
-    <a href="#storico">Storico</a>
-    <a href="#allarmi">Allarmi</a>
-    <a href="#comandi">Comandi al PLC</a>
-    <a href="#sicurezza">Utenti e sicurezza</a>
-    <a href="#limiti">Cosa non fa</a>
-    <a href="#licenza">Licenza</a>
-    <a href="./#download">Download</a>
-    <a href="datasheet-scada.html">Scheda tecnica</a>
-    <a href="faq.html#gruppo-s">FAQ</a>
+    <p>Prodotto</p>
+    <a href="recording.html">Registrazione</a>
+    <a href="analysis.html">Analisi</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="connection.html">Collegamento e limiti</a>
+    <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
+    <a href="editions.html">Edizioni</a>
+      <a href="licence.html">Licenza</a>
+    <p>Risorse</p>
+    <a href="quickstart.html">Guida rapida</a>
+    <a href="datasheet.html">Scheda tecnica di PVR</a>
+    <a href="datasheet-scada.html">Scheda tecnica del server</a>
+    <a href="faq.html">Domande frequenti</a>
+    <a href="whats-new.html">Novità</a>
+    <a href="support.html">Supporto</a>
+    <a href="download.html">Scarica</a>
   </div>
 </header>
 
@@ -105,7 +124,7 @@
       <div>
         <p class="lead">Un servizio di Windows legge i PLC tutto il giorno, scrive ogni cambiamento in uno storico che si ripara da solo, valuta gli allarmi e serve le pagine di impianto che il progettista disegna nel browser. Sui PC degli operatori non si installa nulla: si apre un indirizzo.</p>
         <div class="actions">
-          <a class="btn" href="./#download">
+          <a class="btn" href="download.html">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
             <span>Scarica PVR 3.2.1</span>
           </a>
@@ -149,6 +168,16 @@
       <li data-n="3"><b>3</b><span>Trend incorporato nella pagina sugli ultimi dieci minuti, con i valori dal vivo che si aggiungono.</span></li>
       <li data-n="4"><b>4</b><span>Lista degli allarmi attivi con il pulsante di conferma, filtrata per priorità e gruppo.</span></li>
     </ol>
+    <ul class="onpage">
+      <li><a href="#come"><span>Come funziona</span></a></li>
+      <li><a href="#pagine"><span>Pagine</span></a></li>
+      <li><a href="#storico"><span>Storico</span></a></li>
+      <li><a href="#allarmi"><span>Allarmi</span></a></li>
+      <li><a href="#comandi"><span>Comandi al PLC</span></a></li>
+      <li><a href="#sicurezza"><span>Utenti e sicurezza</span></a></li>
+      <li><a href="#limiti"><span>Cosa non fa</span></a></li>
+      <li><a href="#licenza"><span>Licenza</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -156,7 +185,6 @@
 <section class="sec" id="perche">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">01</span>
       <div>
         <h2>Dopo la messa in servizio l'impianto va seguito tutti i giorni</h2>
       </div>
@@ -183,7 +211,6 @@
 <section class="sec alt" id="come">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">02</span>
       <div>
         <h2>Installi il servizio, scrivi i tag, disegni le pagine</h2>
       </div>
@@ -232,7 +259,6 @@
 <section class="sec" id="pagine">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">03</span>
       <div>
         <h2>Ogni oggetto ha tutta la sua configurazione, e la spiega</h2>
       </div>
@@ -287,7 +313,6 @@
 <section class="sec dark" id="storico">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">04</span>
       <div>
         <h2>Uno storico che non perde nulla e si ripara da solo</h2>
       </div>
@@ -328,7 +353,6 @@
 <section class="sec" id="allarmi">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">05</span>
       <div>
         <h2>Allarmi che non fanno rumore per niente</h2>
       </div>
@@ -369,7 +393,6 @@
 <section class="sec alt" id="comandi">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">06</span>
       <div>
         <h2>Comandi al PLC solo dove il progettista li permette</h2>
       </div>
@@ -389,7 +412,6 @@
 <section class="sec" id="sicurezza">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">07</span>
       <div>
         <h2>Si apre senza login. Le protezioni le accendi tu</h2>
       </div>
@@ -444,7 +466,6 @@
 <section class="sec alt" id="lingue">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">08</span>
       <div>
         <h2>Nella lingua di chi lo usa, con l'aiuto dentro</h2>
       </div>
@@ -473,7 +494,6 @@
 <section class="sec" id="insieme">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">09</span>
       <div>
         <h2>Con PVR: lo storico diventa una registrazione da analizzare</h2>
       </div>
@@ -498,7 +518,6 @@
 <section class="sec alt" id="limiti">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">10</span>
       <div>
         <h2>Cosa non fa</h2>
       </div>
@@ -520,7 +539,6 @@
 <section class="sec dark" id="licenza">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">11</span>
       <div>
         <h2>Trenta giorni con tutto, poi una licenza per server</h2>
       </div>
@@ -552,7 +570,6 @@
 <section class="sec" id="download">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">12</span>
       <div>
         <h2>Un setup per tutto</h2>
       </div>
@@ -595,7 +612,6 @@
 <section class="sec alt" id="faq">
   <div class="wrap">
     <header class="sec-h">
-      <span class="sec-n">13</span>
       <div>
         <h2>Domande frequenti</h2>
       </div>
@@ -649,27 +665,28 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Registratore e analizzatore di segnali per PLC S7, e il suo server sempre acceso.</p>
+        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>PVR SCADA Server</h4>
+        <h4>Prodotto</h4>
         <ul>
-          <li><a href="#come">Come funziona</a></li>
-          <li><a href="#pagine">Pagine</a></li>
-          <li><a href="#storico">Storico</a></li>
-          <li><a href="#allarmi">Allarmi</a></li>
-          <li><a href="#licenza">Licenza</a></li>
+          <li><a href="recording.html">Registrazione</a></li>
+          <li><a href="analysis.html">Analisi</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Edizioni</a></li>
+          <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Documentazione</h4>
+        <h4>Risorse</h4>
         <ul>
-          <li><a href="datasheet-scada.html">Scheda tecnica del server</a></li>
-          <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
           <li><a href="quickstart.html">Guida rapida</a></li>
-          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
+          <li><a href="datasheet-scada.html">Scheda tecnica del server</a></li>
+          <li><a href="faq.html">Domande frequenti</a></li>
           <li><a href="whats-new.html">Novità</a></li>
-          <li><a href="../EULA_SCADA.txt">EULA</a> · <a href="../THIRD-PARTY-NOTICES-SCADA.txt">terze parti</a></li>
         </ul>
       </div>
       <div>
@@ -684,12 +701,15 @@
       <div>
         <h4>Download</h4>
         <ul>
-          <li><a href="https://github.com/leo25122/pvr-site/releases/latest">Ultima versione</a></li>
+          <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
           <li><a href="https://github.com/leo25122/pvr-site/issues">Segnala un problema</a></li>
+          <li><a href="../EULA.txt">EULA di PVR</a></li>
+          <li><a href="../EULA_SCADA.txt">EULA del server</a></li>
         </ul>
       </div>
     </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
@@ -703,6 +723,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="../assets/js/site.js?v=90671c1a"></script>
+<script src="../assets/js/site.js?v=144ecc4d"></script>
 </body>
 </html>

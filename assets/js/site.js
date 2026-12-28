@@ -39,6 +39,22 @@
     });
   }
 
+  /* ── groups of the menu ───────────────────────────────────────────────── */
+  /// They are <details>: they open without this script too. Here: one at a time, closed by a click elsewhere or by Esc.
+  var drops = $$('.drop');
+  drops.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) drops.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+  document.addEventListener('click', function (e) {
+    drops.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    drops.forEach(function (d) { if (d.open) { d.open = false; $('summary', d).focus(); } });
+  });
+
   /* ── print ────────────────────────────────────────────────────────────── */
   $$('[data-print]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); window.print(); });

@@ -24,6 +24,8 @@ llms.txt and 404.html (the only page that keeps both languages: it is shown for 
 
 A visitor whose browser is Italian, and who never chose a language, is led from an English page to the Italian one.
 
+The menu and the foot, the same on every page, are in _src/_header.html and _src/_footer.html.
+
 EDIT THE SOURCES, NEVER THE PAGES: every page is written again at each build. A new page goes in PAGES below.
 """
 import datetime, hashlib, html, io, json, os, re, subprocess, sys
@@ -41,9 +43,20 @@ TEXT_ATTR = re.compile(r'data-(alt|aria-label|placeholder|title)-it')
 NOINDEX = '<meta name="robots" content="noindex">\n'
 LOCALE = {'en': 'en_US', 'it': 'it_IT'}
 # The pages, in the order of the sitemap. The short names are for the path shown in the search results and for llms.txt.
-PAGES = [('index.html', 'Home', 'Home'), ('scada.html', 'PVR SCADA Server', 'PVR SCADA Server'), ('datasheet.html', 'Datasheet', 'Scheda tecnica'),
+PAGES = [('index.html', 'Home', 'Home'), ('recording.html', 'Recording', 'Registrazione'), ('analysis.html', 'Analysis', 'Analisi'),
+         ('fastcapture.html', 'FastCapture', 'FastCapture'), ('connection.html', 'Connection and limits', 'Collegamento e limiti'),
+         ('scada.html', 'PVR SCADA Server', 'PVR SCADA Server'), ('editions.html', 'Editions', 'Edizioni'), ('licence.html', 'Licence', 'Licenza'),
+         ('download.html', 'Download', 'Scarica'), ('support.html', 'Support', 'Supporto'), ('datasheet.html', 'Datasheet', 'Scheda tecnica'),
          ('datasheet-scada.html', 'Server datasheet', 'Scheda tecnica del server'), ('quickstart.html', 'Quick start', 'Guida rapida'),
          ('faq.html', 'FAQ', 'FAQ'), ('whats-new.html', "What's new", 'Novità')]
+# The home page was once the whole story of the product: where each of its places is now. A link to one of them written in a source
+# (whats-new.html comes from the release tools) goes straight there; one from outside the site is led there by the home page.
+MOVED = {'perche': 'recording.html', 'prodotto': 'recording.html#prodotto', 'interfaccia': 'recording.html#interfaccia', 'velocita': 'recording.html#velocita',
+         'registrazione': 'recording.html#registrazione', 'web': 'recording.html#web', 'analisi': 'analysis.html', 'analisi-avanzata': 'analysis.html#analisi-avanzata',
+         'calcolati': 'analysis.html#calcolati', 'collegamento': 'connection.html', 'limiti': 'connection.html#limiti', 'fastcapture': 'fastcapture.html',
+         'ring': 'fastcapture.html', 'scada': 'scada.html', 'edizioni': 'editions.html', 'licenza': 'licence.html', 'download': 'download.html',
+         'contatti': 'support.html', 'faq': 'faq.html#faq', 'faq-sola-lettura': 'faq.html#faq-sola-lettura', 'faq-free': 'faq.html#faq-free',
+         'faq-scada': 'faq.html#faq-scada', 'faq-internet': 'faq.html#faq-internet'}
 CARD_ALT = {'pvr': {'en': 'PVR – Process Value Recorder: the signals of an S7 PLC recorded and analysed',
                     'it': 'PVR – Process Value Recorder: i segnali di un PLC S7 registrati e analizzati'},
             'scada': {'en': 'PVR SCADA Server: plant pages, history and alarms in the browser',
@@ -161,6 +174,20 @@ def ld(data):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '</script>'
 
 
+def chrome(name, src, header, footer):
+    """The menu and the foot of every page are _src/_header.html and _src/_footer.html, whatever the source has in their place.
+    The first line of the foot's legal part may be the page's own (the number of a datasheet)."""
+    own = re.search(r'<footer>.*?</footer>', src, re.S)
+    if not own or '<header class="top">' not in src: raise SystemExit(f'_src/{name}: no <header class="top"> or no <footer>')
+    line = re.search(r'<p><span data-it>.*?Leonardo Dogariu</p>', own.group(0), re.S)
+    if line: footer = re.sub(r'<p>©.*?</p>', lambda m: line.group(0), footer, count=1)
+    header = header.replace(f'href="{name}"', f'href="{name}" class="here" aria-current="page"')
+    header = re.sub(r'class="drop" data-pages="([^"]*)"', lambda m: 'class="drop here"' if name in m.group(1).split() else 'class="drop"', header)
+    src = src.replace(own.group(0), footer.strip(), 1)
+    src = re.sub(r'<header class="top">.*?</header>', lambda m: header.strip(), src, count=1, flags=re.S)
+    return re.sub(r'href="index\.html#([\w-]+)"', lambda m: f'href="{MOVED[m.group(1)]}"' if m.group(1) in MOVED else m.group(0), src)
+
+
 def page(name, short, lang, src, assets):
     head_src = src.split('</head>')[0]
     wrong = [x for x in OWNED if x in head_src]
@@ -208,6 +235,8 @@ def page(name, short, lang, src, assets):
     t, n = re.subn(r'(<meta name="viewport"[^>]*>\n)', lambda m: m.group(1) + '\n'.join(lines) + '\n', t, count=1)
     assert n == 1, f'{name}: no viewport line in the head'
     if name == 'index.html':
+        t = t.replace('</head>', '<script>(function(){var m=' + json.dumps(MOVED, separators=(',', ':')) + ",h=location.hash.slice(1);"
+                      "if(m.hasOwnProperty(h))location.replace(m[h])})();</script>\n</head>", 1)
         # The name of the site in the search results: the short one first, the others in the order to try them. Google reads it
         # only on the home page at the root of the domain, so the Italian home page does not repeat it.
         extra = ld({'@context': 'https://schema.org', '@type': 'WebSite', 'name': SHORT, 'alternateName': [LONG, 'Process Value Recorder'], 'url': SITE}) if lang == 'en' else ''
@@ -266,7 +295,7 @@ def sitemap():
 
 def llms(sources):
     """llms.txt (llmstxt.org): what the site is and where its pages are, for the programs that read it for an AI assistant."""
-    version = re.search(r'<small>(\d+\.\d+\.\d+)</small>', sources['index.html']).group(1)
+    version = re.search(r'<small>(\d+\.\d+\.\d+)</small>', read(os.path.join(SRC, '_header.html'))).group(1)
     d = lambda name, lang: html.unescape(attr(body_tag(sources[name], name), 'data-desc-' + lang, name))
     out = [f'# {LONG}', '',
            '> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) with the real read time of every '
@@ -274,7 +303,7 @@ def llms(sources):
            f'clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: {version}.', '',
            '- Made by Leonardo Dogariu. PVR is an independent product: it is not affiliated with, sponsored or endorsed by Siemens AG.',
            '- One setup installs both programs on Windows 10 and 11 (64-bit); Process Value Recorder also has a setup for Windows 7 SP1.',
-           # the editions as the home page states them (section "Free and PRO"): change the two together
+           # the editions as their page states them (editions.html): change the two together
            '- The Free edition of Process Value Recorder opens and analyses recordings, with no activation, no expiry and no account. Connecting to the PLC, recording and '
            'exporting are PRO features, enabled by a licence file bound to the PC and activated without internet. PVR SCADA Server runs 30 days as an evaluation with every '
            'function, then needs a licence per server by number of tags.',
@@ -292,10 +321,12 @@ def llms(sources):
 
 def build():
     names = [n for n, _, _ in PAGES]
-    there = sorted(f for f in os.listdir(SRC) if f.endswith('.html') and f != '404.html')
+    there = sorted(f for f in os.listdir(SRC) if f.endswith('.html') and f != '404.html' and not f.startswith('_'))
     if sorted(names) != there: raise SystemExit(f'the sources in _src are {there} and PAGES in tools/build_site.py lists {sorted(names)}')
     assets = {p: hashlib.sha1(open(os.path.join(ROOT, p.replace('/', os.sep)), 'rb').read()).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js')}
     sources = {n: read(os.path.join(SRC, n)) for n in names + ['404.html']}
+    header, footer = read(os.path.join(SRC, '_header.html')), read(os.path.join(SRC, '_footer.html'))
+    sources.update({n: chrome(n, sources[n], header, footer) for n in names})
     out = {}
     for name, en, it in PAGES:
         out[name] = page(name, en, 'en', sources[name], assets)

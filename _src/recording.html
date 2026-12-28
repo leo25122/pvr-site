@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
+</head>
+<body data-title-it="Registrare i segnali di un PLC S7 | PVR" data-title-en="Recording the signals of an S7 PLC | PVR"
+      data-desc-it="Come PVR registra i segnali di un PLC S7: scelta dei canali, trigger, ora di lettura di ogni campione, prova dell'intervallo e controllo della scrittura."
+      data-desc-en="How PVR records the signals of an S7 PLC: choosing channels, triggers, the read time of every sample, the interval test and the check on writing.">
+
+<header class="top"></header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Registrazione</b><b data-en>Recording</b></p>
+      <h1 data-it>Per capire un fermo servono i segnali dei secondi precedenti</h1>
+      <h1 data-en>To understand a stop you need the signals from the seconds before it</h1>
+      <p class="lead" data-it>Servono i valori di quei secondi, ognuno con il suo tempo. Gli strumenti che di solito si hanno a disposizione non bastano.</p>
+      <p class="lead" data-en>You need the values of those seconds, each with its own time. The tools usually at hand are not enough.</p>
+      <ul class="onpage">
+        <li><a href="#prodotto"><span data-it>Come si registra</span><span data-en>How to record</span></a></li>
+        <li><a href="#interfaccia"><span data-it>La finestra Live</span><span data-en>The Live window</span></a></li>
+        <li><a href="#velocita"><span data-it>Velocità</span><span data-en>Speed</span></a></li>
+        <li><a href="#registrazione"><span data-it>Il file</span><span data-en>The file</span></a></li>
+        <li><a href="#web"><span data-it>Dal browser</span><span data-en>From a browser</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec" id="perche">
+  <div class="wrap">
+    <div class="rows indent">
+      <div>
+        <h3 data-it>Il trace della CPU</h3><h3 data-en>The CPU trace</h3>
+        <p data-it>Campiona nella CPU, ma segnali e memoria sono limitati e dipendono dal modello e dal firmware. Un guasto che si presenta di rado può non essere catturato.</p>
+        <p data-en>It samples inside the CPU, but signals and memory are limited and depend on the model and the firmware. A fault that appears rarely may never be captured.</p>
+      </div>
+      <div>
+        <h3 data-it>L'HMI mostra il presente</h3><h3 data-en>The HMI shows the present</h3>
+        <p data-it>Serve per condurre l'impianto, non per ricostruire un evento di 40 ms avvenuto ore prima.</p>
+        <p data-en>It is made for running the plant, not for reconstructing a 40 ms event that happened hours ago.</p>
+      </div>
+      <div>
+        <h3 data-it>Un export senza tempi non basta</h3><h3 data-en>An export without timestamps is not enough</h3>
+        <p data-it>Senza l'istante di ogni lettura non si può misurare un ritardo né confrontare due segnali.</p>
+        <p data-en>Without the time of each read you cannot measure a delay or compare two signals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="prodotto">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2 data-it>Ti colleghi, scegli i canali e registri</h2>
+        <h2 data-en>Connect, choose the channels and record</h2>
+      </div>
+      <p class="sec-lead" data-it>Non serve preparare un progetto né caricare blocchi nella CPU: si può registrare pochi minuti dopo l'installazione.</p>
+      <p class="sec-lead" data-en>There is no project to prepare and nothing to load into the CPU: you can record a few minutes after installing.</p>
+    </header>
+    <ol class="process">
+      <li>
+        <div class="node">1</div>
+        <h3 data-it>Indirizzo e tipo di collegamento</h3><h3 data-en>Address and connection type</h3>
+        <p data-it>Inserisci l'indirizzo IP della CPU e scegli il tipo di collegamento. Il test di connessione indica se un problema dipende dalla rete o dalla CPU.</p>
+        <p data-en>Enter the CPU's IP address and choose the connection type. The connection test tells you whether a problem lies in the network or in the CPU.</p>
+        <figure class="thumb thumb-fit" data-zoom="assets/img/app-toolbar.webp">
+          <img src="assets/img/app-toolbar-connect.webp" width="392" height="118" loading="lazy" decoding="async" alt="PVR toolbar: PLC IP address, connection mode, Test TCP, S7 setup and Connect." data-alt-it="Barra degli strumenti di PVR: indirizzo IP del PLC, modo di connessione, Test TCP, S7 setup e Connect.">
+        </figure>
+      </li>
+      <li>
+        <div class="node">2</div>
+        <h3 data-it>I segnali con i nomi di TIA</h3><h3 data-en>Signals with their TIA names</h3>
+        <p data-it>I blocchi si leggono dal progetto TIA, da una tabella dei tag o direttamente dalla CPU. I segnali si aggiungono trascinandoli nell'elenco.</p>
+        <p data-en>Blocks are read from the TIA project, from a tag table or directly from the CPU. You add signals by dragging them into the list.</p>
+        <p data-it>Ogni segnale si può guardare come un altro tipo, come in TIA Portal: una WORD come INT o in esadecimale, un REAL nei suoi bit. Cambia solo la vista, non la registrazione.</p>
+        <p data-en>Any signal can be viewed as another type, as in TIA Portal: a WORD as INT or in hexadecimal, a REAL as its bits. Only the view changes, not the recording.</p>
+        <figure class="thumb clip" data-zoom="assets/img/app-tree.webp">
+          <img src="assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async" alt="The data-block browser of PVR listing the PLC's data blocks read from the CPU." data-alt-it="Il browser dei blocchi dati di PVR con l'elenco dei blocchi dati del PLC letti dalla CPU.">
+        </figure>
+      </li>
+      <li>
+        <div class="node">3</div>
+        <h3 data-it>Registrazione</h3><h3 data-en>Recording</h3>
+        <p data-it>Prima di aprire il file, il programma verifica che la CPU riesca a rispondere all'intervallo richiesto. Se non ci riesce, lo segnala e propone un intervallo più lungo.</p>
+        <p data-en>Before opening the file, the program checks that the CPU can answer at the requested interval. If it cannot, it says so and suggests a longer interval.</p>
+        <p data-it>Oppure su un trigger: il programma tiene in memoria gli ultimi secondi e scrive solo intorno a un evento, con i secondi prima e dopo.</p>
+        <p data-en>Or on a trigger: the program keeps the last seconds in memory and writes only around an event, with the seconds before and after it.</p>
+        <p data-it>Un canale può anche essere una formula sugli altri: si calcola a ogni lettura e si registra con loro, anche se aggiunto a registrazione avviata.</p>
+        <p data-en>A channel can also be a formula on the others: it is computed at every read and recorded with them, also when added during a recording.</p>
+        <figure class="thumb" data-zoom="assets/img/app-acquisition.webp">
+          <img src="assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async" alt="Acquisition panel: frequency, period, samples, duration, channels and interval." data-alt-it="Pannello Acquisition: frequenza, periodo, campioni, durata, canali e intervallo.">
+        </figure>
+      </li>
+    </ol>
+
+    <figure class="fig">
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Live</span><span class="c"><i></i><i></i><i></i></span></div>
+        <picture data-zoom="assets/img/app-workspace.webp">
+          <source srcset="assets/img/app-workspace.webp" type="image/webp">
+          <img src="assets/img/app-workspace.png" width="1424" height="781" loading="lazy" decoding="async" alt="The Live window of PVR recording the 26 channels of a demonstration line at 10 ms." data-alt-it="La finestra Live di PVR mentre registra a 10 ms i 26 canali di una linea dimostrativa.">
+        </picture>
+      </div>
+      <figcaption>
+        <span data-it>La finestra Live durante una registrazione a 10 ms: ogni canale con il valore, il periodo e la frequenza misurati.</span>
+        <span data-en>The Live window during a recording at 10 ms: each channel with its value and its measured period and rate.</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec" id="interfaccia">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2 data-it>Valori, grafici e analisi nella stessa finestra, anche durante la registrazione</h2>
+        <h2 data-en>Values, charts and analysis in the same window, also while recording</h2>
+      </div>
+    </header>
+    <dl class="ruled">
+      <div>
+        <dt data-it>Valore e periodo di lettura</dt><dt data-en>Value and read period</dt>
+        <dd data-it>Per ogni canale sono indicati il periodo con cui viene <strong>effettivamente</strong> letto e la frequenza corrispondente, misurati durante l'acquisizione.</dd>
+        <dd data-en>Each channel shows the period at which it is <strong>actually</strong> read and the matching rate, both measured during acquisition.</dd>
+      </div>
+      <div>
+        <dt data-it>Grafici in tempo reale</dt><dt data-en>Live charts</dt>
+        <dd data-it>Decine di segnali sullo stesso asse dei tempi, aggiornati mentre il file viene scritto.</dd>
+        <dd data-en>Dozens of signals on one time axis, updated while the file is being written.</dd>
+      </div>
+      <div>
+        <dt data-it>Ingressi, uscite e merker, oltre ai DB</dt><dt data-en>Inputs, outputs and memory bits, as well as DBs</dt>
+        <dd data-it>Un finecorsa e una pressione analogica si possono confrontare sullo stesso grafico.</dd>
+        <dd data-en>A limit switch and an analogue pressure can be compared on the same chart.</dd>
+      </div>
+      <div>
+        <dt data-it>Analisi durante l'acquisizione</dt><dt data-en>Analysis during acquisition</dt>
+        <dd data-it>La finestra di analisi usata per le registrazioni salvate si apre anche sui segnali in acquisizione.</dd>
+        <dd data-en>The analysis window used for saved recordings also opens on signals being acquired.</dd>
+      </div>
+      <div>
+        <dt data-it>Misure con i marker</dt><dt data-en>Measuring with markers</dt>
+        <dd data-it>Con due marker verticali si leggono ΔT, frequenza e variazione di ogni segnale nell'intervallo. La tabella si può copiare.</dd>
+        <dd data-en>Two vertical markers give ΔT, frequency and the change of every signal over the interval. The table can be copied.</dd>
+      </div>
+    </dl>
+    <div class="pair">
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>Canali attivi</span><span data-en>Active channels</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/app-io.webp" width="813" height="628" loading="lazy" decoding="async" data-zoom="assets/img/app-io.webp" alt="The list of the channels, each with its value and its measured period and rate." data-alt-it="L'elenco dei canali, ciascuno con il suo valore e con periodo e frequenza misurati.">
+        </div>
+        <figcaption><span data-it>Elenco dei canali con valore, periodo e frequenza misurati.</span><span data-en>Channel list with the measured value, period and rate.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="win flat">
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>Grafico</span><span data-en>Chart</span><span class="c"><i></i><i></i><i></i></span></div>
+          <img src="assets/img/app-charts.webp" width="541" height="527" loading="lazy" decoding="async" data-zoom="assets/img/app-charts.webp" alt="Live charts of several PLC signals sharing one time axis." data-alt-it="Grafici dal vivo di più segnali del PLC su un solo asse del tempo.">
+        </div>
+        <figcaption><span data-it>Grafico in tempo reale nella finestra Live.</span><span data-en>Live chart in the Live window.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="velocita">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2 data-it>Acquisizione separata dall'interfaccia</h2>
+        <h2 data-en>Acquisition kept separate from the user interface</h2>
+      </div>
+      <p class="sec-lead" data-it>Quando l'acquisizione gira nello stesso processo della finestra, basta scorrere un elenco o ridisegnare un grafico perché una lettura parta in ritardo. In PVR l'acquisizione gira in un processo separato ad alta priorità che non disegna nulla: legge il PLC e assegna a ogni campione l'istante in cui è arrivata la risposta. È lui a scrivere la registrazione: chiudendo la finestra, o anche l'applicazione, la registrazione continua; con il servizio registratore anche senza nessuno collegato a Windows, e riparte da sola se il processo viene terminato o il PC si riavvia.</p>
+      <p class="sec-lead" data-en>When acquisition runs in the same process as the window, scrolling a list or redrawing a chart is enough to delay a read. In PVR acquisition runs in a separate high-priority process that draws nothing: it reads the PLC and gives each sample the time at which the answer arrived. It also writes the recording: closing the window, or even the application, leaves the recording running; with the recorder service, even with nobody signed in to Windows, and it starts again by itself if the process is ended or the PC restarts.</p>
+    </header>
+    <div class="split indent">
+      <div>
+        <div class="readout">
+          <div><span data-it>Periodo tipico a 1 ms</span><span data-en>Typical period at 1 ms</span><b><span data-it>0,999</span><span data-en>0.999</span><small>ms</small></b></div>
+          <div><span data-it>99° percentile</span><span data-en>99th percentile</span><b><span data-it>1,06</span><span data-en>1.06</span><small>ms</small></b></div>
+          <div><span data-it>Il peggiore</span><span data-en>Worst case</span><b><span data-it>1,30</span><span data-en>1.30</span><small>ms</small></b></div>
+          <div><span data-it>Campioni oltre 1,5 ms</span><span data-en>Samples beyond 1.5 ms</span><b>0</b></div>
+        </div>
+        <p class="readout-note" data-it>Prova di laboratorio: 100 canali a 1 ms su CPU simulate, con la finestra volutamente sotto carico.</p>
+        <p class="readout-note" data-en>Lab test: 100 channels at 1 ms on simulated CPUs, with the window deliberately under load.</p>
+      </div>
+      <div>
+        <div class="note" style="margin-top:0">
+          <b data-it>Sull'impianto reale.</b><b data-en>On a real plant.</b>
+          <span data-it> Il limite resta la CPU: il tempo di risposta dipende dal modello, dal numero di canali e dal traffico di rete, quindi non esiste un valore valido per tutti gli impianti. Il programma misura il periodo reale, lo mostra accanto a ogni canale e avvisa prima di registrare se l'intervallo richiesto non è raggiungibile.</span>
+          <span data-en> The limit is the CPU: its response time depends on the model, the number of channels and the network traffic, so there is no single figure for every plant. The program measures the real period, shows it next to each channel and warns before recording if the requested interval cannot be reached.</span>
+        </div>
+        <figure>
+          <div class="win flat" style="max-width:480px">
+            <img src="assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="Status bar of PVR reading: 1 ms does not fit — use 10 ms." data-alt-it="La barra di stato di PVR avvisa che 1 ms non basta e propone 10 ms.">
+          </div>
+          <figcaption><span data-it>Su una CPU reale: l'intervallo richiesto non era raggiungibile e il programma lo ha segnalato.</span><span data-en>On a real CPU: the requested interval could not be reached and the program reported it.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="registrazione">
+  <div class="wrap">
+    <header class="sec-h">
+      <div>
+        <h2 data-it>Cosa garantisce la registrazione</h2>
+        <h2 data-en>What the recording guarantees</h2>
+      </div>
+      <p class="sec-lead" data-it>Spesso una registrazione inutilizzabile si scopre solo quando l'impianto è già ripartito. Per questo il programma controlla il file mentre lo scrive.</p>
+      <p class="sec-lead" data-en>An unusable recording is often discovered only after the plant has restarted. That is why the program checks the file while writing it.</p>
+    </header>
+    <div class="split wide-r">
+      <ul class="checks">
+        <li>
+          <h3 data-it>Tempi reali</h3><h3 data-en>Real timestamps</h3>
+          <p data-it>Ogni campione riporta l'istante in cui è stato letto, preso dal processo di acquisizione e non dall'interfaccia.</p>
+          <p data-en>Each sample carries the time it was read, taken by the acquisition process and not by the user interface.</p>
+        </li>
+        <li>
+          <h3 data-it>Nessun valore inventato</h3><h3 data-en>No invented values</h3>
+          <p data-it>Un valore non letto resta un valore mancante e compare come tale nell'analisi. Non viene sostituito con zero, che sembrerebbe una misura vera.</p>
+          <p data-en>A value that was not read stays missing and appears as such in the analysis. It is not replaced with zero, which would look like a real measurement.</p>
+        </li>
+        <li>
+          <h3 data-it>Verifica prima di registrare</h3><h3 data-en>Checked before recording</h3>
+          <p data-it>L'intervallo richiesto viene provato sulla CPU prima di aprire il primo file. Se non è raggiungibile, il programma propone quello che la CPU riesce a mantenere.</p>
+          <p data-en>The requested interval is tested on the CPU before the first file is opened. If it cannot be reached, the program suggests the one the CPU can sustain.</p>
+        </li>
+        <li>
+          <h3 data-it>Scrittura controllata</h3><h3 data-en>Monitored writing</h3>
+          <p data-it>La scrittura su disco è controllata per tutta la durata della registrazione e lo spazio su disco è gestito automaticamente. Se la scrittura si interrompe, il programma lo segnala subito.</p>
+          <p data-en>Writing to disk is monitored for the whole recording and disk space is managed automatically. If writing stops, the program reports it immediately.</p>
+        </li>
+      </ul>
+      <div>
+        <figure class="schema">
+<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Consolas, 'Cascadia Mono', monospace" font-size="11">
+  <title data-it>Schema: traccia con un buco di 3 secondi dove il collegamento era perso, due marker e il ΔT</title>
+  <title data-en>Schematic: a trace with a 3-second gap where the link was lost, two markers and ΔT</title>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#d48a8a" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect x="64" y="34" width="636" height="228" fill="#fff"/>
+  <line x1="64.0" y1="34" x2="64.0" y2="262" stroke="#e3e8ee"/><line x1="127.6" y1="34" x2="127.6" y2="262" stroke="#e3e8ee"/><line x1="191.2" y1="34" x2="191.2" y2="262" stroke="#e3e8ee"/><line x1="254.8" y1="34" x2="254.8" y2="262" stroke="#e3e8ee"/><line x1="318.4" y1="34" x2="318.4" y2="262" stroke="#e3e8ee"/><line x1="382.0" y1="34" x2="382.0" y2="262" stroke="#e3e8ee"/><line x1="445.6" y1="34" x2="445.6" y2="262" stroke="#e3e8ee"/><line x1="509.2" y1="34" x2="509.2" y2="262" stroke="#e3e8ee"/><line x1="572.8" y1="34" x2="572.8" y2="262" stroke="#e3e8ee"/><line x1="636.4" y1="34" x2="636.4" y2="262" stroke="#e3e8ee"/><line x1="700.0" y1="34" x2="700.0" y2="262" stroke="#e3e8ee"/><line x1="64" y1="34" x2="700" y2="34" stroke="#eef1f5"/><line x1="64" y1="72" x2="700" y2="72" stroke="#eef1f5"/><line x1="64" y1="110" x2="700" y2="110" stroke="#eef1f5"/><line x1="64" y1="148" x2="700" y2="148" stroke="#eef1f5"/><line x1="64" y1="186" x2="700" y2="186" stroke="#eef1f5"/><line x1="64" y1="224" x2="700" y2="224" stroke="#eef1f5"/><line x1="64" y1="262" x2="700" y2="262" stroke="#eef1f5"/>
+  <rect x="254.8" y="34" width="190.8" height="228" fill="url(#hatch)" opacity=".55"/>
+  <rect x="254.8" y="34" width="190.8" height="228" fill="none" stroke="#c0605a" stroke-dasharray="3 3"/>
+  <rect x="272.2" y="118" width="156" height="44" fill="#fff" stroke="#c0605a"/>
+  <text x="350.2" y="136" text-anchor="middle" fill="#b3261e" font-weight="700">NaN</text>
+  <text x="350.2" y="152" text-anchor="middle" fill="#3d4b5c" data-it>collegamento perso</text>
+  <text x="350.2" y="152" text-anchor="middle" fill="#3d4b5c" data-en>connection lost</text>
+  <path d="M64.0,118.0 L65.3,114.5 L66.5,113.6 L67.8,113.1 L69.1,111.0 L70.4,107.0 L71.6,102.9 L72.9,101.4 L74.2,103.1 L75.4,106.4 L76.7,108.4 L78.0,107.9 L79.3,106.0 L80.5,105.2 L81.8,106.8 L83.1,109.8 L84.4,111.5 L85.6,110.2 L86.9,106.2 L88.2,102.2 L89.4,100.2 L90.7,100.3 L92.0,100.6 L93.3,98.7 L94.5,94.5 L95.8,90.3 L97.1,88.5 L98.3,89.9 L99.6,93.1 L100.9,95.2 L102.2,95.2 L103.4,94.3 L104.7,95.0 L106.0,98.5 L107.2,103.7 L108.5,108.0 L109.8,109.4 L111.1,108.3 L112.3,107.1 L113.6,107.8 L114.9,110.4 L116.2,112.6 L117.4,112.2 L118.7,109.2 L120.0,105.6 L121.2,104.1 L122.5,105.5 L123.8,108.4 L125.1,110.1 L126.3,109.8 L127.6,108.7 L128.9,109.5 L130.1,113.5 L131.4,119.6 L132.7,125.2 L134.0,128.2 L135.2,129.1 L136.5,130.2 L137.8,133.4 L139.0,138.4 L140.3,142.9 L141.6,144.6 L142.9,143.3 L144.1,141.0 L145.4,140.4 L146.7,142.2 L148.0,144.9 L149.2,146.2 L150.5,144.9 L151.8,142.8 L153.0,142.5 L154.3,145.5 L155.6,150.7 L156.9,155.6 L158.1,158.2 L159.4,159.2 L160.7,160.8 L161.9,164.9 L163.2,171.1 L164.5,176.9 L165.8,180.1 L167.0,180.1 L168.3,179.2 L169.6,179.6 L170.8,182.1 L172.1,185.0 L173.4,185.8 L174.7,183.8 L175.9,180.4 L177.2,178.5 L178.5,179.5 L179.8,182.6 L181.0,185.3 L182.3,185.9 L183.6,185.0 L184.8,185.0 L186.1,187.9 L187.4,193.3 L188.7,198.7 L189.9,201.8 L191.2,202.1 L192.5,201.6 L193.7,202.6 L195.0,205.6 L196.3,208.8 L197.6,209.7 L198.8,207.3 L200.1,203.2 L201.4,200.0 L202.6,199.4 L203.9,200.4 L205.2,200.6 L206.5,198.4 L207.7,194.7 L209.0,192.0 L210.3,192.2 L211.6,195.3 L212.8,198.7 L214.1,200.1 L215.4,199.2 L216.6,197.9 L217.9,198.6 L219.2,201.6 L220.5,204.9 L221.7,206.0 L223.0,203.8 L224.3,199.7 L225.5,196.3 L226.8,195.1 L228.1,195.1 L229.4,193.8 L230.6,189.8 L231.9,183.8 L233.2,178.6 L234.4,176.2 L235.7,176.6 L237.0,177.3 L238.3,176.3 L239.5,173.3 L240.8,170.4 L242.1,169.9 L243.4,172.1 L244.6,175.2 L245.9,176.4 L247.2,174.6 L248.4,171.2 L249.7,168.6 L251.0,168.1 L252.3,168.6 L253.5,167.6 M446.9,197.5 L448.1,193.8 L449.4,187.9 L450.7,182.5 L452.0,179.7 L453.2,179.0 L454.5,178.1 L455.8,175.1 L457.0,170.2 L458.3,165.9 L459.6,164.3 L460.9,165.8 L462.1,168.1 L463.4,168.9 L464.7,167.1 L466.0,164.5 L467.2,163.3 L468.5,164.6 L469.8,166.7 L471.0,167.1 L472.3,164.1 L473.6,158.9 L474.9,154.0 L476.1,151.3 L477.4,150.3 L478.7,148.6 L479.9,144.5 L481.2,138.2 L482.5,132.3 L483.8,129.0 L485.0,128.8 L486.3,129.7 L487.6,129.1 L488.8,126.5 L490.1,123.4 L491.4,122.4 L492.7,124.2 L493.9,127.4 L495.2,129.1 L496.5,127.9 L497.8,124.5 L499.0,121.6 L500.3,120.8 L501.6,121.4 L502.8,121.1 L504.1,117.9 L505.4,112.3 L506.7,106.5 L507.9,103.2 L509.2,102.5 L510.5,102.7 L511.7,101.4 L513.0,98.1 L514.3,94.5 L515.6,93.3 L516.8,95.4 L518.1,99.2 L519.4,102.0 L520.6,102.3 L521.9,100.9 L523.2,100.4 L524.5,102.2 L525.7,105.6 L527.0,107.9 L528.3,107.3 L529.6,103.9 L530.8,100.2 L532.1,98.4 L533.4,99.0 L534.6,99.9 L535.9,98.9 L537.2,95.5 L538.5,91.8 L539.7,90.4 L541.0,92.3 L542.3,96.1 L543.5,99.2 L544.8,100.1 L546.1,99.8 L547.4,100.8 L548.6,104.5 L549.9,110.2 L551.2,115.1 L552.4,117.2 L553.7,116.7 L555.0,115.7 L556.3,116.5 L557.5,119.2 L558.8,121.9 L560.1,122.2 L561.4,119.7 L562.6,116.5 L563.9,115.1 L565.2,116.8 L566.4,120.1 L567.7,122.5 L569.0,122.9 L570.3,122.2 L571.5,123.1 L572.8,127.2 L574.1,133.6 L575.3,139.6 L576.6,143.1 L577.9,144.3 L579.2,145.3 L580.4,148.3 L581.7,153.1 L583.0,157.8 L584.2,159.8 L585.5,158.6 L586.8,156.2 L588.1,155.3 L589.3,156.9 L590.6,159.6 L591.9,161.1 L593.2,160.2 L594.4,158.1 L595.7,157.5 L597.0,160.2 L598.2,165.3 L599.5,170.3 L600.8,173.2 L602.1,174.1 L603.3,175.3 L604.6,178.9 L605.9,184.6 L607.1,190.2 L608.4,193.3 L609.7,193.1 L611.0,191.6 L612.2,191.3 L613.5,193.1 L614.8,195.6 L616.0,196.3 L617.3,194.1 L618.6,190.4 L619.9,187.8 L621.1,188.2 L622.4,190.9 L623.7,193.4 L625.0,193.9 L626.2,192.7 L627.5,192.1 L628.8,194.3 L630.0,199.0 L631.3,204.1 L632.6,206.9 L633.9,206.8 L635.1,205.6 L636.4,205.6 L637.7,207.8 L638.9,210.4 L640.2,210.9 L641.5,208.1 L642.8,203.3 L644.0,199.3 L645.3,197.8 L646.6,198.2 L647.8,198.1 L649.1,195.8 L650.4,191.7 L651.7,188.3 L652.9,187.9 L654.2,190.3 L655.5,193.4 L656.8,194.6 L658.0,193.4 L659.3,191.6 L660.6,191.4 L661.8,193.6 L663.1,196.5 L664.4,197.3 L665.7,194.7 L666.9,190.1 L668.2,185.9 L669.5,184.0 L670.7,183.5 L672.0,182.0 L673.3,177.9 L674.6,171.7 L675.8,166.0 L677.1,163.1 L678.4,163.1 L679.6,163.8 L680.9,162.9 L682.2,159.9 L683.5,156.8 L684.7,155.8 L686.0,157.7 L687.3,160.6 L688.6,161.9 L689.8,160.1 L691.1,156.5 L692.4,153.5 L693.6,152.6 L694.9,152.9 L696.2,152.0 L697.5,148.0 L698.7,141.7 L700.0,135.5" fill="none" stroke="#1e6fc7" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M64.0,240.0 L65.3,240.0 L66.5,240.0 L67.8,240.0 L69.1,240.0 L70.4,240.0 L71.6,240.0 L72.9,240.0 L74.2,240.0 L75.4,240.0 L76.7,240.0 L78.0,240.0 L79.3,240.0 L80.5,240.0 L81.8,240.0 L83.1,240.0 L84.4,240.0 L85.6,240.0 L86.9,240.0 L88.2,240.0 L89.4,240.0 L90.7,240.0 L92.0,240.0 L93.3,240.0 L94.5,240.0 L95.8,240.0 L97.1,240.0 L98.3,240.0 L99.6,240.0 L100.9,240.0 L102.2,240.0 L103.4,240.0 L104.7,240.0 L106.0,240.0 L107.2,240.0 L108.5,240.0 L108.5,214.0 L109.8,214.0 L111.1,214.0 L112.3,214.0 L113.6,214.0 L114.9,214.0 L116.2,214.0 L117.4,214.0 L118.7,214.0 L120.0,214.0 L121.2,214.0 L122.5,214.0 L123.8,214.0 L125.1,214.0 L126.3,214.0 L127.6,214.0 L128.9,214.0 L130.1,214.0 L131.4,214.0 L132.7,214.0 L134.0,214.0 L135.2,214.0 L136.5,214.0 L137.8,214.0 L139.0,214.0 L140.3,214.0 L141.6,214.0 L142.9,214.0 L144.1,214.0 L145.4,214.0 L146.7,214.0 L148.0,214.0 L149.2,214.0 L150.5,214.0 L151.8,214.0 L153.0,214.0 L154.3,214.0 L155.6,214.0 L156.9,214.0 L158.1,214.0 L159.4,214.0 L160.7,214.0 L161.9,214.0 L163.2,214.0 L164.5,214.0 L165.8,214.0 L167.0,214.0 L168.3,214.0 L169.6,214.0 L170.8,214.0 L172.1,214.0 L173.4,214.0 L174.7,214.0 L175.9,214.0 L177.2,214.0 L178.5,214.0 L179.8,214.0 L181.0,214.0 L182.3,214.0 L183.6,214.0 L184.8,214.0 L186.1,214.0 L187.4,214.0 L188.7,214.0 L189.9,214.0 L191.2,214.0 L192.5,214.0 L193.7,214.0 L195.0,214.0 L196.3,214.0 L197.6,214.0 L198.8,214.0 L200.1,214.0 L201.4,214.0 L202.6,214.0 L203.9,214.0 L205.2,214.0 L206.5,214.0 L207.7,214.0 L209.0,214.0 L210.3,214.0 L211.6,214.0 L212.8,214.0 L214.1,214.0 L215.4,214.0 L216.6,214.0 L216.6,240.0 L217.9,240.0 L219.2,240.0 L220.5,240.0 L221.7,240.0 L223.0,240.0 L224.3,240.0 L225.5,240.0 L226.8,240.0 L228.1,240.0 L229.4,240.0 L230.6,240.0 L231.9,240.0 L233.2,240.0 L234.4,240.0 L235.7,240.0 L237.0,240.0 L238.3,240.0 L239.5,240.0 L240.8,240.0 L242.1,240.0 L243.4,240.0 L244.6,240.0 L245.9,240.0 L247.2,240.0 L248.4,240.0 L249.7,240.0 L251.0,240.0 L252.3,240.0 L253.5,240.0 M446.9,240.0 L448.1,240.0 L449.4,240.0 L450.7,240.0 L452.0,240.0 L453.2,240.0 L454.5,240.0 L455.8,240.0 L457.0,240.0 L458.3,240.0 L459.6,240.0 L460.9,240.0 L462.1,240.0 L463.4,240.0 L464.7,240.0 L466.0,240.0 L467.2,240.0 L468.5,240.0 L469.8,240.0 L471.0,240.0 L472.3,240.0 L473.6,240.0 L474.9,240.0 L476.1,240.0 L477.4,240.0 L478.7,240.0 L479.9,240.0 L481.2,240.0 L482.5,240.0 L483.8,240.0 L485.0,240.0 L485.0,214.0 L486.3,214.0 L487.6,214.0 L488.8,214.0 L490.1,214.0 L491.4,214.0 L492.7,214.0 L493.9,214.0 L495.2,214.0 L496.5,214.0 L497.8,214.0 L499.0,214.0 L500.3,214.0 L501.6,214.0 L502.8,214.0 L504.1,214.0 L505.4,214.0 L506.7,214.0 L507.9,214.0 L509.2,214.0 L510.5,214.0 L511.7,214.0 L513.0,214.0 L514.3,214.0 L515.6,214.0 L516.8,214.0 L518.1,214.0 L519.4,214.0 L520.6,214.0 L521.9,214.0 L523.2,214.0 L524.5,214.0 L525.7,214.0 L527.0,214.0 L528.3,214.0 L529.6,214.0 L530.8,214.0 L532.1,214.0 L533.4,214.0 L534.6,214.0 L535.9,214.0 L537.2,214.0 L538.5,214.0 L539.7,214.0 L541.0,214.0 L542.3,214.0 L543.5,214.0 L544.8,214.0 L546.1,214.0 L547.4,214.0 L548.6,214.0 L549.9,214.0 L551.2,214.0 L552.4,214.0 L553.7,214.0 L555.0,214.0 L556.3,214.0 L557.5,214.0 L558.8,214.0 L560.1,214.0 L561.4,214.0 L562.6,214.0 L563.9,214.0 L565.2,214.0 L566.4,214.0 L567.7,214.0 L569.0,214.0 L570.3,214.0 L571.5,214.0 L572.8,214.0 L574.1,214.0 L575.3,214.0 L576.6,214.0 L577.9,214.0 L579.2,214.0 L580.4,214.0 L581.7,214.0 L583.0,214.0 L584.2,214.0 L585.5,214.0 L586.8,214.0 L588.1,214.0 L589.3,214.0 L590.6,214.0 L591.9,214.0 L593.2,214.0 L594.4,214.0 L595.7,214.0 L597.0,214.0 L598.2,214.0 L599.5,214.0 L600.8,214.0 L602.1,214.0 L603.3,214.0 L604.6,214.0 L605.9,214.0 L607.1,214.0 L608.4,214.0 L609.7,214.0 L611.0,214.0 L612.2,214.0 L613.5,214.0 L614.8,214.0 L616.0,214.0 L617.3,214.0 L618.6,214.0 L619.9,214.0 L621.1,214.0 L622.4,214.0 L623.7,214.0 L625.0,214.0 L625.0,240.0 L626.2,240.0 L627.5,240.0 L628.8,240.0 L630.0,240.0 L631.3,240.0 L632.6,240.0 L633.9,240.0 L635.1,240.0 L636.4,240.0 L637.7,240.0 L638.9,240.0 L640.2,240.0 L641.5,240.0 L642.8,240.0 L644.0,240.0 L645.3,240.0 L646.6,240.0 L647.8,240.0 L649.1,240.0 L650.4,240.0 L651.7,240.0 L652.9,240.0 L654.2,240.0 L655.5,240.0 L656.8,240.0 L658.0,240.0 L659.3,240.0 L660.6,240.0 L661.8,240.0 L663.1,240.0 L664.4,240.0 L665.7,240.0 L666.9,240.0 L668.2,240.0 L669.5,240.0 L670.7,240.0 L672.0,240.0 L673.3,240.0 L674.6,240.0 L675.8,240.0 L677.1,240.0 L678.4,240.0 L679.6,240.0 L680.9,240.0 L682.2,240.0 L683.5,240.0 L684.7,240.0 L686.0,240.0 L687.3,240.0 L688.6,240.0 L689.8,240.0 L691.1,240.0 L692.4,240.0 L693.6,240.0 L694.9,240.0 L696.2,240.0 L697.5,240.0 L698.7,240.0 L700.0,240.0" fill="none" stroke="#0b5c52" stroke-width="1.8"/>
+  <line x1="153.0" y1="20" x2="153.0" y2="262" stroke="#071f3c" stroke-dasharray="5 4"/>
+  <line x1="521.9" y1="20" x2="521.9" y2="262" stroke="#071f3c" stroke-dasharray="5 4"/>
+  <rect x="138.0" y="4" width="30" height="17" fill="#071f3c"/>
+  <text x="153.0" y="16" text-anchor="middle" fill="#fff" font-weight="700">M1</text>
+  <rect x="506.9" y="4" width="30" height="17" fill="#071f3c"/>
+  <text x="521.9" y="16" text-anchor="middle" fill="#fff" font-weight="700">M2</text>
+  <line x1="173.0" y1="13" x2="501.9" y2="13" stroke="#071f3c" stroke-width="1"/>
+  <rect x="277.5" y="4" width="120" height="17" fill="#fff"/>
+  <text x="337.5" y="16" text-anchor="middle" fill="#071f3c" font-weight="700" data-it>ΔT = 5,800 s</text>
+  <text x="337.5" y="16" text-anchor="middle" fill="#071f3c" font-weight="700" data-en>ΔT = 5.800 s</text>
+  <g fill="#6a7684"><text x="64.0" y="282" text-anchor="middle">16:22:38</text><text x="191.2" y="282" text-anchor="middle">16:22:40</text><text x="318.4" y="282" text-anchor="middle">16:22:42</text><text x="445.6" y="282" text-anchor="middle">16:22:44</text><text x="572.8" y="282" text-anchor="middle">16:22:46</text><text x="700.0" y="282" text-anchor="middle">16:22:48</text></g>
+  <line x1="64" y1="302" x2="82" y2="302" stroke="#1e6fc7" stroke-width="2.4"/><text x="88" y="306" fill="#0f1b2b" font-weight="700" data-it>Pressione</text>
+  <line x1="64" y1="302" x2="82" y2="302" stroke="#1e6fc7" stroke-width="2.4"/><text x="88" y="306" fill="#0f1b2b" font-weight="700" data-en>Pressure</text>
+  <line x1="184" y1="302" x2="202" y2="302" stroke="#0b5c52" stroke-width="2.4"/><text x="208" y="306" fill="#0f1b2b" font-weight="700" data-it>Valvola aperta</text>
+  <line x1="184" y1="302" x2="202" y2="302" stroke="#0b5c52" stroke-width="2.4"/><text x="208" y="306" fill="#0f1b2b" font-weight="700" data-en>Valve open</text>
+  <rect x="64" y="34" width="636" height="228" fill="none" stroke="#b8c3cf"/>
+</svg>
+          <figcaption>
+            <span data-it>Schema: un valore non letto resta un buco nella traccia e non diventa zero. I marker misurano il tempo anche attraverso il buco.</span>
+            <span data-en>Schematic: a value that was not read stays a gap in the trace and never becomes zero. The markers measure time across the gap as well.</span>
+          </figcaption>
+        </figure>
+        <figure style="margin-top:22px">
+<pre class="log" data-it><span class="t">[16:17:05.112]</span>  <span class="k">[RATE]</span> Una lettura richiede 4 ms (peggiore su 7: 6 ms) con un intervallo di 10 ms.
+<span class="t">[16:17:05.113]</span>  <span class="k">[RATE]</span> <span class="g">✓</span> 10 ms si mantengono, con 4 ms di margine.
+<span class="t">[16:17:05.431]</span>  <span class="k">[REC]</span> Avviata in C:\PVR
+<span class="t">[16:22:41.006]</span>  <span class="k">[LINK]</span> <span class="w">⚠</span> Il collegamento ha rallentato: una lettura richiede 14 ms contro i 4 ms del suo valore migliore. …
+<span class="t">[16:22:47.950]</span>  <span class="k">[LINK]</span> <span class="g">✓</span> Il collegamento è tornato alla velocità normale.
+<span class="t">[17:02:58.204]</span>  <span class="k">[REC]</span> Fermata – 00:45:53 – 3 file scritti</pre>
+<pre class="log" data-en><span class="t">[16:17:05.112]</span>  <span class="k">[RATE]</span> One read takes 4 ms (worst of 7: 6 ms) against a 10 ms interval.
+<span class="t">[16:17:05.113]</span>  <span class="k">[RATE]</span> <span class="g">✓</span> 10 ms holds, with 4 ms of the slot to spare.
+<span class="t">[16:17:05.431]</span>  <span class="k">[REC]</span> Started in C:\PVR
+<span class="t">[16:22:41.006]</span>  <span class="k">[LINK]</span> <span class="w">⚠</span> The link has slowed down: a read is taking 14 ms on the wire against the 4 ms this same link managed at its best. …
+<span class="t">[16:22:47.950]</span>  <span class="k">[LINK]</span> <span class="g">✓</span> The link is back to its normal speed.
+<span class="t">[17:02:58.204]</span>  <span class="k">[REC]</span> Stopped – 00:45:53 – 3 file(s) written</pre>
+          <figcaption><span data-it>Estratto del registro dell'applicazione (tradotto per il sito).</span><span data-en>An extract of the application log.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="web">
+  <div class="wrap">
+    <div class="narrow">
+      <div>
+        <h2><span data-it>Valori e registrazione dal browser</span><span data-en>Values and recording from a browser</span><span class="pro">PRO</span></h2>
+        <p style="color:var(--ink-2)" data-it>Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
+        <p style="color:var(--ink-2)" data-en>A Windows service publishes a page that any PC on the plant network can open: live values, recent trend, disk status, start and stop of the recording.</p>
+        <p style="color:var(--ink-2)" data-it><strong>La registrazione avviata dalla pagina è la stessa dell'applicazione</strong>, non una copia separata: un solo registratore e un solo file. Se la registrazione è protetta da password, anche lo stop dalla pagina la chiede.</p>
+        <p style="color:var(--ink-2)" data-en><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
+        <div class="note warn">
+          <b data-it>Solo su una rete di impianto protetta.</b><b data-en>Only on a protected plant network.</b>
+          <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta vede i valori e può avviare la registrazione, e fermarla se non è protetta da password. Non va esposta a internet.</span>
+          <span data-en> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
+        </div>
+        <figure style="max-width:440px">
+          <div class="win flat"><img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="In-app hint for the web dashboard button." data-alt-it="Suggerimento del programma per il pulsante della dashboard web."></div>
+          <figcaption><span data-it>La pagina si apre dall'applicazione; il servizio si avvia con Windows.</span><span data-en>The page opens from the application; the service starts with Windows.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer></footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
