@@ -94,6 +94,9 @@ size of a setup was left behind in one of the sources, or when a link to a setup
 The release tools change **every** version number they find in the sources, except in `whats-new.html`: a sentence that is
 true "from 3.3.0 on" is written without the number.
 
+E-mail links are written `mailto:support@...` or `mailto:info@...`, with `#problem` or `#quote` for a particular message: the build adds the
+subject and the message begun, in the language of the page (`MAIL` in `tools/build_site.py`).
+
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.
 

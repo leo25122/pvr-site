@@ -213,7 +213,7 @@
               <li><b>Le registrazioni in corso nel servizio del registratore ripartono da sole</b> dopo l'aggiornamento, come dopo ogni aggiornamento dalla 3.1.2.</li>
               <li><b>Le licenze valgono fino alla loro data:</b> niente da riattivare. Il certificato con il nome nuovo si può riscaricare dal link della propria licenza.</li>
               <li><b>Il portale delle licenze ha un indirizzo suo, <a href="https://license.processvaluerecorder.com">https://license.processvaluerecorder.com</a>.</b> Quello di prima porta lì, quindi i link che hai continuano a funzionare.</li>
-              <li><b>Ci sono gli indirizzi a cui scrivere:</b> <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a> per l'assistenza, <a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a> per informazioni e licenze. Sono in ? → Contacts and support…, nel manuale del server e sul sito.</li>
+              <li><b>Ci sono gli indirizzi a cui scrivere:</b> <a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a> per l'assistenza, <a href="mailto:info@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20informazioni&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0ANome%3A%20%0D%0AAzienda%3A%20">info@processvaluerecorder.com</a> per informazioni e licenze. Sono in ? → Contacts and support…, nel manuale del server e sul sito.</li>
               <li><b>Le linee OPC UA protette del server SCADA restano in funzione:</b> il server tiene il certificato che il PLC già conosce. Agli schermi che avevano dato la password per guardare non viene richiesta di nuovo.</li>
               <li><b>Resta anche il certificato delle pagine https</b>, così i PC che lo hanno già accettato non mostrano avvisi; nei suoi dettagli c'è ancora il nome di prima. Per averne uno nuovo: ferma il servizio PVRScada, cancella tls_auto.pfx in %PROGRAMDATA%\PVRScada e riavvia il servizio.</li>
               <li><b>I blocchi FastCapture già nel PLC continuano a funzionare.</b> Quelli generati da adesso si chiamano DB_PVR_FastCapture e FC_PVR_FastCapture, quindi TIA li mette accanto a quelli di prima: se nella CPU ci sono entrambi, PVR legge il blocco che il PLC sta scrivendo e nel log dice quale si può cancellare. L'aiuto spiega come passare dai vecchi ai nuovi.</li>
@@ -336,17 +336,17 @@
         <h4>Contatti</h4>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
-          <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
-          <li><span class="what">Informazioni e licenze</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Informazioni e licenze</span><a href="mailto:info@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20informazioni&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0ANome%3A%20%0D%0AAzienda%3A%20">info@processvaluerecorder.com</a></li>
+          <li><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Segnalazione%20di%20un%20problema&amp;body=Che%20cosa%20stavo%20facendo%3A%20%0D%0A%0D%0AChe%20cosa%20%C3%A8%20successo%3A%20%0D%0A%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20%0D%0AVersione%20di%20PVR%3A%20%0D%0AVersione%20di%20Windows%3A%20%0D%0AModello%20della%20CPU%3A%20">Segnala un problema</a></li>
           <li><a href="https://license.processvaluerecorder.com/">Portale licenze</a></li>
+          <li><a href="https://github.com/leo25122">GitHub</a></li>
         </ul>
       </div>
       <div>
         <h4>Download</h4>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
-          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
-          <li><a href="https://github.com/leo25122/pvr-site/issues">Segnala un problema</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
           <li><a href="../EULA_SCADA.txt">EULA del server</a></li>
         </ul>
