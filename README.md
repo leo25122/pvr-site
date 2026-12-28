@@ -13,7 +13,7 @@ Support: <support@processvaluerecorder.com> · information and licences: <info@p
 _src/               the SOURCES of the pages: one file per page, both languages in it. Not served by GitHub Pages
                     (a folder whose name starts with _), and marked noindex in case it ever were
                     _header.html and _footer.html: the menu and the foot of every page, written once
-index.html          the home page: what PVR does, in short, and the way to every other page
+index.html          the home page: what PVR does, in short, the two setups, and the way to every other page
 recording.html      how to record, the Live window, speed, what the file guarantees, the web page
 analysis.html       markers and statistics, advanced analysis, computed channels with the 175 functions
 fastcapture.html    PVR FastCapture
@@ -78,10 +78,13 @@ A new page: add its source to `_src`, with an empty `<header class="top"></heade
 menu and foot in every page, also where a source still has its own (`whats-new.html`, written by the release tools). The
 version beside the logo is in `_src/_header.html`.
 
-A release changes `softwareVersion` in `_src/index.html` (both languages), the version in `_src/_header.html`, and version,
-file names, sizes and links in `_src/download.html`, which until 3.2.1 were in `_src/index.html`. The build stops when a
-version, a download link or the size of the setup was left behind in one of the sources. The size of the setup for
-Windows 7 is written only in `_src/download.html`: nothing can check it.
+**The links to the two setups stay in the home page, in both languages, written in the HTML with their full address.** PVR
+3.3.0 and later read `/` without running its scripts and look for `.../PVR_Setup_vX.Y.Z.exe` and
+`.../PVR_Setup_vX.Y.Z_Windows7.exe` to know whether there is a new version. The names of the files never change form.
+
+A release changes `softwareVersion`, the version and the two links in `_src/index.html`, the version in `_src/_header.html`,
+and version, file names, sizes and links in `_src/download.html`. The build stops when a version, a link to a setup or the
+size of the setup was left behind in one of the sources, or when a link to a setup is missing in the home page.
 
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.

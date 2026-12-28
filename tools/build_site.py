@@ -36,6 +36,7 @@ SRC = os.path.join(ROOT, '_src')
 SITE = 'https://www.processvaluerecorder.com/'
 SHORT, LONG = 'PVR', 'PVR – Process Value Recorder'
 RELEASES = 'https://github.com/leo25122/pvr-site/releases/latest'
+SETUPS = 'https://github.com/leo25122/pvr-site/releases/download/'
 PORTAL = 'https://license.processvaluerecorder.com/'
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'}
 OTHER = {'en': 'it', 'it': 'en'}
@@ -324,12 +325,17 @@ def one_release(sources):
     the site would offer an old setup. The version to follow is softwareVersion in index.html."""
     m = re.search(r'"softwareVersion":"([^"]+)"', sources['index.html'])
     if not m: raise SystemExit('_src/index.html: no softwareVersion')
-    marks = r'"softwareVersion":"([\d.]+)"|<small>(\d+\.\d+\.\d+)</small>|/releases/download/v([\d.]+)/|PVR_Setup_v(\d+\.\d+\.\d+)|</span> (\d+\.\d+\.\d+)</span></div></div>|<h3>PVR (\d+\.\d+\.\d+)</h3>'
+    marks = r'"softwareVersion":"([\d.]+)"|<small>(\d+\.\d+\.\d+)</small>|/releases/download/v([\d.]+)/|PVR_Setup_v(\d+\.\d+\.\d+)|</span> (\d+\.\d+\.\d+)</span></div></div>|<h3>PVR (\d+\.\d+\.\d+)</h3>|(?:Download|Scarica) PVR (\d+\.\d+\.\d+)|>PVR (\d+\.\d+\.\d+) (?:for|per) '
     wrong = []
     for name, text in sources.items():
         old = sorted({v for x in re.findall(marks, text) for v in x if v} - {m.group(1)})
         if old: wrong.append(f'_src/{name}: {", ".join(old)}')
     if wrong: raise SystemExit(f'the release is {m.group(1)} (softwareVersion in _src/index.html), but these still have another one:\n  ' + '\n  '.join(wrong))
+    # PVR 3.3.0 and later look for a new version in the links of the home page, as it is served: both setups, with their full address
+    want = {f'{SETUPS}v{m.group(1)}/PVR_Setup_v{m.group(1)}{w}.exe' for w in ('', '_Windows7')}
+    for name in ('index.html', 'download.html'):
+        there = set(re.findall(r'href="(https://[^"]+/PVR_Setup_v[^"]+\.exe)"', re.sub(r'<!--.*?-->|<script\b.*?</script>', '', sources[name], flags=re.S)))
+        if there != want: raise SystemExit(f'_src/{name}: the links to the setups are {sorted(there)} and must be {sorted(want)}')
     size = r'Dimensione</dt>.*?<span data-it>([\d,]+ MB)</span><span data-en>([\d.]+ MB)</span>'
     sizes = {n: re.search(size, sources[n]) for n in ('download.html', 'scada.html')}
     if not all(sizes.values()) or len({x.replace(',', '.') for s in sizes.values() for x in s.groups()}) != 1:
@@ -341,7 +347,7 @@ def build():
     names = [n for n, _, _ in PAGES]
     there = sorted(f for f in os.listdir(SRC) if f.endswith('.html') and f != '404.html' and not f.startswith('_'))
     if sorted(names) != there: raise SystemExit(f'the sources in _src are {there} and PAGES in tools/build_site.py lists {sorted(names)}')
-    assets = {p: hashlib.sha1(open(os.path.join(ROOT, p.replace('/', os.sep)), 'rb').read()).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js')}
+    assets = {p: hashlib.sha1(read(os.path.join(ROOT, p.replace('/', os.sep))).encode('utf-8')).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js')}
     sources = {n: read(os.path.join(SRC, n)) for n in names + ['404.html']}
     header, footer = read(os.path.join(SRC, '_header.html')), read(os.path.join(SRC, '_footer.html'))
     one_release({**sources, '_header.html': header})
