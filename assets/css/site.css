@@ -612,6 +612,18 @@ button.pin:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px;
 .areas img { width: 100%; height: 230px; object-fit: cover; object-position: 0 0; border: 1px solid var(--line); }
 .areas img.whole { height: auto; padding: 12px; }
 .narrow { max-width: 760px; }
+.why { padding-bottom: 0; }
+.why p { font-size: 1.12rem; color: var(--ink-2); max-width: 60ch; }
+.why .by { font-size: 1rem; color: var(--ink); font-weight: 500; margin: 22px 0 0; }
+/* a fine point that opens on request */
+.more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 26px 0; }
+.more summary { cursor: pointer; padding: 13px 0; font-weight: 600; color: var(--azure-dk); }
+.more > :not(summary) { margin-bottom: 18px; }
+.sec-h .more { max-width: 62ch; margin-bottom: 0; }
+.sec-h .more p { color: var(--ink-2); }
+.sec.dark .more { border-color: rgba(255,255,255,.2); }
+.sec.dark .more summary { color: #8cc1f5; }
+.sec.dark .more p { color: #b8c7d8; }
 .print-only { display: none; }
 @media (max-width: 900px) {
   .areas article { grid-template-columns: 1fr; gap: 20px; padding: 28px 0; }

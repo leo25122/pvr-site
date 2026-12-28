@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=253d4b7c">
+<link rel="stylesheet" href="../assets/css/site.css?v=78625ed4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"FastCapture","item":"https://www.processvaluerecorder.com/it/fastcapture.html"}]}</script>
 </head>
 <body>
@@ -100,7 +100,7 @@
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>FastCapture</b></p>
       <h1>PVR FastCapture: ogni scan, con il tempo del PLC</h1>
-      <p class="lead">Una lettura di rete è una fotografia scattata quando la CPU trova il tempo di rispondere: decine di millisecondi l'una dall'altra, e gli scan in mezzo non li vede nessuno. FastCapture mette il campionamento dentro il PLC: un piccolo blocco salva un campione di ogni segnale ogni volta che viene eseguito, con il tempo esatto in cui il PLC l'ha preso, a 0,1 µs.</p>
+      <p class="lead">Una lettura di rete arriva quando la CPU trova il tempo di rispondere, a decine di millisecondi l'una dall'altra: quello che succede in mezzo non lo vede nessuno. FastCapture campiona dentro il PLC. Un piccolo blocco salva ogni segnale ogni volta che viene eseguito, con il tempo della CPU a 0,1 µs.</p>
     </div>
   </section>
 
@@ -108,7 +108,17 @@
   <span id="ring"></span>
   <div class="wrap">
 
-    <div class="split wide-l indent">
+    <h2>Dove fa la differenza</h2>
+    <ul class="checks indent cols" style="margin-top:22px">
+      <li><h3>Il comando arrivato tardi</h3><p>Una valvola, un bloccaggio, un taglio che ogni tanto avviene in ritardo: con Cycle_us accanto al comando si vede se in quel momento si è allungato lo scan del PLC o se il ritardo è fuori.</p></li>
+      <li><h3>Il tempo di ciclo, scan per scan</h3><p>Non solo il minimo e il massimo che TIA mostra online: ogni singolo scan, insieme a quello che facevano i segnali in quel momento.</p></li>
+      <li><h3>Un passo di una sequenza</h3><p>Chiamato nella FC di un passo: ogni esecuzione di quella FC, quanto è durata e quando ha smesso di essere chiamata.</p></li>
+      <li><h3>I picchi tra due letture</h3><p>Un picco di pressione o di coppia di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture lo ha, con il suo valore e il suo tempo.</p></li>
+      <li><h3>L'OB ciclico che salta il periodo</h3><p>In un OB a 2 ms, Cycle_us mostra ogni superamento e il jitter mentre il resto del programma gira, senza fermare nulla.</p></li>
+      <li><h3>Segnali dello stesso scan</h3><p>I valori salvati nella stessa chiamata sono coerenti tra loro: confrontando un encoder con un'uscita a camme si confronta quello che il PLC ha visto in quello scan.</p></li>
+    </ul>
+
+    <div class="split wide-l indent" style="margin-top:56px">
       <div>
         <h3>Si adatta a qualunque ciclo</h3>
         <p style="color:var(--ink-2)">Ogni campione porta l'orologio del PLC a 0,1 µs. Nel PLC non si imposta nessun tempo di campionamento: il blocco si chiama dove servono i segnali e la registrazione segue il ciclo reale di chi lo chiama.</p>
@@ -128,9 +138,12 @@
           <div class="code"><span class="f">"FC_PVR_FastCaptureMap"</span>();<br><span class="f">"FC_PVR_FastCapture"</span>(Enable := <span class="n">TRUE</span>, MinGap_us := <span class="n">0</span>);</div>
         </div>
         <p style="color:var(--ink-2);margin-top:14px">I tre blocchi li genera il programma e si caricano con la CPU in RUN: nessun tipo di dato utente, nessun caricamento completo. PVR trova il blocco da solo, anche con Enable ancora a FALSE, e parte quando Enable diventa TRUE.</p>
+        <details class="more">
+      <summary><span>Nomi dei segnali, finestre Live e formule</span></summary>
         <p style="color:var(--ink-2);margin-top:14px">I nomi veri dei segnali arrivano dal programma: tasto destro sul nodo <b>PVR FastCapture</b> dell'albero → <em>Take the signal names from TIA</em>. PVR legge nel progetto aperto in TIA Portal che cosa è stato messo su ogni slot — in tutto il programma, in un blocco o in un file esportato — in SCL, LAD e FBD, e dà ai canali quel nome. Vince l'ultimo appoggio che il PLC esegue, nell'ordine di esecuzione (gli OB rete dopo rete, ogni FC e FB nel punto in cui è chiamato); uno slot scritto in più posti è segnalato, con il percorso di chiamata.</p>
         <p style="color:var(--ink-2);margin-top:14px">Le finestre di dettaglio Live tengono <strong>ogni campione</strong> di un canale FastCapture all'istante del PLC, come il file registrato, fin da quando il canale è aggiunto — non da quando la finestra si apre — per quanto la memoria dei grafici permette (512 MB predefiniti). Un passo di 0,75 ms nel PLC è un punto ogni 0,75 ms, a qualunque ingrandimento. Le corsie della vista Chart mostrano, per ogni slot (fino a 50 al secondo), il campione <strong>più basso e il più alto</strong> ai loro istanti: un impulso di un solo campione si vede, come nel file, e ogni punto della corsia è un campione preso dal PLC.</p>
         <p style="color:var(--ink-2);margin-top:14px">Una <strong>formula</strong> su un canale FastCapture è calcolata a ogni passo anche a schermo: corsia, finestra di dettaglio e valore in lista seguono il passo del PLC, con la stessa regola del file (anche una formula con un canale di rete, o una formula di formula).</p>
+    </details>
       </div>
       <div>
         <figure class="schema">
@@ -229,16 +242,6 @@
       </div>
     </div>
 
-    <h3 class="indent" style="margin-top:64px">Dove fa la differenza</h3>
-    <ul class="checks indent cols" style="margin-top:22px">
-      <li><h3>Il comando arrivato tardi</h3><p>Una valvola, un bloccaggio, un taglio che ogni tanto avviene in ritardo: con Cycle_us accanto al comando si vede se in quel momento si è allungato lo scan del PLC o se il ritardo è fuori.</p></li>
-      <li><h3>Il tempo di ciclo, scan per scan</h3><p>Non solo il minimo e il massimo che TIA mostra online: ogni singolo scan, insieme a quello che facevano i segnali in quel momento.</p></li>
-      <li><h3>Un passo di una sequenza</h3><p>Chiamato nella FC di un passo: ogni esecuzione di quella FC, quanto è durata e quando ha smesso di essere chiamata.</p></li>
-      <li><h3>I picchi tra due letture</h3><p>Un picco di pressione o di coppia di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture lo ha, con il suo valore e il suo tempo.</p></li>
-      <li><h3>L'OB ciclico che salta il periodo</h3><p>In un OB a 2 ms, Cycle_us mostra ogni superamento e il jitter mentre il resto del programma gira, senza fermare nulla.</p></li>
-      <li><h3>Segnali dello stesso scan</h3><p>I valori salvati nella stessa chiamata sono coerenti tra loro: confrontando un encoder con un'uscita a camme si confronta quello che il PLC ha visto in quello scan.</p></li>
-    </ul>
-
     <div class="split wide-r indent" style="margin-top:56px">
       <figure>
         <div class="win flat" style="max-width:460px">
@@ -257,7 +260,8 @@
 <span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture è garantito: collegamento usato all'1 %, buffer di 3,0 s contro una pausa massima di 254 ms tra due letture. …</pre>
           <figcaption><span>Estratto del registro dell'applicazione (tradotto per il sito).</span></figcaption>
         </figure>
-        <p style="color:var(--ink-2)">Requisiti: S7-1500 (firmware 2.5 o successivo) o S7-1200 (firmware 4.2 o successivo), DB non ottimizzati, PUT/GET abilitato. Fino a 100 segnali per blocco. Il tempo è quello in cui il blocco viene eseguito: un ingresso aggiornato dal bus ogni millisecondo resta vecchio quanto il suo ultimo aggiornamento. I blocchi generati da versioni precedenti continuano a funzionare.</p>
+        <h3 style="margin-top:26px">Requisiti</h3>
+        <p style="color:var(--ink-2)">S7-1500 (firmware 2.5 o successivo) o S7-1200 (firmware 4.2 o successivo), DB non ottimizzati, PUT/GET abilitato. Fino a 100 segnali per blocco. Il tempo è quello in cui il blocco viene eseguito: un ingresso aggiornato dal bus ogni millisecondo resta vecchio quanto il suo ultimo aggiornamento. I blocchi generati da versioni precedenti continuano a funzionare.</p>
       </div>
     </div>
   </div>
@@ -270,7 +274,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti.</p>
+        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Prodotto</h4>
@@ -328,6 +332,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="../assets/js/site.js?v=144ecc4d"></script>
+<script src="../assets/js/site.js?v=549384d6"></script>
 </body>
 </html>

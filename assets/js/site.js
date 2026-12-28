@@ -55,6 +55,13 @@
     drops.forEach(function (d) { if (d.open) { d.open = false; $('summary', d).focus(); } });
   });
 
+  /* ── a link to an answer opens it ─────────────────────────────────────── */
+  var reveal = function () {
+    var t = location.hash && document.getElementById(location.hash.slice(1));
+    if (t && t.matches('.faq details')) { t.open = true; t.scrollIntoView(); }
+  };
+  window.addEventListener('hashchange', reveal); reveal();
+
   /* ── print ────────────────────────────────────────────────────────────── */
   $$('[data-print]').forEach(function (b) {
     b.addEventListener('click', function (e) { e.preventDefault(); window.print(); });

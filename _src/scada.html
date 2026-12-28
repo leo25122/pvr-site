@@ -131,17 +131,17 @@
         <h2 data-it>Dopo la messa in servizio l'impianto va seguito tutti i giorni</h2>
         <h2 data-en>After commissioning, the plant has to be watched every day</h2>
       </div>
-      <p class="sec-lead" data-it>PVR registra e analizza i segnali quando c'è un problema da capire. PVR SCADA Server è l'altro lato dello stesso lavoro: un server che non si spegne mai, con le pagine che gli operatori guardano tutto il giorno, lo storico dell'anno e gli allarmi che avvisano. Sono due prodotti distinti dello stesso setup, e si parlano.</p>
-      <p class="sec-lead" data-en>PVR records and analyses signals when there is a problem to understand. PVR SCADA Server is the other side of the same work: a server that never switches off, with the pages the operators look at all day, the year's history and the alarms that call. They are two distinct products in the same setup, and they talk to each other.</p>
+      <p class="sec-lead" data-it>PVR registra e analizza i segnali quando c'è un problema da capire. PVR SCADA Server è l'altro lato dello stesso lavoro: un server che non si spegne mai, con le pagine che gli operatori guardano tutto il giorno, lo storico dell'anno e gli allarmi che avvisano.</p>
+      <p class="sec-lead" data-en>PVR records and analyses signals when there is a problem to understand. PVR SCADA Server is the other side of the same work: a server that never switches off, with the pages the operators look at all day, the year's history and the alarms that call.</p>
     </header>
     <div class="rows indent">
       <div>
-        <h3 data-it>Un servizio, non una finestra</h3><h3 data-en>A service, not a window</h3>
-        <p data-it>Il server è un servizio di Windows: parte con il PC, riparte da solo dopo un arresto, legge anche quando nessuno è collegato. Le pagine si aprono da qualsiasi PC della rete di impianto, senza installare nulla.</p>
-        <p data-en>The server is a Windows service: it starts with the PC, restarts by itself after a crash, reads even when nobody is signed in. The pages open from any PC on the plant network, with nothing to install.</p>
+        <h3 data-it>Un servizio di Windows</h3><h3 data-en>A Windows service</h3>
+        <p data-it>Parte con il PC, riparte da solo dopo un arresto, legge anche quando nessuno è collegato. Le pagine si aprono da qualsiasi PC della rete di impianto, senza installare nulla.</p>
+        <p data-en>It starts with the PC, restarts by itself after a crash, reads even when nobody is signed in. The pages open from any PC on the plant network, with nothing to install.</p>
       </div>
       <div>
-        <h3 data-it>Uno storico che non è una trappola</h3><h3 data-en>A history that is never a trap</h3>
+        <h3 data-it>Lo storico di un anno</h3><h3 data-en>A year of history</h3>
         <p data-it>Ogni cambiamento di ogni tag resta per un anno, in due copie se vuoi, controllato e riparato da solo. Si esporta in CSV o come registrazione di PVR, e il formato è documentato.</p>
         <p data-en>Every change of every tag is kept for a year, in two copies if you want, checked and repaired by itself. It exports to CSV or as a PVR recording, and the format is documented.</p>
       </div>
@@ -213,12 +213,14 @@
   <div class="wrap">
     <header class="sec-h">
       <div>
-        <h2 data-it>Ogni oggetto ha tutta la sua configurazione, e la spiega</h2>
-        <h2 data-en>Every object carries its whole configuration, and explains it</h2>
+        <h2 data-it>Pagine disegnate con 17 tipi di oggetto</h2>
+        <h2 data-en>Pages drawn with 17 object types</h2>
       </div>
-      <p class="sec-lead" data-it>Il pannello delle proprietà nasce da uno schema: per ogni oggetto identità, geometria, aspetto, collegamento al tag, formato per lingua, dinamica, interazione, permessi per ruolo, script e aiuto. Un oggetto nuovo arriva già completo; passando sul punto interrogativo ogni proprietà dice cosa fa.</p>
-      <p class="sec-lead" data-en>The property panel is born from a schema: for every object identity, geometry, appearance, tag binding, format per language, dynamics, interaction, permissions per role, script and help. A new object comes complete; hovering the question mark, every property says what it does.</p>
+      <p class="sec-lead" data-it>Trascini un oggetto, lo colleghi a un tag e decidi aspetto, comportamento, permessi e testo di aiuto. Passando sul punto interrogativo, ogni proprietà dice cosa fa.</p>
+      <p class="sec-lead" data-en>You drop an object, bind it to a tag and decide its look, behaviour, permissions and help text. Hovering the question mark, every property says what it does.</p>
     </header>
+    <details class="more">
+      <summary><span data-it>Cosa c'è nell'editor</span><span data-en>What is in the editor</span></summary>
     <dl class="ruled">
       <div>
         <dt data-it>17 tipi di oggetto</dt><dt data-en>17 object types</dt>
@@ -251,6 +253,7 @@
         <dd data-en>A button can run JavaScript, but only inside a sandbox: it sees <span class="mono">scada.read, write, toggle, page, trend, log</span> and nothing of the browser; what it asks for goes through the same confirmations as a click.</dd>
       </div>
     </dl>
+    </details>
     <div class="pair">
       <figure>
         <div class="win flat">
@@ -275,11 +278,16 @@
   <div class="wrap">
     <header class="sec-h">
       <div>
-        <h2 data-it>Uno storico che non perde nulla e si ripara da solo</h2>
-        <h2 data-en>A history that loses nothing and repairs itself</h2>
+        <h2 data-it>Uno storico in due copie, che si ripara da solo</h2>
+        <h2 data-en>A history in two copies that repairs itself</h2>
       </div>
-      <p class="sec-lead" data-it>Ogni punto è scritto con un controllo, nella cartella principale e nella seconda copia insieme, e forzato su disco ogni secondo. Se un disco non risponde l'altro continua; se non risponde nessuno i punti aspettano in memoria, fino a due milioni, e vengono scritti appena si può. Ogni ora diventa un segmento per tag con indice e riassunti: il trend di un anno di un tag esce in mezzo secondo.</p>
-      <p class="sec-lead" data-en>Every point is written with a check, into the main folder and the second copy together, and forced to disk every second. If one disk does not answer the other goes on; if neither answers the points wait in memory, up to two million, and are written as soon as possible. Every hour becomes a per-tag segment with an index and summaries: a year's trend of a tag comes out in half a second.</p>
+      <p class="sec-lead" data-it>Ogni punto è scritto con un controllo, nella cartella principale e nella seconda copia insieme, e forzato su disco ogni secondo.</p>
+      <p class="sec-lead" data-en>Every point is written with a check, into the main folder and the second copy together, and forced to disk every second.</p>
+      <details class="more">
+      <summary><span data-it>Cosa succede se un disco non risponde</span><span data-en>What happens if a disk does not answer</span></summary>
+        <p data-it>Se un disco non risponde l'altro continua; se non risponde nessuno i punti aspettano in memoria, fino a due milioni, e vengono scritti appena si può. Ogni ora diventa un segmento per tag con indice e riassunti: il trend di un anno di un tag esce in mezzo secondo.</p>
+        <p data-en>If one disk does not answer the other goes on; if neither answers the points wait in memory, up to two million, and are written as soon as possible. Every hour becomes a per-tag segment with an index and summaries: a year's trend of a tag comes out in half a second.</p>
+    </details>
     </header>
     <div class="split indent">
       <div>
@@ -325,11 +333,11 @@
   <div class="wrap">
     <header class="sec-h">
       <div>
-        <h2 data-it>Allarmi che non fanno rumore per niente</h2>
-        <h2 data-en>Alarms that make no noise for nothing</h2>
+        <h2 data-it>Allarmi con ritardo, isteresi e conferma</h2>
+        <h2 data-en>Alarms with delay, hysteresis and acknowledgement</h2>
       </div>
-      <p class="sec-lead" data-it>Un allarme è una regola su un tag: sopra una soglia, sotto, fra due valori, un bit a uno, nessun valore valido. Ha una priorità (informazione, avviso, allarme, critico), testi in ogni lingua, un gruppo, un'isteresi e un ritardo, e dice se un operatore deve confermarlo. La condizione deve durare il ritardo prima di scattare; una soglia rientra solo oltre l'isteresi; un valore che balla sul limite non produce una tempesta.</p>
-      <p class="sec-lead" data-en>An alarm is a rule on a tag: above a threshold, below, between two values, a bit set, no valid value. It has a priority (information, warning, alarm, critical), texts in each language, a group, a hysteresis and a delay, and says whether an operator must acknowledge it. The condition must hold for the delay before it raises; a threshold clears only past the hysteresis; a value dancing on the limit never storms.</p>
+      <p class="sec-lead" data-it>Un allarme è una regola su un tag: sopra una soglia, sotto, fra due valori, un bit a uno, nessun valore valido. Ha una priorità (informazione, avviso, allarme, critico), testi in ogni lingua, un gruppo, un'isteresi e un ritardo, e dice se un operatore deve confermarlo. Così un valore che oscilla intorno alla soglia non riempie la lista.</p>
+      <p class="sec-lead" data-en>An alarm is a rule on a tag: above a threshold, below, between two values, a bit set, no valid value. It has a priority (information, warning, alarm, critical), texts in each language, a group, a hysteresis and a delay, and says whether an operator must acknowledge it. So a value that swings around the threshold does not fill the list.</p>
     </header>
     <div class="split wide-l indent">
       <div>
@@ -374,8 +382,13 @@
         <h2 data-it>Comandi al PLC solo dove il progettista li permette</h2>
         <h2 data-en>Commands to the PLC only where the designer allows them</h2>
       </div>
-      <p class="sec-lead" data-it>Di base nessun tag si scrive. Il progettista segna un tag come scrivibile, con un minimo e un massimo; lo usa solo chi può comandare: il PC del server, gli altri con la password dei comandi, oppure gli operatori dove ci sono gli utenti; il pulsante chiede conferma e il server controlla di nuovo i limiti. La scrittura la fa il thread della linea, la CPU la conferma e il tag è riletto subito: la pagina mostra ciò che il PLC ha davvero.</p>
-      <p class="sec-lead" data-en>By default no tag is written. The designer marks a tag writable, with a minimum and a maximum; only who may command uses it: the server's own PC, the others with the commands password, or the operators where there are users; the button asks for a confirmation and the server checks the limits again. The write is done by the line's thread, confirmed by the CPU and the tag is read back at once: the page shows what the PLC really has.</p>
+      <p class="sec-lead" data-it>Di base nessun tag si scrive. Il progettista segna un tag come scrivibile, con un minimo e un massimo; lo usa solo chi può comandare: il PC del server, gli altri con la password dei comandi, oppure gli operatori dove ci sono gli utenti; il pulsante chiede conferma e il server controlla di nuovo i limiti.</p>
+      <p class="sec-lead" data-en>By default no tag is written. The designer marks a tag writable, with a minimum and a maximum; only who may command uses it: the server's own PC, the others with the commands password, or the operators where there are users; the button asks for a confirmation and the server checks the limits again.</p>
+      <details class="more">
+      <summary><span data-it>Come avviene la scrittura</span><span data-en>How the write is done</span></summary>
+        <p data-it>La scrittura la fa il thread della linea, la CPU la conferma e il tag è riletto subito: la pagina mostra ciò che il PLC ha davvero.</p>
+        <p data-en>The write is done by the line's thread, confirmed by the CPU and the tag is read back at once: the page shows what the PLC really has.</p>
+    </details>
     </header>
     <ul class="checks indent cols" data-it>
       <li><h3>Comandi a due passi</h3><p>Un tag può richiedere arma → conferma entro 20 secondi, dalla stessa persona o dallo stesso PC, con lo stesso valore, con il conto alla rovescia in finestra; una conferma tardiva o diversa è rifiutata e il PLC resta com'era.</p></li>
@@ -421,6 +434,10 @@
             <dd data-it>Quando conta sapere chi ha fatto una cosa, ognuno entra con il suo nome: Visualizzatore (guarda), Operatore (usa i pulsanti, conferma), Manutentore (legge anche il log), Progettista (linee, tag, pagine, allarmi), Amministratore (tutto, utenti e impostazioni). Un oggetto della pagina può nascondersi o disabilitarsi secondo il ruolo.</dd>
             <dd data-en>When it matters who did something, everyone signs in with a name: Viewer (looks), Operator (uses the buttons, acknowledges), Maintainer (reads the log too), Designer (lines, tags, pages, alarms), Administrator (everything, users and settings). A page object can hide or disable itself by role.</dd>
           </div>
+        </dl>
+        <details class="more">
+      <summary><span data-it>Password, audit e HTTPS</span><span data-en>Passwords, audit and HTTPS</span></summary>
+        <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt data-it>Password ben tenute</dt><dt data-en>Passwords, kept well</dt>
             <dd data-it>Password di almeno 8 caratteri, conservate con PBKDF2; cinque sbagliate in un minuto fermano i tentativi per un minuto, senza bloccare la sala controllo dietro un solo indirizzo. Nessuno può leggere quelle vecchie, nemmeno l'amministratore.</dd>
@@ -437,6 +454,7 @@
             <dd data-en>On from the service's first start: the server makes a certificate for the PC (5 years, renewed by itself a month before the end) or uses your own .pfx. "Download the certificate" takes it to the operator PCs, which stop warning. Only requests that come from the SCADA's own pages are accepted: a website open in the same browser cannot command the plant.</dd>
           </div>
         </dl>
+    </details>
       </div>
       <div>
         <figure>
@@ -464,8 +482,13 @@
         <h2 data-it>Nella lingua di chi lo usa, con l'aiuto dentro</h2>
         <h2 data-en>In the language of whoever uses it, with the help inside</h2>
       </div>
-      <p class="sec-lead" data-it>Nessun testo è scritto nel codice: ogni parola viene da un pacchetto di lingua. Il server esce in inglese e in italiano; la scelta resta nel browser e, dove ci sono gli utenti, segue l'utente su ogni PC. Un cliente aggiunge una lingua o corregge un testo con un file JSON nella cartella dei dati, letto senza riavvio e conservato dagli aggiornamenti. Descrizioni dei tag, etichette, testi degli allarmi e aiuto degli oggetti si scrivono in ogni lingua installata.</p>
-      <p class="sec-lead" data-en>No text is written in the code: every word comes from a language pack. The server ships in English and Italian; the choice stays with the browser and, where there are users, follows the user to every PC. A customer adds a language or corrects a text with a JSON file in the data folder, read without a restart and kept across updates. Tag descriptions, labels, alarm texts and object help are entered in every installed language.</p>
+      <p class="sec-lead" data-it>Nessun testo è scritto nel codice: ogni parola viene da un pacchetto di lingua. Il server esce in inglese e in italiano; la scelta resta nel browser e, dove ci sono gli utenti, segue l'utente su ogni PC.</p>
+      <p class="sec-lead" data-en>No text is written in the code: every word comes from a language pack. The server ships in English and Italian; the choice stays with the browser and, where there are users, follows the user to every PC.</p>
+      <details class="more">
+      <summary><span data-it>Aggiungere una lingua</span><span data-en>Adding a language</span></summary>
+        <p data-it>Un cliente aggiunge una lingua o corregge un testo con un file JSON nella cartella dei dati, letto senza riavvio e conservato dagli aggiornamenti. Descrizioni dei tag, etichette, testi degli allarmi e aiuto degli oggetti si scrivono in ogni lingua installata.</p>
+        <p data-en>A customer adds a language or corrects a text with a JSON file in the data folder, read without a restart and kept across updates. Tag descriptions, labels, alarm texts and object help are entered in every installed language.</p>
+    </details>
     </header>
     <div class="pair" style="margin-top:0">
       <figure>
@@ -494,8 +517,8 @@
         <h2 data-it>Con PVR: lo storico diventa una registrazione da analizzare</h2>
         <h2 data-en>With PVR: the history becomes a recording to analyse</h2>
       </div>
-      <p class="sec-lead" data-it>I due prodotti restano distinti: PVR campiona fino a ogni scan del PLC quando serve capire un guasto; il server tiene l'impianto sotto controllo tutto l'anno. Il ponte è il file: dalla vista Trend <strong>Export for PVR</strong> scrive i tag e il tempo scelti come registrazione .drug, con il codice di registrazione di PVR, e PVR la apre con marker, statistiche, formule e confronti. Nella pagina principale di PVR il pulsante <strong>SCADA</strong> apre le pagine del server.</p>
-      <p class="sec-lead" data-en>The two products stay distinct: PVR samples down to every PLC scan when a fault has to be understood; the server keeps the plant under watch all year. The bridge is the file: from the Trends view <strong>Export for PVR</strong> writes the chosen tags and time as a .drug recording, with PVR's own recording code, and PVR opens it with markers, statistics, formulas and comparisons. On PVR's main page the <strong>SCADA</strong> button opens the server's pages.</p>
+      <p class="sec-lead" data-it>PVR campiona fino a ogni scan del PLC quando serve capire un guasto; il server tiene l'impianto sotto controllo tutto l'anno. Dalla vista Trend <strong>Export for PVR</strong> scrive i tag e il tempo scelti come registrazione .drug, con il codice di registrazione di PVR, e PVR la apre con marker, statistiche, formule e confronti. Nella pagina principale di PVR il pulsante <strong>SCADA</strong> apre le pagine del server.</p>
+      <p class="sec-lead" data-en>PVR samples down to every PLC scan when a fault has to be understood; the server keeps the plant under watch all year. From the Trends view <strong>Export for PVR</strong> writes the chosen tags and time as a .drug recording, with PVR's own recording code, and PVR opens it with markers, statistics, formulas and comparisons. On PVR's main page the <strong>SCADA</strong> button opens the server's pages.</p>
     </header>
     <div class="tbl indent">
       <table>
@@ -551,8 +574,8 @@
         <h2 data-it>Trenta giorni con tutto, poi una licenza per server</h2>
         <h2 data-en>Thirty days with everything, then one licence per server</h2>
       </div>
-      <p class="sec-lead" data-it>Senza licenza il server funziona 30 giorni dal primo avvio con ogni funzione e senza limiti di tag. Poi serve una licenza, legata al codice macchina del server e a un numero di tag; i browser collegati non contano e non hanno bisogno di nulla. Quando la valutazione o la licenza finiscono si fermano la lettura dei PLC e le scritture: storico, trend, esportazioni, storico degli allarmi e pagine continuano a funzionare. I dati non sono mai tenuti in ostaggio.</p>
-      <p class="sec-lead" data-en>Without a licence the server runs for 30 days from its first start with every function and no tag limit. Then a licence is needed, bound to the server's machine code and to a number of tags; the connected browsers do not count and need nothing. When the evaluation or the licence ends, the reading of the PLCs and the writes stop: history, trends, exports, alarm history and pages keep working. The data is never held hostage.</p>
+      <p class="sec-lead" data-it>Senza licenza il server funziona 30 giorni dal primo avvio con ogni funzione e senza limiti di tag. Poi serve una licenza, legata al codice macchina del server e a un numero di tag; i browser collegati non contano e non hanno bisogno di nulla. Quando la valutazione o la licenza finiscono si fermano la lettura dei PLC e le scritture: storico, trend, esportazioni, storico degli allarmi e pagine continuano a funzionare.</p>
+      <p class="sec-lead" data-en>Without a licence the server runs for 30 days from its first start with every function and no tag limit. Then a licence is needed, bound to the server's machine code and to a number of tags; the connected browsers do not count and need nothing. When the evaluation or the licence ends, the reading of the PLCs and the writes stop: history, trends, exports, alarm history and pages keep working.</p>
     </header>
     <div class="lic indent-m" style="margin-top:0">
       <div>

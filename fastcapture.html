@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=253d4b7c">
+<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FastCapture","item":"https://www.processvaluerecorder.com/fastcapture.html"}]}</script>
 </head>
 <body>
@@ -101,7 +101,7 @@
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>FastCapture</b></p>
       <h1>PVR FastCapture: every scan, at the PLC's own time</h1>
-      <p class="lead">A network read is a snapshot taken whenever the CPU finds the time to answer: tens of milliseconds apart, and nobody sees the scans in between. FastCapture puts the sampling inside the PLC: a small block stores one sample of every signal each time it runs, with the exact time at which the PLC took it, to 0.1 µs.</p>
+      <p class="lead">A network read arrives when the CPU finds the time to answer, tens of milliseconds apart: nobody sees what happens in between. FastCapture samples inside the PLC. A small block stores every signal each time it runs, with the CPU's own time to 0.1 µs.</p>
     </div>
   </section>
 
@@ -109,7 +109,17 @@
   <span id="ring"></span>
   <div class="wrap">
 
-    <div class="split wide-l indent">
+    <h2>Where it makes the difference</h2>
+    <ul class="checks indent cols" style="margin-top:22px">
+      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
+      <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
+      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
+      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
+      <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
+      <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
+    </ul>
+
+    <div class="split wide-l indent" style="margin-top:56px">
       <div>
         <h3>It follows any cycle</h3>
         <p style="color:var(--ink-2)">Every sample carries the PLC's clock to 0.1 µs. No sampling time is set in the PLC: the block is called where the signals are needed and the recording follows the real cycle of whatever calls it.</p>
@@ -129,9 +139,12 @@
           <div class="code"><span class="f">"FC_PVR_FastCaptureMap"</span>();<br><span class="f">"FC_PVR_FastCapture"</span>(Enable := <span class="n">TRUE</span>, MinGap_us := <span class="n">0</span>);</div>
         </div>
         <p style="color:var(--ink-2);margin-top:14px">The program generates the three blocks and they load with the CPU in RUN: no user data type, no full download. PVR finds the block by itself, even while Enable is still FALSE, and starts when Enable goes TRUE.</p>
+        <details class="more">
+      <summary><span>Signal names, Live windows and formulas</span></summary>
         <p style="color:var(--ink-2);margin-top:14px">The real names of the signals come from the program: right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PVR reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
         <p style="color:var(--ink-2);margin-top:14px">The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every slot (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
         <p style="color:var(--ink-2);margin-top:14px">A <strong>formula</strong> on a FastCapture channel is computed at every step on screen too: its lane, its detail window and its value in the list follow the PLC's step, with the file's own rule (a formula with a network channel too, or a formula of a formula).</p>
+    </details>
       </div>
       <div>
         <figure class="schema">
@@ -230,16 +243,6 @@
       </div>
     </div>
 
-    <h3 class="indent" style="margin-top:64px">Where it makes the difference</h3>
-    <ul class="checks indent cols" style="margin-top:22px">
-      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
-      <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
-      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
-      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
-      <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
-      <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
-    </ul>
-
     <div class="split wide-r indent" style="margin-top:56px">
       <figure>
         <div class="win flat" style="max-width:460px">
@@ -258,7 +261,8 @@
 <span class="t">[08:49:39.197]</span>  <span class="k">[HS]</span> <span class="g">✓</span> FastCapture is guaranteed: link 1 % used, buffer 3.0 s against a longest gap of 254 ms. …</pre>
           <figcaption><span>An extract of the application log.</span></figcaption>
         </figure>
-        <p style="color:var(--ink-2)">Requirements: S7-1500 (firmware 2.5 or later) or S7-1200 (firmware 4.2 or later), non-optimised DBs, PUT/GET enabled. Up to 100 signals per block. The time is when the block runs: an input updated by the bus every millisecond is as old as its last update. Blocks generated by earlier versions keep working.</p>
+        <h3 style="margin-top:26px">Requirements</h3>
+        <p style="color:var(--ink-2)">S7-1500 (firmware 2.5 or later) or S7-1200 (firmware 4.2 or later), non-optimised DBs, PUT/GET enabled. Up to 100 signals per block. The time is when the block runs: an input updated by the bus every millisecond is as old as its last update. Blocks generated by earlier versions keep working.</p>
       </div>
     </div>
   </div>
@@ -271,7 +275,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding.</p>
+        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -329,6 +333,6 @@
   <p class="cap"></p>
 </dialog>
 
-<script src="assets/js/site.js?v=144ecc4d"></script>
+<script src="assets/js/site.js?v=549384d6"></script>
 </body>
 </html>
