@@ -78,6 +78,11 @@ A new page: add its source to `_src`, with an empty `<header class="top"></heade
 menu and foot in every page, also where a source still has its own (`whats-new.html`, written by the release tools). The
 version beside the logo is in `_src/_header.html`.
 
+A release changes `softwareVersion` in `_src/index.html` (both languages), the version in `_src/_header.html`, and version,
+file names, sizes and links in `_src/download.html`, which until 3.2.1 were in `_src/index.html`. The build stops when a
+version, a download link or the size of the setup was left behind in one of the sources. The size of the setup for
+Windows 7 is written only in `_src/download.html`: nothing can check it.
+
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.
 
