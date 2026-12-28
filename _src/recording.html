@@ -30,7 +30,7 @@
         <li><a href="#interfaccia"><span data-it>La finestra Live</span><span data-en>The Live window</span></a></li>
         <li><a href="#velocita"><span data-it>Velocità</span><span data-en>Speed</span></a></li>
         <li><a href="#registrazione"><span data-it>Il file</span><span data-en>The file</span></a></li>
-        <li><a href="#web"><span data-it>Dal browser</span><span data-en>From a browser</span></a></li>
+        <li><a href="network.html"><span data-it>Dal browser o da un altro PC</span><span data-en>From a browser or another PC</span></a></li>
       </ul>
     </div>
   </section>
@@ -300,29 +300,6 @@
 <span class="t">[16:22:47.950]</span>  <span class="k">[LINK]</span> <span class="g">✓</span> The link is back to its normal speed.
 <span class="t">[17:02:58.204]</span>  <span class="k">[REC]</span> Stopped – 00:45:53 – 3 file(s) written</pre>
           <figcaption><span data-it>Estratto del registro dell'applicazione (tradotto per il sito).</span><span data-en>An extract of the application log.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec alt" id="web">
-  <div class="wrap">
-    <div class="narrow">
-      <div>
-        <h2><span data-it>Valori e registrazione dal browser</span><span data-en>Values and recording from a browser</span><span class="pro">PRO</span></h2>
-        <p style="color:var(--ink-2)" data-it>Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
-        <p style="color:var(--ink-2)" data-en>A Windows service publishes a page that any PC on the plant network can open: live values, recent trend, disk status, start and stop of the recording.</p>
-        <p style="color:var(--ink-2)" data-it><strong>La registrazione avviata dalla pagina è la stessa dell'applicazione</strong>, non una copia separata: un solo registratore e un solo file. Se la registrazione è protetta da password, anche lo stop dalla pagina la chiede.</p>
-        <p style="color:var(--ink-2)" data-en><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
-        <div class="note warn">
-          <b data-it>Solo su una rete di impianto protetta.</b><b data-en>Only on a protected plant network.</b>
-          <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta vede i valori e può avviare la registrazione, e fermarla se non è protetta da password. Non va esposta a internet.</span>
-          <span data-en> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
-        </div>
-        <figure style="max-width:440px">
-          <div class="win flat"><img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="In-app hint for the web dashboard button." data-alt-it="Suggerimento del programma per il pulsante della dashboard web."></div>
-          <figcaption><span data-it>La pagina si apre dall'applicazione; il servizio si avvia con Windows.</span><span data-en>The page opens from the application; the service starts with Windows.</span></figcaption>
         </figure>
       </div>
     </div>

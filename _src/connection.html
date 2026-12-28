@@ -23,8 +23,8 @@
       <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Collegamento e limiti</b><b data-en>Connection and limits</b></p>
       <h1 data-it>Tre modi di collegarsi alla CPU</h1>
       <h1 data-en>Three ways to connect to the CPU</h1>
-      <p class="lead" data-it>Si sceglie in base alla CPU e ai blocchi da leggere. Per ogni valore il programma indica da quale collegamento arriva.</p>
-      <p class="lead" data-en>Choose according to the CPU and the blocks to read. For each value the program shows which connection it came from.</p>
+      <p class="lead" data-it>Si sceglie in base alla CPU e ai blocchi da leggere. Per ogni valore il programma indica da quale collegamento arriva. Per un azionamento vedi <a href="drives.html">Drive elettrici</a>.</p>
+      <p class="lead" data-en>Choose according to the CPU and the blocks to read. For each value the program shows which connection it came from. For a drive see <a href="drives.html">Electric drives</a>.</p>
     </div>
   </section>
 
@@ -60,7 +60,7 @@
       <figure>
         <div class="win flat" style="max-width:440px">
           <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>Collegamento S7</span><span data-en>S7 connection</span><span class="c"><i></i><i></i><i></i></span></div>
-          <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async" data-zoom="assets/img/dialog-s7.webp" alt="S7 connection settings: TCP port, rack, slot auto, connect and operation timeouts, attempts, PVR FastCapture, TCP test and deep test." data-alt-it="Impostazioni della connessione S7: porta TCP, rack, slot automatico, timeout di connessione e di operazione, tentativi, PVR FastCapture, test TCP e test approfondito.">
+          <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async" data-zoom="assets/img/dialog-s7.webp" alt="S7 connection settings: TCP port, rack, slot auto, connect and operation timeouts, attempts, PVR FastCapture, TCP test and deep test." data-alt-it="Impostazioni della connessione S7: porta TCP, rack, slot automatico, timeout di connessione e di operazione, tentativi, PVR FastCapture, test TCP e test approfondito.">
         </div>
         <figcaption><span data-it>Slot &laquo;auto&raquo;: S7-300 o S7-1500, la CPU si riconosce da sola. Un tempo scaduto non viene mai scambiato per uno slot sbagliato.</span><span data-en>Slot &ldquo;auto&rdquo;: S7-300 or S7-1500, the CPU is recognised by itself. A timeout is never taken for a wrong slot.</span></figcaption>
       </figure>
@@ -79,21 +79,23 @@
     </header>
     <ul class="checks minus indent cols" data-it>
       <li><h3>Non scrive nel PLC</h3><p>Legge soltanto: non forza variabili, non modifica il programma e non cambia lo stato della CPU. I comandi al PLC, con le loro protezioni, sono del <a href="scada.html#comandi">PVR SCADA Server</a>.</p></li>
+      <li><h3>Non comanda un drive</h3><p>I parametri di un azionamento si leggono e si registrano. Cambiarli, avviarlo o fermarlo spetta al suo pannello, al suo programma e al PLC.</p></li>
       <li><h3>Non garantisce un intervallo fisso</h3><p>L'intervallo raggiungibile dipende da CPU, canali e rete: viene misurato in impianto e indicato.</p></li>
       <li><h3>Non legge i blocchi ottimizzati tramite indirizzo</h3><p>Questi blocchi non hanno indirizzi assoluti; servono OPC UA o S7comm-Plus.</p></li>
       <li><h3>Non è un ambiente di programmazione</h3><p>Non modifica né compila progetti PLC e non fa diagnostica hardware.</p></li>
       <li><h3>Non è un sistema di archiviazione storica</h3><p>È uno strumento per la messa in servizio e la ricerca guasti, non un archivio permanente dei dati di processo: per lo storico dell'anno, gli allarmi e le pagine di impianto c'è <a href="scada.html">PVR SCADA Server</a>, nello stesso setup.</p></li>
       <li><h3>Senza licenza non registra</h3><p>La versione Free apre e analizza le registrazioni; collegamento al PLC, registrazione ed esportazioni richiedono la licenza PRO.</p></li>
-      <li><h3>Non richiede internet</h3><p>Né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale senza inviare dati d'impianto.</p></li>
+      <li><h3>Non richiede internet</h3><p>Né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale e chiede al sito se c'è una versione nuova, senza inviare dati d'impianto.</p></li>
     </ul>
     <ul class="checks minus indent cols" data-en>
       <li><h3>It does not write to the PLC</h3><p>It only reads: it does not force variables, change the program or change the CPU state. Commands to the PLC, with their protections, belong to <a href="scada.html#comandi">PVR SCADA Server</a>.</p></li>
+      <li><h3>It does not command a drive</h3><p>The parameters of a drive are read and recorded. Changing them, starting it or stopping it is for its panel, its own program and the PLC.</p></li>
       <li><h3>It does not guarantee a fixed interval</h3><p>The interval that can be reached depends on the CPU, the channels and the network: it is measured on site and shown.</p></li>
       <li><h3>It does not read optimised blocks by address</h3><p>These blocks have no absolute addresses; OPC UA or S7comm-Plus is needed.</p></li>
       <li><h3>It is not a programming environment</h3><p>It does not edit or compile PLC projects and does no hardware diagnostics.</p></li>
       <li><h3>It is not a historian</h3><p>It is a tool for commissioning and fault finding, not a permanent archive of process data: for the year's history, the alarms and the plant pages there is <a href="scada.html">PVR SCADA Server</a>, in the same setup.</p></li>
       <li><h3>It does not record without a licence</h3><p>The Free version opens and analyses recordings; connecting to the PLC, recording and exporting need a PRO licence.</p></li>
-      <li><h3>It does not need internet</h3><p>Neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data.</p></li>
+      <li><h3>It does not need internet</h3><p>Neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal and asks the site whether there is a new version, without sending plant data.</p></li>
     </ul>
   </div>
 </section>

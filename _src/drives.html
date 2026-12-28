@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
+</head>
+<body data-title-it="Leggere e registrare un drive ABB o SINAMICS | PVR" data-title-en="Read and record an ABB or SINAMICS drive | PVR"
+      data-desc-it="PVR legge i drive ABB, SINAMICS e altri con Modbus/TCP dal loro indirizzo IP, senza passare dal PLC: serie riconosciute, requisiti, limiti."
+      data-desc-en="PVR reads ABB, SINAMICS and other Modbus/TCP drives at their IP address, without going through the PLC: ranges, requirements and limits.">
+
+<header class="top"></header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Drive elettrici</b><b data-en>Electric drives</b></p>
+      <h1><span data-it>Anche i drive, senza passare dal PLC</span><span data-en>Drives too, without going through the PLC</span> <span class="pro">PRO</span></h1>
+      <p class="lead" data-it>Si scrive l'indirizzo IP dell'azionamento e PVR capisce da solo chi risponde. I suoi parametri diventano canali come quelli di un PLC: grafici, trigger, formule, registrazione, analisi.</p>
+      <p class="lead" data-en>Type the IP address of the drive and PVR finds out by itself who answers. Its parameters become channels like those of a PLC: charts, trigger, formulas, recording, analysis.</p>
+      <ul class="onpage">
+        <li><a href="#serie"><span data-it>Drive che legge</span><span data-en>Drives it reads</span></a></li>
+        <li><a href="#prima"><span data-it>Prima di collegarsi</span><span data-en>Before connecting</span></a></li>
+        <li><a href="#lettura"><span data-it>Come legge</span><span data-en>How it reads</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec" id="azionamenti">
+  <div class="wrap">
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>PVR · Registrazione di un drive</span><span data-en>PVR · Recording a drive</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/drive-list.webp" width="1424" height="364" loading="lazy" decoding="async" data-zoom="assets/img/drive-list.webp" alt="Live window of PVR connected to an ABB ACS580 drive: list of the parameters, six channels with speed, current, torque, voltage, power and temperature, recording under way." data-alt-it="Finestra Live di PVR collegata a un drive ABB ACS580: elenco dei parametri, sei canali con velocità, corrente, coppia, tensione, potenza e temperatura, registrazione in corso.">
+      </div>
+      <figcaption><span data-it>Un ABB ACS580 mentre viene registrato: in alto il drive riconosciuto, a sinistra i suoi 1268 parametri con i nomi, al centro i canali. Il drive di questa figura è simulato.</span><span data-en>An ABB ACS580 while it is recorded: at the top the drive that was recognised, on the left its 1268 parameters with their names, in the middle the channels. The drive in this picture is simulated.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt" id="serie">
+  <div class="wrap">
+    <header class="sec-h"><div><h2 data-it>Quali drive legge</h2><h2 data-en>Which drives it reads</h2></div></header>
+    <div class="ruled">
+      <div>
+        <h3 data-it>ABB: la serie si riconosce da sola</h3><h3 data-en>ABB: the range is recognised by itself</h3>
+        <p data-it>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 e le serie precedenti: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR guarda quali parametri ha il drive e mostra l'elenco della sua serie: da 500 a 2000 parametri circa, con nome, unità e significato.</p>
+        <p data-en>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 and the earlier ranges: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR looks at which parameters the drive has and shows the list of its range: about 500 to 2000 parameters, with name, unit and meaning.</p>
+      </div>
+      <div>
+        <h3>Siemens SINAMICS</h3>
+        <p data-it>G120, S120, S210, V90 PN, G220, DCM e altri, dalla loro porta di rete. PVR mostra i parametri che quel drive ha; di un S120, quelli di tutti i suoi assi. Non serve caricare niente nel drive. Un G120 deve avere il firmware 4.7 o successivo; su un G220 l'accesso S7 va acceso.</p>
+        <p data-en>G120, S120, S210, V90 PN, G220, DCM and others, on their own network port. PVR shows the parameters that drive has; of an S120, those of all its axes. Nothing has to be loaded into the drive. A G120 needs firmware 4.7 or later; on a G220 S7 access has to be switched on.</p>
+      </div>
+      <div>
+        <h3 data-it>Altri costruttori</h3><h3 data-en>Other makers</h3>
+        <p data-it>Con Modbus/TCP acceso nel drive: Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi e altri. Per dodici serie, tra cui Danfoss VLT e VACON 100, l'elenco ha da 150 a 1800 parametri; per le altre i più usati. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</p>
+        <p data-en>With Modbus/TCP switched on in the drive: Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi and others. For twelve ranges, among them Danfoss VLT and VACON 100, the list has from 150 to 1800 parameters; for the others, the most used ones. For a drive PVR does not know, type the register numbers of its manual.</p>
+      </div>
+    </div>
+    <p style="margin-top:34px"><a href="datasheet.html#azionamenti"><span data-it>Elenco completo nella scheda tecnica</span><span data-en>Full list in the datasheet</span></a></p>
+  </div>
+</section>
+
+<section class="sec" id="prima">
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <h2 data-it>La prima lettura parte solo dopo un sì</h2>
+        <h2 data-en>The first reading starts only after a yes</h2>
+        <p class="after-h" data-it>Alcuni drive sorvegliano la rete e si fermano quando i messaggi cessano, e per alcuni anche una lettura vale come messaggio. PVR lo dice prima di mandare qualsiasi cosa. La prova si fa a macchina ferma, con chi è responsabile dell'impianto.</p>
+        <p class="after-h" data-en>Some drives watch their network and stop when the messages stop, and for some of them a reading counts as a message too. PVR says so before it sends anything. Try it with the machine standing still, together with the person responsible for the plant.</p>
+        <p><a href="quickstart.html#drive"><span data-it>Collegarsi a un drive, passo per passo</span><span data-en>Connecting to a drive, step by step</span></a></p>
+      </div>
+      <figure>
+        <div class="win flat" style="max-width:593px"><img src="assets/img/drive-question.webp" width="593" height="290" loading="lazy" decoding="async" data-zoom="assets/img/drive-question.webp" alt="The question PVR asks before the first connection to a drive: Connect and read, or Do not connect." data-alt-it="La domanda che PVR fa prima del primo collegamento a un drive: Connect and read, oppure Do not connect."></div>
+        <figcaption><span data-it>Il pulsante colorato è quello prudente: non manda niente al drive.</span><span data-en>The coloured button is the careful one: it sends nothing to the drive.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lettura">
+  <div class="wrap">
+    <header class="sec-h"><div><h2 data-it>Come legge, e che cosa non fa</h2><h2 data-en>How it reads, and what it does not do</h2></div></header>
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>PVR · Velocità, corrente e coppia di un drive</span><span data-en>PVR · Speed, current and torque of a drive</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/drive-detail.webp" width="1264" height="681" loading="lazy" decoding="async" data-zoom="assets/img/drive-detail.webp" alt="Detail window with the speed, current and torque of a motor during a working cycle, each with its own scale." data-alt-it="Finestra di dettaglio con velocità, corrente e coppia di un motore durante un ciclo di lavoro, ciascuna con la sua scala.">
+      </div>
+      <figcaption><span data-it>Gli stessi dati nella finestra di dettaglio: partenza, carico, frenata. Ogni segnale ha la sua scala; a sinistra minimo, massimo, media e valore efficace.</span><span data-en>The same data in the detail window: start, load, braking. Every signal has its own scale; on the left minimum, maximum, mean and RMS value.</span></figcaption>
+    </figure>
+    <div style="height:48px"></div>
+    <ul class="checks indent cols" data-it>
+      <li><h3>Legge soltanto</h3><p>Nel programma non c'è nessuna funzione che scriva su un drive: né un parametro, né un comando, né una velocità.</p></li>
+      <li><h3>Prima chiede</h3><p>Su alcuni drive una lettura vale come un messaggio del PLC. Per questo la prima domanda parte solo dopo che una persona ha letto l'avviso e ha detto di sì.</p></li>
+      <li><h3>La scala la prende dal drive</h3><p>Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit. PVR le confronta e se il drive conta in modo diverso dal manuale lo corregge da solo, dal primo valore.</p></li>
+      <li><h3>Si rimette a posto da solo</h3><p>Cavo staccato, drive spento e riacceso, un parametro che non risponde: PVR riprende da solo, e nel file resta un vuoto, mai un valore vecchio.</p></li>
+      <li><h3>Il rapporto del drive</h3><p>Un clic salva in una tabella tutti i parametri com'erano quel giorno. Dopo una sostituzione si sa che cosa rimettere.</p></li>
+      <li><h3>Un modulo su PROFINET non risponde a PVR</h3><p>Serve Modbus/TCP, oppure si leggono i valori attraverso il PLC. PVR non è ancora stato provato su drive veri di ogni serie: i primi valori si confrontano con il pannello.</p></li>
+    </ul>
+    <ul class="checks indent cols" data-en>
+      <li><h3>It only reads</h3><p>The program has no function that writes to a drive: no parameter, no command, no speed.</p></li>
+      <li><h3>It asks first</h3><p>On some drives a reading counts as a message of the PLC. So the first question leaves only after a person has read the warning and said yes.</p></li>
+      <li><h3>It takes the scale from the drive</h3><p>The present ABB ranges give nearly every value twice, in 32 and in 16 bits. PVR compares them, and if the drive counts differently from the manual it corrects this by itself, from the first value.</p></li>
+      <li><h3>It recovers by itself</h3><p>Cable out, drive switched off and on, a parameter that does not answer: PVR picks up again by itself, and the file keeps a gap, never an old value.</p></li>
+      <li><h3>The drive report</h3><p>One click saves every parameter as it was that day in a table. After a replacement you know what to set again.</p></li>
+      <li><h3>A module on PROFINET does not answer PVR</h3><p>It takes Modbus/TCP, or the values are read through the PLC. PVR has not yet been tried on real drives of every range: the first values are compared with the panel.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer></footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

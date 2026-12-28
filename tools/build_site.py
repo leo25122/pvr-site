@@ -20,7 +20,7 @@ From each source two pages are written, each with ONE language, so that a search
 
 each with its head: title, description, its own address (canonical), the links between the two languages (hreflang), the
 preview of the link when it is shared, the icons, what a search engine reads about the site. Also written: sitemap.xml,
-llms.txt and 404.html (the only page that keeps both languages: it is shown for any address that does not exist).
+llms.txt, pvr-version.json (from _src/setups.json: what PVR reads to know whether there is a new version) and 404.html (the only page that keeps both languages: it is shown for any address that does not exist).
 
 A visitor whose browser is Italian, and who never chose a language, is led from an English page to the Italian one.
 
@@ -45,7 +45,8 @@ NOINDEX = '<meta name="robots" content="noindex">\n'
 LOCALE = {'en': 'en_US', 'it': 'it_IT'}
 # The pages, in the order of the sitemap. The short names are for the path shown in the search results and for llms.txt.
 PAGES = [('index.html', 'Home', 'Home'), ('recording.html', 'Recording', 'Registrazione'), ('analysis.html', 'Analysis', 'Analisi'),
-         ('fastcapture.html', 'FastCapture', 'FastCapture'), ('connection.html', 'Connection and limits', 'Collegamento e limiti'),
+         ('fastcapture.html', 'FastCapture', 'FastCapture'), ('drives.html', 'Electric drives', 'Drive elettrici'),
+         ('network.html', 'Browser and other PCs', 'Browser e altri PC'), ('connection.html', 'Connection and limits', 'Collegamento e limiti'),
          ('scada.html', 'PVR SCADA Server', 'PVR SCADA Server'), ('editions.html', 'Editions', 'Edizioni'), ('licence.html', 'Licence', 'Licenza'),
          ('download.html', 'Download', 'Scarica'), ('support.html', 'Support', 'Supporto'), ('datasheet.html', 'Datasheet', 'Scheda tecnica'),
          ('datasheet-scada.html', 'Server datasheet', 'Scheda tecnica del server'), ('quickstart.html', 'Quick start', 'Guida rapida'),
@@ -53,7 +54,7 @@ PAGES = [('index.html', 'Home', 'Home'), ('recording.html', 'Recording', 'Regist
 # The home page was once the whole story of the product: where each of its places is now. A link to one of them written in a source
 # (whats-new.html comes from the release tools) goes straight there; one from outside the site is led there by the home page.
 MOVED = {'perche': 'recording.html', 'prodotto': 'recording.html#prodotto', 'interfaccia': 'recording.html#interfaccia', 'velocita': 'recording.html#velocita',
-         'registrazione': 'recording.html#registrazione', 'web': 'recording.html#web', 'analisi': 'analysis.html', 'analisi-avanzata': 'analysis.html#analisi-avanzata',
+         'registrazione': 'recording.html#registrazione', 'web': 'network.html#web', 'another-pc': 'network.html#another-pc', 'azionamenti': 'drives.html', 'analisi': 'analysis.html', 'analisi-avanzata': 'analysis.html#analisi-avanzata',
          'calcolati': 'analysis.html#calcolati', 'collegamento': 'connection.html', 'limiti': 'connection.html#limiti', 'fastcapture': 'fastcapture.html',
          'ring': 'fastcapture.html', 'scada': 'scada.html', 'edizioni': 'editions.html', 'licenza': 'licence.html', 'download': 'download.html',
          'contatti': 'support.html', 'faq': 'faq.html#faq', 'faq-sola-lettura': 'faq.html#faq-sola-lettura', 'faq-free': 'faq.html#faq-free',
@@ -299,8 +300,8 @@ def llms(sources):
     version = re.search(r'<small>(\d+\.\d+\.\d+)</small>', read(os.path.join(SRC, '_header.html'))).group(1)
     d = lambda name, lang: html.unescape(attr(body_tag(sources[name], name), 'data-desc-' + lang, name))
     out = [f'# {LONG}', '',
-           '> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) with the real read time of every '
-           'sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs around the '
+           '> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) and of electric drives (ABB, SINAMICS and others) with the real read time of every '
+           'sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs and the drives around the '
            f'clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: {version}.', '',
            '- Made by Leonardo Dogariu. PVR is an independent product: it is not affiliated with, sponsored or endorsed by Siemens AG.',
            '- One setup installs both programs on Windows 10 and 11 (64-bit); Process Value Recorder also has a setup for Windows 7 SP1.',
@@ -331,7 +332,7 @@ def one_release(sources):
         old = sorted({v for x in re.findall(marks, text) for v in x if v} - {m.group(1)})
         if old: wrong.append(f'_src/{name}: {", ".join(old)}')
     if wrong: raise SystemExit(f'the release is {m.group(1)} (softwareVersion in _src/index.html), but these still have another one:\n  ' + '\n  '.join(wrong))
-    # PVR 3.3.0 and later look for a new version in the links of the home page, as it is served: both setups, with their full address
+    # PVR looks for a new version in the links of the home page, as it is served: both setups, with their full address
     want = {f'{SETUPS}v{m.group(1)}/PVR_Setup_v{m.group(1)}{w}.exe' for w in ('', '_Windows7')}
     for name in ('index.html', 'download.html'):
         there = set(re.findall(r'href="(https://[^"]+/PVR_Setup_v[^"]+\.exe)"', re.sub(r'<!--.*?-->|<script\b.*?</script>', '', sources[name], flags=re.S)))
@@ -341,6 +342,26 @@ def one_release(sources):
     if not all(sizes.values()) or len({x.replace(',', '.') for s in sizes.values() for x in s.groups()}) != 1:
         raise SystemExit('the size of the setup is not the same in _src/download.html and _src/scada.html: '
                          + '; '.join(f'{n} {" / ".join(s.groups()) if s else "not found"}' for n, s in sizes.items()))
+    # and they are the sizes of the setups themselves
+    setups = json.loads(read(os.path.join(SRC, 'setups.json')))['setups']
+    for k, names in (('windows10', ('download.html', 'scada.html', 'datasheet-scada.html')), ('windows7', ('download.html',))):
+        mb = f"{setups[k]['size'] / 1048576:.1f} MB"
+        for n in names:
+            if mb not in sources[n]: raise SystemExit(f'_src/{n}: the size of {setups[k]["file"]} is {mb} (_src/setups.json): run _tools/release/site_sizes.py')
+
+
+def version_file(home):
+    """pvr-version.json (28/12/2026): what PVR reads to know whether there is a new version. From _src/setups.json, written by _tools/release/site_version.py
+    from the setups themselves. Its address never changes. A site whose download links are of another version than this file is not built."""
+    d = json.loads(read(os.path.join(SRC, 'setups.json')))
+    links = set(re.findall(r'https://github\.com/leo25122/pvr-site/releases/download/v([0-9.]+)/(PVR_Setup_v[0-9.]+(?:_Windows7)?\.exe)', home))
+    want = {(d['version'], s['file']) for s in d['setups'].values()}
+    if links != want: raise SystemExit(f'the download links of index.html are {sorted(links)} and _src/setups.json says {sorted(want)}: run _tools/release/site_version.py')
+    for s in d['setups'].values():
+        if not re.fullmatch('[0-9a-f]{64}', s['sha256']) or s['size'] < 10_000_000: raise SystemExit('_src/setups.json: ' + str(s))
+    out = {'product': 'PVR', 'version': d['version'], 'date': d['date'], 'page': SITE, 'news': d['news'],
+           'setups': {k: {'url': f"https://github.com/leo25122/pvr-site/releases/download/v{d['version']}/{s['file']}", 'size': s['size'], 'sha256': s['sha256']} for k, s in d['setups'].items()}}
+    return json.dumps(out, ensure_ascii=False, indent=2) + '\n'
 
 
 def build():
@@ -359,6 +380,7 @@ def build():
     out['404.html'] = lost(sources['404.html'], assets)
     out['sitemap.xml'] = sitemap()
     out['llms.txt'] = llms(sources)
+    out['pvr-version.json'] = version_file(sources['index.html'])
     return out
 
 

@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PVR SCADA Server | Pagine di impianto, storico e allarmi nel browser</title>
-<meta name="description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
+<meta name="description" content="PVR SCADA Server legge PLC S7, OPC UA e drive tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/it/scada.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/scada.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/scada.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="PVR SCADA Server | Pagine di impianto, storico e allarmi nel browser">
-<meta property="og:description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
+<meta property="og:description" content="PVR SCADA Server legge PLC S7, OPC UA e drive tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/it/scada.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-scada-it.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -42,7 +42,7 @@
   "name":"PVR SCADA Server",
   "applicationCategory":"EngineeringApplication",
   "operatingSystem":"Windows 10, Windows 11 (64-bit)",
-  "softwareVersion":"3.2.1",
+  "softwareVersion":"3.3.0",
   "downloadUrl":"https://github.com/leo25122/pvr-site/releases/latest",
   "author":{"@type":"Person","name":"Leonardo Dogariu","email":"info@processvaluerecorder.com"},
   "url":"https://www.processvaluerecorder.com/it/scada.html",
@@ -57,7 +57,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Prodotto</span></summary>
@@ -65,6 +65,8 @@
           <a href="recording.html"><b>Registrazione</b><span>Canali, trigger, tempi di lettura</span></a>
           <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
+          <a href="drives.html"><b>Drive elettrici</b><span>ABB, SINAMICS e altri</span></a>
+          <a href="network.html"><b>Browser e altri PC</b><span>La registrazione vista da un altro posto</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
         </div>
       </details>
@@ -96,6 +98,8 @@
     <a href="recording.html">Registrazione</a>
     <a href="analysis.html">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Drive elettrici</a>
+    <a href="network.html">Browser e altri PC</a>
     <a href="connection.html">Collegamento e limiti</a>
     <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
@@ -126,7 +130,7 @@
         <div class="actions">
           <a class="btn" href="download.html">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
-            <span>Scarica PVR 3.2.1</span>
+            <span>Scarica PVR 3.3.0</span>
           </a>
           <a class="btn-line" href="datasheet-scada.html"><span>Scheda tecnica</span></a>
         </div>
@@ -154,7 +158,7 @@
 <section class="plate-sec">
   <div class="wrap">
     <dl class="plate">
-      <div class="id"><img src="../assets/img/pvr-mark-64.png" alt=""><div><b>PVR SCADA Server</b><span><span>versione</span> 3.2.1</span></div></div>
+      <div class="id"><img src="../assets/img/pvr-mark-64.png" alt=""><div><b>PVR SCADA Server</b><span><span>versione</span> 3.3.0</span></div></div>
       <div><dt>PLC</dt><dd>S7-300 · 400 · 1200 · 1500<small>per nome, per indirizzo (PUT/GET) o OPC UA</small></dd></div>
       <div><dt>Tag</dt><dd><span>ciclo da 50 ms</span><small>a 1 ora, per tag; provato con 1 000 tag a 100 ms</small></dd></div>
       <div><dt>Browser</dt><dd><span>fino a 200 insieme</span><small>valori spinti in circa 0,25 s</small></dd></div>
@@ -214,7 +218,7 @@
       <div>
         <h2>Installi il servizio, scrivi i tag, disegni le pagine</h2>
       </div>
-      <p class="sec-lead">Il setup unico di PVR 3.2.1 installa il server e, se vuoi, il servizio di Windows. Tutto il resto si fa nel browser.</p>
+      <p class="sec-lead">Il setup unico di PVR 3.3.0 installa il server e, se vuoi, il servizio di Windows. Tutto il resto si fa nel browser.</p>
     </header>
     <ol class="process">
       <li>
@@ -546,7 +550,7 @@
     <ul class="checks minus indent cols">
       <li><h3>Non è un sistema di sicurezza</h3><p>Non è certificato per funzioni di sicurezza: il PLC, il suo programma di sicurezza e le protezioni dell'impianto restano i soli responsabili di macchine e persone.</p></li>
       <li><h3>Non legge ogni scan</h3><p>Il ciclo di un tag va da 50 ms a un'ora. Per vedere ogni scan o campionare a 1 ms c'è PVR con PVR FastCapture.</p></li>
-      <li><h3>Solo S7 e OPC UA</h3><p>Linee S7-1200/1500 per nome, anche nei blocchi ottimizzati, S7-300/400/1200/1500 per indirizzo (PUT/GET) e qualunque server OPC UA. Una variabile letta per nome per ora non si scrive: per i comandi serve il suo indirizzo, oppure OPC UA. Altre famiglie di PLC arriveranno con PVR.</p></li>
+      <li><h3>PLC S7, OPC UA e drive</h3><p>Linee S7-1200/1500 per nome, anche nei blocchi ottimizzati, S7-300/400/1200/1500 per indirizzo (PUT/GET), qualunque server OPC UA e, in sola lettura, gli azionamenti ABB, SINAMICS e altri con Modbus/TCP. Una variabile letta per nome per ora non si scrive: per i comandi serve il suo indirizzo, oppure OPC UA. Altre famiglie di PLC arriveranno con PVR.</p></li>
       <li><h3>Un server per cartella di dati</h3><p>Nessuna ridondanza fra due server: la protezione è la seconda copia dello storico su un altro disco e il riavvio automatico del servizio.</p></li>
       <li><h3>Non è un database relazionale</h3><p>Lo storico ha un formato proprio, documentato, con riassunti per ora e per tag; si esporta in CSV e come registrazione PVR. Non espone SQL né report stampati.</p></li>
       <li><h3>Non va su internet</h3><p>È fatto per la rete di impianto, con HTTPS; dall'esterno si entra con una VPN. Nessun cloud, nessun accesso remoto del fornitore.</p></li>
@@ -593,7 +597,7 @@
       <div>
         <h2>Un setup per tutto</h2>
       </div>
-      <p class="sec-lead">PVR 3.2.1 è un solo prodotto e un solo file di installazione con i suoi due programmi, Process Value Recorder e PVR SCADA Server: nella pagina Opzioni scegli quali installare. Il server chiede se installare e avviare il servizio di Windows (diritti di amministratore). Ogni prodotto si disinstalla da solo da «App installate».</p>
+      <p class="sec-lead">PVR 3.3.0 è un solo prodotto e un solo file di installazione con i suoi due programmi, Process Value Recorder e PVR SCADA Server: nella pagina Opzioni scegli quali installare. Il server chiede se installare e avviare il servizio di Windows (diritti di amministratore). Ogni prodotto si disinstalla da solo da «App installate».</p>
     </header>
     <div class="split wide-l indent">
       <div>
@@ -607,14 +611,14 @@
         <p style="color:var(--ink-2)">I dati (configurazione, storico, certificati, licenza) stanno in <span class="mono">C:\ProgramData\PVRScada</span>. Per aggiornare si avvia il setup nuovo: il servizio viene fermato, i file sostituiti, il servizio riavviato; i dati restano.</p>
       </div>
       <div class="dl-card" style="box-shadow:0 14px 34px -22px rgba(4,18,38,.45);border:1px solid var(--line)">
-        <h3>PVR 3.2.1</h3>
+        <h3>PVR 3.3.0</h3>
         <p style="color:var(--ink-3);margin:0">PVR + PVR SCADA Server, un solo setup</p>
         <dl class="meta">
-          <dt>File</dt><dd>PVR_Setup_v3.2.1.exe</dd>
-          <dt>Dimensione</dt><dd><span>78,1 MB</span></dd>
+          <dt>File</dt><dd>PVR_Setup_v3.3.0.exe</dd>
+          <dt>Dimensione</dt><dd><span>81,7 MB</span></dd>
           <dt>Sistema</dt><dd><span>Windows 10 / 11, 64 bit · porta 102 verso le CPU, 4840 per OPC UA, 8086 per i browser</span></dd>
         </dl>
-        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1.exe">
+        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span>Scarica per Windows</span>
         </a>
@@ -685,7 +689,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
+        <p>Registratore e analizzatore di segnali per PLC S7 e drive elettrici, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Prodotto</h4>
@@ -693,6 +697,8 @@
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Drive elettrici</a></li>
+          <li><a href="network.html">Browser e altri PC</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
@@ -732,7 +738,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation. ABB e i nomi degli altri costruttori di azionamenti e dei loro prodotti sono marchi dei rispettivi titolari, citati solo per dire quali apparecchi si possono leggere: nessuna affiliazione, sponsorizzazione o approvazione.</p>
     </div>
   </div>
 </footer>

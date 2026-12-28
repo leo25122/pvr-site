@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/datasheet.html'+location.search+location.hash)})();</script>
 <title>Datasheet | PVR – Process Value Recorder</title>
-<meta name="description" content="PVR datasheet: connections, symbolic names, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
+<meta name="description" content="PVR datasheet: connections, ABB and SINAMICS drives, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/datasheet.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="Datasheet | PVR – Process Value Recorder">
-<meta property="og:description" content="PVR datasheet: connections, symbolic names, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
+<meta property="og:description" content="PVR datasheet: connections, ABB and SINAMICS drives, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/datasheet.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,14 +34,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Datasheet","item":"https://www.processvaluerecorder.com/datasheet.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -49,6 +49,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -80,6 +82,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -107,9 +111,10 @@
 
     <table class="doc-meta">
       <tr><th>Document</th><td>DS-PVR-32</td></tr>
-      <tr><th>Program version</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.2.1 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
+      <tr><th>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.3.0 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
       <tr><th>Platform</th><td><span>Windows 10 / 11, 64-bit · Windows 7 SP1, 32 / 64-bit (separate setup)</span></td></tr>
       <tr><th>Controllers</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
+      <tr><th>Drives</th><td>ABB · Siemens SINAMICS · <span>others with Modbus/TCP</span></td></tr>
     </table>
   </div>
 </section>
@@ -123,6 +128,7 @@
         <ol>
           <li><a href="#panoramica">Overview</a></li>
           <li><a href="#connessioni">Supported connections</a></li>
+          <li><a href="#azionamenti">Electric drives</a></li>
           <li><a href="#simbolici">Symbolic names and structure</a></li>
           <li><a href="#acquisizione">Acquisition architecture</a></li>
           <li><a href="#campionamento">Sampling</a></li>
@@ -200,6 +206,27 @@
             <b>Optimised-access blocks.</b>
             <span> They have no absolute addresses and therefore cannot be read with PUT/GET. The program detects them and reports it instead of returning null values. Reading them requires OPC UA or S7comm-Plus.</span>
           </div>
+        </article>
+
+        <!-- 2a drives ─────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="azionamenti">
+          <h3>Electric drives (reading only)</h3>
+          <table class="spec">
+            <tr><td>ABB</td>
+              <td>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP on the Ethernet module, or the serial port with a Modbus gateway. The range is recognised by the parameters of the drive; whole list of the range with name, unit and texts</td></tr>
+            <tr><td>Siemens SINAMICS</td>
+              <td>G120 (firmware 4.7 or later), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, on the drive's Ethernet port, over S7</td></tr>
+            <tr><td>Others</td>
+              <td>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; any other with the register numbers of its manual</td></tr>
+            <tr><td>Connection</td>
+              <td>one connection to the drive at a time, one question at a time; an explicit consent before the first question; the drive's watch on its PLC is checked</td></tr>
+            <tr><td>Scale of the values</td>
+              <td>on the present ABB ranges proved by comparing the 32-bit and the 16-bit reading; a scale changed in the drive is followed and noted in the file</td></tr>
+            <tr><td>Drive report</td>
+              <td>every parameter of the range read once and saved as CSV</td></tr>
+            <tr><td>Limits</td>
+              <td>PROFINET and EtherNet/IP are not read directly; a drive renews its values every 2 to 10 ms, temperatures more slowly. The function was proved with simulated drives: on the first real one compare the values with the panel</td></tr>
+          </table>
         </article>
 
         <!-- 3 ─────────────────────────────────────────────────────────── -->
@@ -451,9 +478,11 @@
             <tr><td>Access</td>
               <td>HTTP on port 8085 (configurable)</td></tr>
             <tr><td>Functions</td>
-              <td>live values, recent trend, signal selection, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+              <td>one button for each Live window and for each recording left without its window; the choice of recording and of signals is of each page, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
             <tr><td>Authentication</td>
               <td>none: for protected plant networks only</td></tr>
+            <tr id="another-pc"><td>From another PC with PVR</td>
+              <td>Live window, Mode "Another PC": the list of the recordings in progress on that PC and work on the one chosen (signals, charts, analysis, trigger, STOP); new recordings started there, read and written by that PC; copy of its files, checked with SHA-256; for PLCs and drives; one window at a time has the command; with one tick that PC answers with PVR closed too, from the moment the Windows user who switched it on signs in there; who looks at the list, takes the command, starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>; off until that PC sets a password; TLS, password proved without sending it (SRP-6a), port 8087; same version and PRO licence on both PCs; recordings from OPC UA excluded; proved on one PC with simulated devices</td></tr>
             <tr><td>Availability</td>
               <td>PRO feature</td></tr>
           </table>
@@ -473,6 +502,14 @@
               <td>enabled by the licence. Acquisition and recording, reading a TIA project, PVR FastCapture (sampling in the PLC), web dashboard, computed signals, several files open at once with synchronised axes, separate analysis windows, advanced analysis, CSV and image export, copy to clipboard</td></tr>
             <tr><td>Activation</td>
               <td>does not need internet; if a connection is available, the licence status is checked on the portal without sending plant data</td></tr>
+            <tr id="new-versions"><td>New versions</td>
+              <td>PVR asks the site for the number of the latest version when it opens and once a day, without sending data; a line says so, Update downloads the setup, checks its SHA-256 and starts it after asking to close PVR; optional notice at the opening</td></tr>
+            <tr><td>Reports</td>
+              <td>an error or a message is sent from the program, only when you press Send. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the internet address it comes from is kept for 30 days, against abuse.</td></tr>
+            <tr><td>Usage data</td>
+              <td>only with your consent, asked at the first opening with the internet: once a day errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; otherwise after 24 months. The administrator can switch it off for every PC</td></tr>
+            <tr><td>Outgoing ports (optional)</td>
+              <td>443 towards www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com</td></tr>
             <tr><td>Binding to the PC</td>
               <td>licence (.pvrlic file) bound to a single PC and digitally signed</td></tr>
             <tr><td>Duration</td>
@@ -749,7 +786,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -757,6 +794,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -796,7 +835,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · datasheet DS-PVR-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

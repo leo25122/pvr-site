@@ -1,7 +1,7 @@
 # PVR — website
 
 The product site for **PVR**, a signal recorder and analyser for Siemens
-S7-300/400/1200/1500 PLCs, and for **PVR SCADA Server**, its always-on server (PVR 3.2.1: one product, one setup for both). Published with GitHub Pages at
+S7-300/400/1200/1500 PLCs, and for **PVR SCADA Server**, its always-on server (PVR 3.3.0: one product, one setup for both). Published with GitHub Pages at
 <https://www.processvaluerecorder.com/>.
 
 Support: <support@processvaluerecorder.com> · information and licences: <info@processvaluerecorder.com> · licence portal:
@@ -14,9 +14,11 @@ _src/               the SOURCES of the pages: one file per page, both languages 
                     (a folder whose name starts with _), and marked noindex in case it ever were
                     _header.html and _footer.html: the menu and the foot of every page, written once
 index.html          the home page: what PVR does, in short, the two setups, and the way to every other page
-recording.html      how to record, the Live window, speed, what the file guarantees, the web page
+recording.html      how to record, the Live window, speed, what the file guarantees
 analysis.html       markers and statistics, advanced analysis, computed channels with the 175 functions
 fastcapture.html    PVR FastCapture
+drives.html         electric drives: which ones, the question before connecting, how they are read
+network.html        the recording from a browser and from another PC with PVR
 connection.html     connections and CPUs, signal names, what PVR does not do
 editions.html       Free and PRO, feature by feature
 licence.html        how to request a licence, for PVR and for the server
@@ -30,7 +32,9 @@ quickstart.html     from installing to the first recorded file, in ten steps
 whats-new.html      what is new in the current version (its source is written by the product's release tools)
 it/                 the same pages in Italian
 404.html            served by GitHub Pages for unknown paths; the only page that keeps both languages
+_src/setups.json    the two setups of the release, for pvr-version.json
 sitemap.xml         every page of both languages, each with its other language
+pvr-version.json    the latest version, its news, size and SHA-256 of the two setups: PVR reads it, the address never changes
 llms.txt            what the site is and where its pages are, for the programs that read it for an AI assistant
 robots.txt, BingSiteAuth.xml, <32 hex>.txt, CNAME   for the search engines and for the domain: never remove them
 favicon.ico, site.webmanifest, assets/favicon-*.png, assets/apple-touch-icon.png   the icons
@@ -79,12 +83,16 @@ menu and foot in every page, also where a source still has its own (`whats-new.h
 version beside the logo is in `_src/_header.html`.
 
 **The links to the two setups stay in the home page, in both languages, written in the HTML with their full address.** PVR
-3.3.0 and later read `/` without running its scripts and look for `.../PVR_Setup_vX.Y.Z.exe` and
+reads `/` without running its scripts and looks for `.../PVR_Setup_vX.Y.Z.exe` and
 `.../PVR_Setup_vX.Y.Z_Windows7.exe` to know whether there is a new version. The names of the files never change form.
 
 A release changes `softwareVersion`, the version and the two links in `_src/index.html`, the version in `_src/_header.html`,
-and version, file names, sizes and links in `_src/download.html`. The build stops when a version, a link to a setup or the
-size of the setup was left behind in one of the sources, or when a link to a setup is missing in the home page.
+and version, file names, sizes and links in `_src/download.html`; `_src/setups.json`, written by the release tools from the setup
+files themselves, holds their size and SHA-256, and the build makes `pvr-version.json` of it. The build stops when a version, a link to a setup or the
+size of a setup was left behind in one of the sources, or when a link to a setup is missing in the home page.
+
+The release tools change **every** version number they find in the sources, except in `whats-new.html`: a sentence that is
+true "from 3.3.0 on" is written without the number.
 
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.

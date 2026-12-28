@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Scheda tecnica | PVR – Process Value Recorder</title>
-<meta name="description" content="Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
+<meta name="description" content="Scheda tecnica di PVR: connessioni, drive ABB e SINAMICS, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/it/datasheet.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet.html">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="Scheda tecnica | PVR – Process Value Recorder">
-<meta property="og:description" content="Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
+<meta property="og:description" content="Scheda tecnica di PVR: connessioni, drive ABB e SINAMICS, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/it/datasheet.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-it.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -33,14 +33,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Scheda tecnica","item":"https://www.processvaluerecorder.com/it/datasheet.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Prodotto</span></summary>
@@ -48,6 +48,8 @@
           <a href="recording.html"><b>Registrazione</b><span>Canali, trigger, tempi di lettura</span></a>
           <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
+          <a href="drives.html"><b>Drive elettrici</b><span>ABB, SINAMICS e altri</span></a>
+          <a href="network.html"><b>Browser e altri PC</b><span>La registrazione vista da un altro posto</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
         </div>
       </details>
@@ -79,6 +81,8 @@
     <a href="recording.html">Registrazione</a>
     <a href="analysis.html">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Drive elettrici</a>
+    <a href="network.html">Browser e altri PC</a>
     <a href="connection.html">Collegamento e limiti</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
@@ -106,9 +110,10 @@
 
     <table class="doc-meta">
       <tr><th>Documento</th><td>DS-PVR-32</td></tr>
-      <tr><th>Versione del programma</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)">(setup PVR 3.2.1; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span></td></tr>
+      <tr><th>Versione del programma</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)">(setup PVR 3.3.0; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span></td></tr>
       <tr><th>Piattaforma</th><td><span>Windows 10 / 11, 64 bit · Windows 7 SP1, 32 / 64 bit (setup a parte)</span></td></tr>
       <tr><th>Controllori</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
+      <tr><th>Azionamenti</th><td>ABB · Siemens SINAMICS · <span>altri con Modbus/TCP</span></td></tr>
     </table>
   </div>
 </section>
@@ -122,6 +127,7 @@
         <ol>
           <li><a href="#panoramica">Panoramica</a></li>
           <li><a href="#connessioni">Connessioni supportate</a></li>
+          <li><a href="#azionamenti">Drive elettrici</a></li>
           <li><a href="#simbolici">Nomi simbolici e struttura</a></li>
           <li><a href="#acquisizione">Architettura di acquisizione</a></li>
           <li><a href="#campionamento">Campionamento</a></li>
@@ -199,6 +205,34 @@
             <b>Blocchi ad accesso ottimizzato.</b>
             <span> Non hanno indirizzi assoluti e quindi non si possono leggere con PUT/GET. Il programma li riconosce e lo segnala, invece di restituire valori nulli. Per leggerli serve OPC UA o S7comm-Plus.</span>
           </div>
+        </article>
+
+        <!-- 2a drives ─────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="azionamenti">
+          <h3>Azionamenti elettrici (sola lettura)</h3>
+          <table class="spec">
+            <tr><td>ABB</td>
+              <td>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP dal modulo Ethernet, o porta seriale con un gateway Modbus. Serie riconosciuta dai parametri del drive, elenco completo della serie con nome, unità e testi</td>
+              </tr>
+            <tr><td>Siemens SINAMICS</td>
+              <td>G120 (firmware da 4.7), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, dalla porta Ethernet del drive, via S7</td>
+              </tr>
+            <tr><td>Altri</td>
+              <td>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; qualunque altro con i numeri di registro del suo manuale</td>
+              </tr>
+            <tr><td>Collegamento</td>
+              <td>un solo collegamento per volta verso il drive, una domanda alla volta; consenso esplicito prima della prima domanda; controllo della sorveglianza del drive sul suo PLC</td>
+              </tr>
+            <tr><td>Scala dei valori</td>
+              <td>sulle serie ABB attuali provata confrontando la lettura a 32 e a 16 bit; una scala cambiata nel drive viene seguita e annotata nel file</td>
+              </tr>
+            <tr><td>Rapporto del drive</td>
+              <td>tutti i parametri della serie letti una volta e salvati in CSV</td>
+              </tr>
+            <tr><td>Limiti</td>
+              <td>PROFINET ed EtherNet/IP non sono letti direttamente; un drive rinnova i suoi valori ogni 2-10 ms, le temperature più lentamente. Funzione provata con drive simulati: sul primo drive vero confrontare i valori con il pannello</td>
+              </tr>
+          </table>
         </article>
 
         <!-- 3 ─────────────────────────────────────────────────────────── -->
@@ -489,10 +523,13 @@
               <td>HTTP sulla porta 8085 (configurabile)</td>
               </tr>
             <tr><td>Funzioni</td>
-              <td>valori in tempo reale, andamento recente, selezione dei segnali, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
+              <td>un pulsante per ogni finestra Live e per ogni registrazione rimasta senza finestra; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; valori in tempo reale, andamento recente, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
               </tr>
             <tr><td>Autenticazione</td>
               <td>nessuna: solo per reti di impianto protette</td>
+              </tr>
+            <tr id="another-pc"><td>Da un altro PC con PVR</td>
+              <td>finestra Live, Mode «Another PC»: elenco delle registrazioni in corso su quel PC e lavoro su quella scelta (segnali, grafici, analisi, trigger, STOP); avvio di registrazioni nuove, lette e scritte da quel PC; copia dei suoi file, controllata con SHA-256; per PLC e drive; una finestra alla volta ha il comando; con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso; chi guarda l'elenco, prende il comando, avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>; spento finché quel PC non imposta una password; TLS, password provata senza inviarla (SRP-6a), porta 8087; stessa versione e licenza PRO su entrambi i PC; escluse le registrazioni da OPC UA; provato su un solo PC con apparecchi simulati</td>
               </tr>
             <tr><td>Disponibilità</td>
               <td>funzione PRO</td></tr>
@@ -515,6 +552,18 @@
               </tr>
             <tr><td>Attivazione</td>
               <td>non richiede internet; se una connessione è disponibile, lo stato della licenza viene verificato sul portale senza inviare dati d'impianto</td>
+              </tr>
+            <tr id="new-versions"><td>Versioni nuove</td>
+              <td>PVR chiede al sito il numero dell'ultima versione all'apertura e una volta al giorno, senza inviare dati; una riga lo dice, Update scarica il setup, ne controlla l'impronta SHA-256 e lo avvia dopo aver chiesto di chiudere PVR; avviso all'apertura facoltativo</td>
+              </tr>
+            <tr><td>Segnalazioni</td>
+              <td>un errore o un messaggio si inviano dal programma, solo quando premi Send. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo internet da cui arriva si tiene 30 giorni, contro gli abusi.</td>
+              </tr>
+            <tr><td>Dati sull'uso</td>
+              <td>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; altrimenti dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
+              </tr>
+            <tr><td>Porte in uscita (facoltative)</td>
+              <td>443 verso www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com e *.githubusercontent.com</td>
               </tr>
             <tr><td>Legame con il PC</td>
               <td>licenza (file .pvrlic) legata a un solo PC e firmata digitalmente</td>
@@ -805,7 +854,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
+        <p>Registratore e analizzatore di segnali per PLC S7 e drive elettrici, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Prodotto</h4>
@@ -813,6 +862,8 @@
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Drive elettrici</a></li>
+          <li><a href="network.html">Browser e altri PC</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
@@ -852,7 +903,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · scheda tecnica DS-PVR-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation. ABB e i nomi degli altri costruttori di azionamenti e dei loro prodotti sono marchi dei rispettivi titolari, citati solo per dire quali apparecchi si possono leggere: nessuna affiliazione, sponsorizzazione o approvazione.</p>
     </div>
   </div>
 </footer>

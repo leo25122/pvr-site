@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261202a">
 </head>
 <body data-card="scada" data-title-it="Scheda tecnica | PVR SCADA Server" data-title-en="Datasheet | PVR SCADA Server"
-      data-desc-it="Scheda tecnica di PVR SCADA Server: linee S7 e OPC UA, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti."
-      data-desc-en="PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
+      data-desc-it="Scheda tecnica di PVR SCADA Server: linee S7, OPC UA e drive, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti."
+      data-desc-en="PVR SCADA Server datasheet: S7, OPC UA and drive lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
 
 <header class="top"></header>
 
@@ -32,9 +32,10 @@
 
     <table class="doc-meta">
       <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PVRS-32</td></tr>
-      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)" data-it>(PVR 3.2.1, un solo setup)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PVR 3.2.1, one setup)</span></td></tr>
+      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)" data-it>(PVR 3.3.0, un solo setup)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PVR 3.3.0, one setup)</span></td></tr>
       <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit, servizio di Windows · pagine in qualsiasi browser recente</span><span data-en>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
       <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
+      <tr><th data-it>Azionamenti</th><th data-en>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span data-it>(sola lettura)</span><span data-en>(reading only)</span></td></tr>
     </table>
   </div>
 </section>
@@ -180,6 +181,24 @@
               <td data-it>Tag</td><td data-en>Tags</td>
               <td data-it>node id (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); «Sfoglia il server…» mostra l'albero e aggiunge le variabili spuntate con il tipo giusto; sottoscrizione al ciclo del tag; lettura di controllo ogni 5 s per scoprire un server muto; scritture convertite al tipo del nodo e rilette</td>
               <td data-en>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s finds out a silent server; writes converted to the node's type and read back</td>
+            </tr>
+          </table>
+          <h3 data-it>Linee di azionamenti (sola lettura)</h3><h3 data-en>Lines to electric drives (reading only)</h3>
+          <table class="spec">
+            <tr>
+              <td data-it>Drive</td><td data-en>Drives</td>
+              <td data-it>gli stessi del programma (<a href="datasheet.html#azionamenti">elenco</a>): ABB con Modbus/TCP o dietro un gateway, SINAMICS via S7, altri con Modbus/TCP. La serie ABB si riconosce da sola, le scale si provano con il drive</td>
+              <td data-en>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are proved with the drive</td>
+            </tr>
+            <tr>
+              <td data-it>Consenso</td><td data-en>Consent</td>
+              <td data-it>niente parte verso il drive finché una persona non ha letto l'avviso e acconsentito; nome e ora restano nella linea e nel registro delle azioni. Se risponde un altro apparecchio, o il drive prende ogni messaggio come segno di vita del suo PLC, la lettura si ferma finché qualcuno non decide</td>
+              <td data-en>nothing is sent to the drive until a person has read the warning and agreed; name and time stay in the line and in the audit. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
+            </tr>
+            <tr>
+              <td data-it>Scritture</td><td data-en>Writes</td>
+              <td data-it>nessuna: un tag di un drive non può essere reso scrivibile</td>
+              <td data-en>none: a tag of a drive cannot be made writable</td>
             </tr>
           </table>
           <h3 data-it>Tag</h3><h3 data-en>Tags</h3>
@@ -563,8 +582,8 @@
             </tr>
             <tr>
               <td>Setup</td>
-              <td data-it><span class="mono">PVR_Setup_v3.2.1.exe</span> (un solo file per PVR e PVR SCADA Server; si scelgono i componenti): il server si installa per l'utente di Windows, con l'opzione «Installa e avvia il servizio di Windows» (diritti di amministratore chiesti una volta: registra il servizio, lo avvia, apre la porta 8086 nel firewall). Senza l'opzione, Start → PVR SCADA Server → Install the service la fa dopo. Installazione silenziosa per l'IT: <span class="mono">PVR_Setup_v3.2.1.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
-              <td data-en><span class="mono">PVR_Setup_v3.2.1.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.2.1.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td data-it><span class="mono">PVR_Setup_v3.3.0.exe</span> (un solo file per PVR e PVR SCADA Server; si scelgono i componenti): il server si installa per l'utente di Windows, con l'opzione «Installa e avvia il servizio di Windows» (diritti di amministratore chiesti una volta: registra il servizio, lo avvia, apre la porta 8086 nel firewall). Senza l'opzione, Start → PVR SCADA Server → Install the service la fa dopo. Installazione silenziosa per l'IT: <span class="mono">PVR_Setup_v3.3.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td data-en><span class="mono">PVR_Setup_v3.3.0.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.3.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
             </tr>
             <tr>
               <td data-it>Primo avvio</td><td data-en>First start</td>
@@ -613,7 +632,7 @@
         <article class="doc-sec" id="dati-tecnici">
           <h2 data-it>16. Dati tecnici</h2><h2 data-en>16. Technical data</h2>
           <table class="spec lab">
-            <tr><td data-it>Versione</td><td data-en>Version</td><td>3.2.1</td></tr>
+            <tr><td data-it>Versione</td><td data-en>Version</td><td>3.3.0</td></tr>
             <tr><td data-it>Sistema</td><td data-en>System</td><td>Windows 10 / 11 x64</td></tr>
             <tr><td data-it>Servizio di Windows</td><td data-en>Windows service</td><td>PVRScada · auto · restart 5 / 10 / 30 s</td></tr>
             <tr><td data-it>Porta delle pagine</td><td data-en>Pages port</td><td>8086 TCP (HTTP / HTTPS)</td></tr>
@@ -645,7 +664,7 @@
             <tr><td data-it>Lingue · spiegazioni · capitoli</td><td data-en>Languages · explanations · chapters</td><td>2 · 364 · 14</td></tr>
             <tr><td data-it>Valutazione</td><td data-en>Evaluation</td><td>30 d</td></tr>
             <tr><td data-it>Dati</td><td data-en>Data</td><td>%ProgramData%\PVRScada</td></tr>
-            <tr><td data-it>Setup</td><td data-en>Setup</td><td>PVR_Setup_v3.2.1.exe · 78.1 MB</td></tr>
+            <tr><td data-it>Setup</td><td data-en>Setup</td><td>PVR_Setup_v3.3.0.exe · 81.7 MB</td></tr>
           </table>
           <p data-it style="color:var(--ink-3);font-size:.92rem">I numeri di prova (1 000 tag a 100 ms, 50 browser, 0,25 s, anno simulato) vengono dal banco di prova del prodotto con una CPU simulata e sono riportati come misure di laboratorio; i tempi su un impianto dipendono dal controllore e dalla rete.</p>
           <p data-en style="color:var(--ink-3);font-size:.92rem">The test figures (1,000 tags at 100 ms, 50 browsers, 0.25 s, simulated year) come from the product's test bench with a simulated CPU and are reported as laboratory measurements; the times on a plant depend on the controller and the network.</p>

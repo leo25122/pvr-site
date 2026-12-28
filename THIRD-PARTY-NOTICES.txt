@@ -216,7 +216,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SO
   assembly, shipped unmodified (the release build obfuscates only the PVR
   assemblies), which the end user may replace with a compatible version.
   The complete corresponding source of the version distributed here is available
-  at https://github.com/leo25122/pvr-site/releases/download/v3.2.1/TKH.S7Plus.Net-0.6.1-source.zip
+  at https://github.com/leo25122/pvr-site/releases/download/v3.3.0/TKH.S7Plus.Net-0.6.1-source.zip
   and on written request through the existing Process Value Recorder support contact on
   the product site; no new contact address is introduced here.
 

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/quickstart.html'+location.search+location.hash)})();</script>
 <title>Quick start: connect an S7 PLC and record | PVR – Process Value Recorder</title>
-<meta name="description" content="From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.">
+<meta name="description" content="From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/quickstart.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/quickstart.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/quickstart.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="Quick start: connect an S7 PLC and record | PVR – Process Value Recorder">
-<meta property="og:description" content="From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.">
+<meta property="og:description" content="From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/quickstart.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,14 +34,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Quick start","item":"https://www.processvaluerecorder.com/quickstart.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -49,6 +49,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -80,6 +82,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -120,6 +124,7 @@
         <ol>
           <li><a href="#installa">Install</a></li>
           <li><a href="#collega">Connect the CPU</a></li>
+          <li><a href="#drive">Connecting to a drive</a></li>
           <li><a href="#nomi">Signal names</a></li>
           <li><a href="#canali">Choose the channels</a></li>
           <li><a href="#velocita">Sampling interval</a></li>
@@ -136,7 +141,7 @@
         <article class="doc-sec" id="installa">
           <h2>1. Installation</h2>
           <p>
-            Download <span class="mono">PVR_Setup_v3.2.1.exe</span> and run it: it is the single PVR 3.2.1 setup, and on its Options page you choose <b>PVR</b> (3.2.1) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+            Download <span class="mono">PVR_Setup_v3.3.0.exe</span> and run it: it is the single PVR 3.3.0 setup, and on its Options page you choose <b>PVR</b> (3.3.0) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
           </p>
           <p>
             The runtime is included in the installer. If you choose to install the web dashboard, its service is registered and started automatically. When updating, close the previous version first.
@@ -163,7 +168,7 @@
             Before pressing <em>Connect</em>, use <b>Test TCP</b> to check that port 102 is reachable. The <b>deep test</b> also sends an ISO-on-TCP connection request: it detects wrong rack and slot settings and tunnels that forward port 102 without an S7 CPU on the other side.
           </p>
           <figure class="shot" style="max-width:420px;margin-top:14px" data-zoom="assets/img/dialog-s7.webp">
-            <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async"
+            <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async"
                  alt="S7 connection settings: port, rack, slot auto, timeouts, attempts, PVR FastCapture and the two connection tests.">
           </figure>
           <figcaption style="max-width:420px">
@@ -172,6 +177,27 @@
           <div class="note" style="margin-top:20px">
             <b>With a VPN or a remote link:</b>
             <span>increase the timeouts. A timeout means a timing or network-path problem, not a wrong CPU model; the program does not try other CPU families.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="drive">
+          <h2>Connecting to a drive <span class="docnum">PRO</span></h2>
+          <ol>
+            <li>In the Live window type the IP address of the drive and choose <b>Drive</b> in <em>Mode</em>. If you do not know what answers at that address, choose <b>Automatic</b>.</li>
+            <li>Press <em>Connect</em> and read the question: <b>Connect and read</b> goes on, <b>Do not connect</b> sends nothing to the drive.</li>
+            <li>PVR says which drive it has found and shows the list of its parameters. Double-click a parameter to put it among the <em>Active channels</em>.</li>
+            <li>Compare the first values with the drive's own panel, then press <em>START REC</em>, as with a PLC.</li>
+          </ol>
+          <figure class="shot" style="max-width:593px;margin-top:14px" data-zoom="assets/img/drive-question.webp">
+            <img src="assets/img/drive-question.webp" width="593" height="290" loading="lazy" decoding="async"
+                 alt="The question PVR asks before the first connection to a drive: Connect and read, or Do not connect.">
+          </figure>
+          <figcaption style="max-width:593px">
+            <span>The question before the first connection. The coloured button is the careful one: it sends nothing to the drive.</span>
+          </figcaption>
+          <div class="note" style="margin-top:20px">
+            <b>ABB:</b>
+            <span>the network module must be on Modbus/TCP; on PROFINET or EtherNet/IP it does not answer. Do not change it on a drive that a PLC commands.</span>
           </div>
         </article>
 
@@ -388,7 +414,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -396,6 +422,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -435,7 +463,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · quick start</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

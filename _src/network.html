@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=20261207a">
+</head>
+<body data-title-it="Registrazioni dal browser o da un altro PC | PVR" data-title-en="Recordings from a browser or another PC | PVR"
+      data-desc-it="Le registrazioni di PVR si seguono dal browser della rete di impianto o da un altro PC con PVR: segnali, grafici, trigger, STOP e copia dei file."
+      data-desc-en="Follow PVR recordings from a browser on the plant network or from another PC with PVR: signals, charts, trigger, STOP and the copy of the files.">
+
+<header class="top"></header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Browser e altri PC</b><b data-en>Browser and other PCs</b></p>
+      <h1><span data-it>La registrazione resta sul suo PC, tu la segui da un altro</span><span data-en>The recording stays on its PC, you follow it from another</span> <span class="pro">PRO</span></h1>
+      <p class="lead" data-it>Dal browser si guardano i valori e si avvia o si ferma la registrazione. Da un altro PC con PVR si lavora con la finestra Live, come se si fosse lì.</p>
+      <p class="lead" data-en>From a browser you watch the values and start or stop the recording. From another PC with PVR you work with the Live window, as if you were there.</p>
+      <ul class="onpage">
+        <li><a href="#web"><span data-it>Dal browser</span><span data-en>From a browser</span></a></li>
+        <li><a href="#another-pc"><span data-it>Da un altro PC</span><span data-en>From another PC</span></a></li>
+        <li><a href="#sicurezza"><span data-it>Password e registro</span><span data-en>Password and log</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec" id="web">
+  <div class="wrap">
+    <div class="split wide-r">
+      <div>
+        <h2><span data-it>Valori e registrazione dal browser</span><span data-en>Values and recording from a browser</span><span class="pro">PRO</span></h2>
+        <p style="color:var(--ink-2)" data-it>Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
+        <p style="color:var(--ink-2)" data-en>A Windows service publishes a page that any PC on the plant network can open: live values, recent trend, disk status, start and stop of the recording.</p>
+        <p style="color:var(--ink-2)" data-it><strong>La registrazione avviata dalla pagina è la stessa dell'applicazione</strong>, non una copia separata: un solo registratore e un solo file. Se la registrazione è protetta da password, anche lo stop dalla pagina la chiede.</p>
+        <p style="color:var(--ink-2)" data-en><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
+        <div class="note warn">
+          <b data-it>Solo su una rete di impianto protetta.</b><b data-en>Only on a protected plant network.</b>
+          <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta vede i valori e può avviare la registrazione, e fermarla se non è protetta da password. Non va esposta a internet.</span>
+          <span data-en> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
+        </div>
+      </div>
+      <div>
+        <p style="color:var(--ink-2);margin-top:22px" data-it><strong>Più PLC, drive e registrazioni insieme.</strong> Sotto l'intestazione c'è un pulsante per ogni finestra Live e per ogni registrazione che continua con la finestra chiusa. Ogni pagina tiene la sua scelta e i suoi segnali: aprine una sul PLC e una sul drive, e salva il loro indirizzo.</p>
+        <p style="color:var(--ink-2);margin-top:22px" data-en><strong>Several PLCs, drives and recordings at once.</strong> Under the header there is one button for each Live window, and for each recording that goes on after its window was closed. Every page keeps its own choice and its own signals: open one on the PLC and one on the drive, and save their addresses.</p>
+        <figure>
+          <div class="win flat"><img src="assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" data-zoom="assets/img/web-choice.webp" alt="The web page of PVR with three buttons under the header: a PLC being recorded, a drive, and a recording whose window is closed." data-alt-it="La pagina web di PVR con tre pulsanti sotto l&#39;intestazione: un PLC in registrazione, un drive e una registrazione con la finestra chiusa."></div>
+          <figcaption><span data-it>Un PLC in registrazione, un drive e una registrazione rimasta senza finestra: si sceglie quale vedere.</span><span data-en>A PLC being recorded, a drive, and a recording left without its window: choose which to see.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="another-pc">
+  <div class="wrap">
+    <header class="sec-h"><div><h2 data-it>Ogni PC fa da server</h2><h2 data-en>Every PC a server</h2></div></header>
+    <div class="split mid">
+      <div>
+        <p data-it style="color:var(--ink-2)">Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali, e su quella scelta la tua finestra Live lavora come se fossi lì. Segnali aggiunti e tolti, grafici, analisi, trigger, STOP; per un PLC e per un drive, anche se il PLC è su una rete che il tuo PC non raggiunge.</p>
+        <p data-en style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which, and on the one you choose your Live window works as if you were there. Signals added and taken out, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
+      </div>
+        <figure>
+          <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who has the command." data-alt-it="Le registrazioni che un altro PC sta facendo: che cosa registra ognuna, da quando, quanti segnali e chi ha il comando."></div>
+          <figcaption><span data-it>L'elenco di un PC che sta facendo tre registrazioni (dati di esempio).</span><span data-en>The list of a PC that is making three recordings (example data).</span></figcaption>
+        </figure>
+    </div>
+    <div style="margin-top:48px">
+        <figure>
+          <div class="win flat"><img src="assets/img/link-window.webp" width="1424" height="420" loading="lazy" decoding="async" data-zoom="assets/img/link-window.webp" alt="A Live window of PVR working on a recording of another PC: the bar at the top says which PC and where its files are." data-alt-it="Una finestra Live di PVR che lavora su una registrazione di un altro PC: la barra in alto dice quale PC e dove sono i file."></div>
+          <figcaption><span data-it>La finestra Live su una registrazione di un altro PC. La barra dice dove si trova.</span><span data-en>The Live window on a recording of another PC. The bar says where it is.</span></figcaption>
+        </figure>
+    </div>
+    <div class="split" style="margin-top:56px">
+      <div>
+        <p data-it style="color:var(--ink-2)"><strong>Da lì avvii anche una registrazione nuova.</strong> Scegli il PLC o il drive: quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella. Poi copi i suoi file sul tuo PC. Con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso.</p>
+        <p data-en style="color:var(--ink-2)"><strong>You also start a new recording from there.</strong> You choose the PLC or the drive: that PC reads it and writes the file, with its own licence and in its own folder. Then you copy its files to your PC. With one tick that PC becomes the server of the line. It answers with PVR closed too, from the moment the Windows user who switched it on signs in there.</p>
+        <p data-it style="color:var(--ink-2)"><strong>La registrazione resta su quel PC e non si ferma mai</strong> perché qualcuno arriva, se ne va o perde la rete. Comanda una finestra alla volta: chi aveva il comando viene avvisato e può riprenderlo.</p>
+        <p data-en style="color:var(--ink-2)"><strong>The recording stays on that PC and never stops</strong> because somebody comes, goes, or loses the network. One window at a time has the command: whoever had it is told, and can take it back.</p>
+      </div>
+      <div>
+        <figure>
+          <div class="win flat"><img src="assets/img/link-new.webp" width="1274" height="330" loading="lazy" decoding="async" data-zoom="assets/img/link-new.webp" alt="A Live window of PVR that works through another PC: the bar says which one, and the address typed is the one that PC sees." data-alt-it="Una finestra Live di PVR che lavora attraverso un altro PC: la barra dice quale, e l&#39;indirizzo scritto è quello che vede quel PC."></div>
+          <figcaption><span data-it>Dopo «New recording»: da qui in poi legge e registra quell'altro PC.</span><span data-en>After "New recording": from here on the other PC reads and records.</span></figcaption>
+        </figure>
+        <figure>
+          <div class="win flat"><img src="assets/img/link-files.webp" width="744" height="269" loading="lazy" decoding="async" data-zoom="assets/img/link-files.webp" alt="The recording files of another PC, with date and size: the chosen ones are copied to this PC." data-alt-it="I file di registrazione di un altro PC, con data e dimensione: quelli scelti si copiano su questo PC."></div>
+          <figcaption><span data-it>I file dell'altro PC: si copiano quelli che servono, e su quel PC non cambia niente (dati di esempio).</span><span data-en>The files of the other PC: copy the ones you need, and nothing changes there (example data).</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="sicurezza">
+  <div class="wrap">
+    <div class="split wide-r">
+      <h2 data-it>Password e registro degli accessi</h2>
+      <h2 data-en>Password and access log</h2>
+      <div>
+        <div class="note" style="margin-top:0">
+          <b data-it>Spento finché quel PC non imposta una password.</b><b data-en>Off until that PC sets a password.</b>
+          <span data-it> Il collegamento è cifrato e la password non viaggia mai. Servono la stessa versione di PVR e la licenza PRO su tutti e due i PC, e la porta 8087. Le registrazioni da un server OPC UA si vedono dalla pagina web, non da qui.</span>
+          <span data-en> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here.</span>
+        </div>
+        <p style="color:var(--ink-2);margin-top:22px" data-it>Chi guarda l'elenco, chi prende il comando, chi avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>.</p>
+        <p style="color:var(--ink-2);margin-top:22px" data-en>Who looks at the list, who takes the command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer></footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span data-it>Chiudi</span><span data-en>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>

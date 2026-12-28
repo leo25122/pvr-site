@@ -39,7 +39,11 @@ JOBS = [
     ("app-charts-wide",     L("live_chart_wide"),  (0, 0, 1182, 498),      1516),     # cut above the status bar: it named a folder of this PC
     # -- dialogs, drawn by the program itself (--uisnap) --
     ("dialog-fastcapture",  L("TraceDb"),     None,                   624),
-    ("dialog-s7",           L("S7Settings"),  None,                   544),
+    ("dialog-s7",           L("S7Settings_3.3"),  None,               544),
+    # -- an electric drive: a simulated ABB ACS580 (harness scenario HDRIVE), the log cleared --
+    ("drive-list",          L("drive_list"),       (0, 0, 1424, 364),      1516),     # cut above the LOG panel
+    ("drive-detail",        L("drive_detail"),     (0, 0, 1264, 681),      1516),
+    ("drive-question",      L("drive_question"),   (0, 0, 593, 290),       593),
     # -- Advanced analysis: the real window on the bench's signals --
     ("analysis-adv",        A("01_power_quality"),  (0, 0, 1464, 861),     1516),
     ("analysis-adv-step",   A("02_step_response"),  (0, 0, 1464, 861),     1184),

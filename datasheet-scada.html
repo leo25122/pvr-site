@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/datasheet-scada.html'+location.search+location.hash)})();</script>
 <title>Datasheet | PVR SCADA Server</title>
-<meta name="description" content="PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
+<meta name="description" content="PVR SCADA Server datasheet: S7, OPC UA and drive lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/datasheet-scada.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/datasheet-scada.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/datasheet-scada.html">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="Datasheet | PVR SCADA Server">
-<meta property="og:description" content="PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
+<meta property="og:description" content="PVR SCADA Server datasheet: S7, OPC UA and drive lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/datasheet-scada.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-scada-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,14 +34,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Server datasheet","item":"https://www.processvaluerecorder.com/datasheet-scada.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -49,6 +49,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -80,6 +82,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -107,9 +111,10 @@
 
     <table class="doc-meta">
       <tr><th>Document</th><td>DS-PVRS-32</td></tr>
-      <tr><th>Program version</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.2.1, one setup)</span></td></tr>
+      <tr><th>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.3.0, one setup)</span></td></tr>
       <tr><th>Platform</th><td><span>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
       <tr><th>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
+      <tr><th>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span>(reading only)</span></td></tr>
     </table>
   </div>
 </section>
@@ -233,6 +238,21 @@
             <tr>
               <td>Tags</td>
               <td>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s finds out a silent server; writes converted to the node's type and read back</td>
+            </tr>
+          </table>
+          <h3>Lines to electric drives (reading only)</h3>
+          <table class="spec">
+            <tr>
+              <td>Drives</td>
+              <td>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are proved with the drive</td>
+            </tr>
+            <tr>
+              <td>Consent</td>
+              <td>nothing is sent to the drive until a person has read the warning and agreed; name and time stay in the line and in the audit. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
+            </tr>
+            <tr>
+              <td>Writes</td>
+              <td>none: a tag of a drive cannot be made writable</td>
             </tr>
           </table>
           <h3>Tags</h3>
@@ -555,7 +575,7 @@
             </tr>
             <tr>
               <td>Setup</td>
-              <td><span class="mono">PVR_Setup_v3.2.1.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.2.1.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td><span class="mono">PVR_Setup_v3.3.0.exe</span> (one file for PVR and PVR SCADA Server; you choose the components): the server installs for the Windows user, with the option "Install and start the Windows service" (administrator rights asked once: registers the service, starts it, opens port 8086 in the firewall). Without the option, Start → PVR SCADA Server → Install the service does it later. Silent installation for IT: <span class="mono">PVR_Setup_v3.3.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
             </tr>
             <tr>
               <td>First start</td>
@@ -591,7 +611,7 @@
         <article class="doc-sec" id="dati-tecnici">
           <h2>16. Technical data</h2>
           <table class="spec lab">
-            <tr><td>Version</td><td>3.2.1</td></tr>
+            <tr><td>Version</td><td>3.3.0</td></tr>
             <tr><td>System</td><td>Windows 10 / 11 x64</td></tr>
             <tr><td>Windows service</td><td>PVRScada · auto · restart 5 / 10 / 30 s</td></tr>
             <tr><td>Pages port</td><td>8086 TCP (HTTP / HTTPS)</td></tr>
@@ -623,7 +643,7 @@
             <tr><td>Languages · explanations · chapters</td><td>2 · 364 · 14</td></tr>
             <tr><td>Evaluation</td><td>30 d</td></tr>
             <tr><td>Data</td><td>%ProgramData%\PVRScada</td></tr>
-            <tr><td>Setup</td><td>PVR_Setup_v3.2.1.exe · 78.1 MB</td></tr>
+            <tr><td>Setup</td><td>PVR_Setup_v3.3.0.exe · 81.7 MB</td></tr>
           </table>
           <p style="color:var(--ink-3);font-size:.92rem">The test figures (1,000 tags at 100 ms, 50 browsers, 0.25 s, simulated year) come from the product's test bench with a simulated CPU and are reported as laboratory measurements; the times on a plant depend on the controller and the network.</p>
         </article>
@@ -639,7 +659,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -647,6 +667,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -686,7 +708,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR SCADA Server · datasheet DS-PVRS-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

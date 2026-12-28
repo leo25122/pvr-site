@@ -35,14 +35,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Recording","item":"https://www.processvaluerecorder.com/recording.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop here">
         <summary><span>Product</span></summary>
@@ -50,6 +50,8 @@
           <a href="recording.html" class="here" aria-current="page"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -81,6 +83,8 @@
     <a href="recording.html" class="here" aria-current="page">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -107,7 +111,7 @@
         <li><a href="#interfaccia"><span>The Live window</span></a></li>
         <li><a href="#velocita"><span>Speed</span></a></li>
         <li><a href="#registrazione"><span>The file</span></a></li>
-        <li><a href="#web"><span>From a browser</span></a></li>
+        <li><a href="network.html"><span>From a browser or another PC</span></a></li>
       </ul>
     </div>
   </section>
@@ -345,26 +349,6 @@
   </div>
 </section>
 
-<section class="sec alt" id="web">
-  <div class="wrap">
-    <div class="narrow">
-      <div>
-        <h2><span>Values and recording from a browser</span><span class="pro">PRO</span></h2>
-        <p style="color:var(--ink-2)">A Windows service publishes a page that any PC on the plant network can open: live values, recent trend, disk status, start and stop of the recording.</p>
-        <p style="color:var(--ink-2)"><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
-        <div class="note warn">
-          <b>Only on a protected plant network.</b>
-          <span> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
-        </div>
-        <figure style="max-width:440px">
-          <div class="win flat"><img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="In-app hint for the web dashboard button."></div>
-          <figcaption><span>The page opens from the application; the service starts with Windows.</span></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
 </main>
 
 <footer>
@@ -372,7 +356,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -380,6 +364,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -419,7 +405,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

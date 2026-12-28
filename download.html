@@ -35,14 +35,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://www.processvaluerecorder.com/download.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -50,6 +50,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -81,6 +83,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -101,7 +105,7 @@
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>Download</b></p>
       <h1>Download and install</h1>
-      <p class="lead">PVR 3.2.1 is one product, with one installer for its two programs: Process Value Recorder and PVR SCADA Server. On its Options page you choose one or both; before copying anything the setup checks the PC, and each program has its own uninstaller. The installer contains everything needed: no other component to install. If you already have the program, under this name or the one it had before, the installer takes its place: settings, recordings, licence and the server's data stay (<a href="faq.html#g-nome">details</a>). Close it first.</p>
+      <p class="lead">PVR 3.3.0 is one product, with one installer for its two programs: Process Value Recorder and PVR SCADA Server. On its Options page you choose one or both; before copying anything the setup checks the PC, and each program has its own uninstaller. The installer contains everything needed: no other component to install. If you already have the program, under this name or the one it had before, the installer takes its place: settings, recordings, licence and the server's data stay (<a href="faq.html#g-nome">details</a>). Close it first.</p>
     </div>
   </section>
 
@@ -122,24 +126,24 @@
         <li>
           <div class="node">3</div>
           <h3>Connect</h3>
-          <p>In PVR enter the CPU address, drag the channels into the list and press REC. In the server open <span class="mono">https://localhost:8086</span>, enter the IP address of the PLC and pick the variables from its list.</p>
+          <p>In PVR enter the address of the CPU or of the drive, drag the channels into the list and press REC. In the server open <span class="mono">https://localhost:8086</span>, enter the IP address of the PLC and pick the variables from its list.</p>
         </li>
       </ol>
       <div class="dl-card">
-        <h3>PVR 3.2.1</h3>
+        <h3>PVR 3.3.0</h3>
         <p style="color:var(--ink-3);margin:0">PVR + PVR SCADA Server, one setup</p>
         <dl class="meta">
-          <dt>File</dt><dd>PVR_Setup_v3.2.1.exe</dd>
-          <dt>Size</dt><dd><span>78.1 MB</span></dd>
-          <dt>System</dt><dd><span>Windows 10 / 11, 64-bit · port 102 to the CPU · 8086 for the server's browsers</span></dd>
+          <dt>File</dt><dd>PVR_Setup_v3.3.0.exe</dd>
+          <dt>Size</dt><dd><span>81.7 MB</span></dd>
+          <dt>System</dt><dd><span>Windows 10 / 11, 64-bit · port 102 to the CPU, 502 to the drives · 8086 for the server's browsers</span></dd>
         </dl>
-        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1.exe">
+        <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0.exe">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 20h14"/></svg>
           <span>Download for Windows</span>
         </a>
         <p style="margin:12px 0 0;font-size:.92rem;text-align:center">
-          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1_Windows7.exe"><span>PVR 3.2.1 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
-          <span>141.1 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
+          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0_Windows7.exe"><span>PVR 3.3.0 for Windows 7 SP1 (32 and 64-bit)</span></a> ·
+          <span>143.2 MB, installs .NET Framework 4.8 if missing; the server is for Windows 10 / 11 only</span>
         </p>
         <p style="margin:14px 0 0;font-size:.92rem;text-align:center">
           <a href="quickstart.html">Quick start</a> ·
@@ -158,6 +162,25 @@
   </div>
 </section>
 
+<section class="sec" id="update">
+  <div class="wrap">
+    <div class="split wide-r">
+      <div>
+        <h2>Updating PVR</h2>
+        <p class="after-h">A line at the bottom of the analysis window says when there is a new version. With Update, PVR downloads the setup, checks that it is the one published, asks to close and starts it.</p>
+      </div>
+      <div>
+        <figure>
+          <div class="win flat"><img src="assets/img/update-bar.webp" width="1164" height="230" loading="lazy" decoding="async" data-zoom="assets/img/update-bar.webp" alt="The line at the bottom of the analysis window: a newer PVR is available, with the buttons What is new and Update."></div>
+          <figcaption><span>The notice, tried with an example version number.</span></figcaption>
+        </figure>
+        <p style="color:var(--ink-2)">If you choose Not now, the setup stays in your Downloads folder; if PVR was closed in the meantime, press Update again and it finds the setup already downloaded. Recordings, settings and licence stay. For a PC without internet, download the setup from another PC and install it over.</p>
+        <p><a href="faq.html#a-firewall"><span>What the company firewall has to open</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer>
@@ -165,7 +188,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -173,6 +196,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -212,7 +237,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

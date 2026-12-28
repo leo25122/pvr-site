@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261009b">
 </head>
 <body data-title-it="Guida rapida: collegare un PLC S7 e registrare | PVR – Process Value Recorder" data-title-en="Quick start: connect an S7 PLC and record | PVR – Process Value Recorder"
-      data-desc-it="Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi."
-      data-desc-en="From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.">
+      data-desc-it="Dalla prima installazione al primo file registrato: collegamento al PLC S7 o a un drive, nomi dei segnali, scelta dei canali, registrazione e analisi."
+      data-desc-en="From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.">
 
 <header class="top"></header>
 
@@ -46,6 +46,7 @@
         <ol>
           <li><a href="#installa" data-it>Installa</a><a href="#installa" data-en>Install</a></li>
           <li><a href="#collega" data-it>Collega la CPU</a><a href="#collega" data-en>Connect the CPU</a></li>
+          <li><a href="#drive" data-it>Collegarsi a un drive</a><a href="#drive" data-en>Connecting to a drive</a></li>
           <li><a href="#nomi" data-it>Nomi dei segnali</a><a href="#nomi" data-en>Signal names</a></li>
           <li><a href="#canali" data-it>Scegli i canali</a><a href="#canali" data-en>Choose the channels</a></li>
           <li><a href="#velocita" data-it>Intervallo di campionamento</a><a href="#velocita" data-en>Sampling interval</a></li>
@@ -62,10 +63,10 @@
         <article class="doc-sec" id="installa">
           <h2 data-it>1. Installazione</h2><h2 data-en>1. Installation</h2>
           <p data-it>
-            Scarica <span class="mono">PVR_Setup_v3.2.1.exe</span> e avvialo: è il setup unico di PVR 3.2.1 e nella pagina Opzioni scegli <b>PVR</b> (3.2.1) ed eventualmente <b>PVR SCADA Server</b>. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
+            Scarica <span class="mono">PVR_Setup_v3.3.0.exe</span> e avvialo: è il setup unico di PVR 3.3.0 e nella pagina Opzioni scegli <b>PVR</b> (3.3.0) ed eventualmente <b>PVR SCADA Server</b>. Se Windows SmartScreen segnala che l'editore non è riconosciuto, scegli <em>Ulteriori informazioni → Esegui comunque</em>: il file di installazione non è firmato con un certificato commerciale e si scarica dalla pagina delle release su GitHub.
           </p>
           <p data-en>
-            Download <span class="mono">PVR_Setup_v3.2.1.exe</span> and run it: it is the single PVR 3.2.1 setup, and on its Options page you choose <b>PVR</b> (3.2.1) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+            Download <span class="mono">PVR_Setup_v3.3.0.exe</span> and run it: it is the single PVR 3.3.0 setup, and on its Options page you choose <b>PVR</b> (3.3.0) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
           </p>
           <p data-it>
             Il runtime è incluso nell'installazione. Se scegli di installare la dashboard web, il servizio viene registrato e avviato automaticamente. Per un aggiornamento, chiudi prima la versione precedente.
@@ -104,7 +105,7 @@
             Before pressing <em>Connect</em>, use <b>Test TCP</b> to check that port 102 is reachable. The <b>deep test</b> also sends an ISO-on-TCP connection request: it detects wrong rack and slot settings and tunnels that forward port 102 without an S7 CPU on the other side.
           </p>
           <figure class="shot" style="max-width:420px;margin-top:14px" data-zoom="assets/img/dialog-s7.webp">
-            <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async"
+            <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async"
                  alt="S7 connection settings: port, rack, slot auto, timeouts, attempts, PVR FastCapture and the two connection tests." data-alt-it="Impostazioni della connessione S7: porta, rack, slot automatico, timeout, tentativi, PVR FastCapture e i due test di connessione.">
           </figure>
           <figcaption style="max-width:420px">
@@ -115,6 +116,36 @@
             <b data-it>Con VPN o collegamento remoto:</b><b data-en>With a VPN or a remote link:</b>
             <span data-it>aumenta i timeout. Un timeout indica un problema di tempi o di percorso di rete, non un modello di CPU sbagliato; il programma non prova altre famiglie di CPU.</span>
             <span data-en>increase the timeouts. A timeout means a timing or network-path problem, not a wrong CPU model; the program does not try other CPU families.</span>
+          </div>
+        </article>
+
+        <article class="doc-sec" id="drive">
+          <h2 data-it>Collegarsi a un drive <span class="docnum">PRO</span></h2>
+          <h2 data-en>Connecting to a drive <span class="docnum">PRO</span></h2>
+          <ol data-it>
+            <li>Nella finestra Live scrivi l'indirizzo IP del drive e scegli <b>Drive</b> in <em>Mode</em>. Se non sai che cosa risponde a quell'indirizzo scegli <b>Automatic</b>.</li>
+            <li>Premi <em>Connect</em> e leggi la domanda: <b>Connect and read</b> prosegue, <b>Do not connect</b> non manda niente al drive.</li>
+            <li>PVR dice quale drive ha trovato e mostra l'elenco dei suoi parametri. Doppio clic su un parametro per portarlo fra gli <em>Active channels</em>.</li>
+            <li>Confronta i primi valori con il pannello del drive, poi premi <em>START REC</em> come con un PLC.</li>
+          </ol>
+          <ol data-en>
+            <li>In the Live window type the IP address of the drive and choose <b>Drive</b> in <em>Mode</em>. If you do not know what answers at that address, choose <b>Automatic</b>.</li>
+            <li>Press <em>Connect</em> and read the question: <b>Connect and read</b> goes on, <b>Do not connect</b> sends nothing to the drive.</li>
+            <li>PVR says which drive it has found and shows the list of its parameters. Double-click a parameter to put it among the <em>Active channels</em>.</li>
+            <li>Compare the first values with the drive's own panel, then press <em>START REC</em>, as with a PLC.</li>
+          </ol>
+          <figure class="shot" style="max-width:593px;margin-top:14px" data-zoom="assets/img/drive-question.webp">
+            <img src="assets/img/drive-question.webp" width="593" height="290" loading="lazy" decoding="async"
+                 alt="The question PVR asks before the first connection to a drive: Connect and read, or Do not connect." data-alt-it="La domanda che PVR fa prima del primo collegamento a un drive: Connect and read, oppure Do not connect.">
+          </figure>
+          <figcaption style="max-width:593px">
+            <span data-it>La domanda prima del primo collegamento. Il pulsante colorato è quello prudente: non manda niente al drive.</span>
+            <span data-en>The question before the first connection. The coloured button is the careful one: it sends nothing to the drive.</span>
+          </figcaption>
+          <div class="note" style="margin-top:20px">
+            <b data-it>ABB:</b><b data-en>ABB:</b>
+            <span data-it>il modulo di rete deve essere su Modbus/TCP; su PROFINET o EtherNet/IP non risponde. Non cambiarlo su un drive che un PLC comanda.</span>
+            <span data-en>the network module must be on Modbus/TCP; on PROFINET or EtherNet/IP it does not answer. Do not change it on a drive that a PLC commands.</span>
           </div>
         </article>
 

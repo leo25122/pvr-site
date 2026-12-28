@@ -29,6 +29,20 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
+    <loc>https://www.processvaluerecorder.com/drives.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/drives.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/drives.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/drives.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/network.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/network.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/network.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/network.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://www.processvaluerecorder.com/connection.html</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/connection.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/connection.html"/>
@@ -103,7 +117,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/whats-new.html"/>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://www.processvaluerecorder.com/it/</loc>
@@ -131,6 +145,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/fastcapture.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/fastcapture.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/fastcapture.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/drives.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/drives.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/drives.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/drives.html"/>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://www.processvaluerecorder.com/it/network.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/network.html"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/network.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/network.html"/>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
@@ -208,6 +236,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/whats-new.html"/>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
 </urlset>

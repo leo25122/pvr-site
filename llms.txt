@@ -1,6 +1,6 @@
 # PVR – Process Value Recorder
 
-> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) with the real read time of every sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs around the clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: 3.2.1.
+> PVR (Process Value Recorder) is Windows software that records the signals of Siemens S7 PLCs (S7-300, 400, 1200 and 1500) and of electric drives (ABB, SINAMICS and others) with the real read time of every sample and analyses them, live and from the recorded files. Its second program, PVR SCADA Server, is an always-on Windows service: it reads the PLCs and the drives around the clock, keeps their history, raises alarms and serves plant pages to any browser. Current version: 3.3.0.
 
 - Made by Leonardo Dogariu. PVR is an independent product: it is not affiliated with, sponsored or endorsed by Siemens AG.
 - One setup installs both programs on Windows 10 and 11 (64-bit); Process Value Recorder also has a setup for Windows 7 SP1.
@@ -10,39 +10,43 @@
 
 ## Pages
 
-- [Home](https://www.processvaluerecorder.com/): PVR records and analyses the signals of S7-300, 400, 1200 and 1500 PLCs: the real read time of every sample, missing values never replaced with zero.
+- [Home](https://www.processvaluerecorder.com/): PVR records and analyses the signals of S7 PLCs and of ABB, SINAMICS and other drives: the real read time of every sample, missing values never replaced.
 - [Recording](https://www.processvaluerecorder.com/recording.html): How PVR records the signals of an S7 PLC: choosing channels, triggers, the read time of every sample, the interval test and the check on writing.
 - [Analysis](https://www.processvaluerecorder.com/analysis.html): The analysis in PVR: markers, statistics and drawings on the chart, 36 advanced views on the exact instants and 175 functions for computed channels.
 - [FastCapture](https://www.processvaluerecorder.com/fastcapture.html): FastCapture stores in the PLC one sample of every signal at every scan, with the CPU time to 0.1 µs. For S7-1500 and S7-1200, loaded in RUN.
+- [Electric drives](https://www.processvaluerecorder.com/drives.html): PVR reads ABB, SINAMICS and other Modbus/TCP drives at their IP address, without going through the PLC: ranges, requirements and limits.
+- [Browser and other PCs](https://www.processvaluerecorder.com/network.html): Follow PVR recordings from a browser on the plant network or from another PC with PVR: signals, charts, trigger, STOP and the copy of the files.
 - [Connection and limits](https://www.processvaluerecorder.com/connection.html): PUT/GET, OPC UA and S7comm-Plus: which S7 CPUs PVR reads, what must be enabled, where the signal names come from and what the program does not do.
-- [PVR SCADA Server](https://www.processvaluerecorder.com/scada.html): PVR SCADA Server reads S7 and OPC UA PLCs all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.
+- [PVR SCADA Server](https://www.processvaluerecorder.com/scada.html): PVR SCADA Server reads S7 and OPC UA PLCs and drives all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.
 - [Editions](https://www.processvaluerecorder.com/editions.html): What the Free version of PVR does and what PRO adds: the full table of features.
 - [Licence](https://www.processvaluerecorder.com/licence.html): How to request the licence of PVR and of PVR SCADA Server: Machine Code, request from the portal, licence file. Activation without internet.
 - [Download](https://www.processvaluerecorder.com/download.html): The PVR setup for 64-bit Windows 10 and 11, with Process Value Recorder and PVR SCADA Server, and the separate setup for Windows 7 SP1.
 - [Support](https://www.processvaluerecorder.com/support.html): Open a ticket or write to PVR support, in English or in Italian; addresses for information, quotations and licences.
-- [Datasheet](https://www.processvaluerecorder.com/datasheet.html): PVR datasheet: connections, symbolic names, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.
-- [Server datasheet](https://www.processvaluerecorder.com/datasheet-scada.html): PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.
-- [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.
+- [Datasheet](https://www.processvaluerecorder.com/datasheet.html): PVR datasheet: connections, ABB and SINAMICS drives, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.
+- [Server datasheet](https://www.processvaluerecorder.com/datasheet-scada.html): PVR SCADA Server datasheet: S7, OPC UA and drive lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.
+- [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.
 - [FAQ](https://www.processvaluerecorder.com/faq.html): Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.
-- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.1, for the program and for the server.
+- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.3.0, for the program and for the server.
 
 ## Pagine in italiano
 
-- [Home](https://www.processvaluerecorder.com/it/): PVR registra e analizza i segnali dei PLC S7-300, 400, 1200 e 1500: ora di lettura reale di ogni campione, valori mancanti mai sostituiti con zero.
+- [Home](https://www.processvaluerecorder.com/it/): PVR registra e analizza i segnali dei PLC S7 e dei drive ABB, SINAMICS e altri: ora di lettura reale di ogni campione, valori mancanti mai sostituiti con zero.
 - [Registrazione](https://www.processvaluerecorder.com/it/recording.html): Come PVR registra i segnali di un PLC S7: scelta dei canali, trigger, ora di lettura di ogni campione, prova dell'intervallo e controllo della scrittura.
 - [Analisi](https://www.processvaluerecorder.com/it/analysis.html): L'analisi di PVR: marker, statistiche e disegni sul grafico, 36 viste avanzate sugli istanti esatti e 175 funzioni per i canali calcolati.
 - [FastCapture](https://www.processvaluerecorder.com/it/fastcapture.html): FastCapture salva nel PLC un campione di ogni segnale a ogni scan, con il tempo della CPU a 0,1 µs. Per S7-1500 e S7-1200, con caricamento in RUN.
+- [Drive elettrici](https://www.processvaluerecorder.com/it/drives.html): PVR legge i drive ABB, SINAMICS e altri con Modbus/TCP dal loro indirizzo IP, senza passare dal PLC: serie riconosciute, requisiti, limiti.
+- [Browser e altri PC](https://www.processvaluerecorder.com/it/network.html): Le registrazioni di PVR si seguono dal browser della rete di impianto o da un altro PC con PVR: segnali, grafici, trigger, STOP e copia dei file.
 - [Collegamento e limiti](https://www.processvaluerecorder.com/it/connection.html): PUT/GET, OPC UA e S7comm-Plus: quali CPU S7 legge PVR, cosa va abilitato, come arrivano i nomi dei segnali e che cosa il programma non fa.
-- [PVR SCADA Server](https://www.processvaluerecorder.com/it/scada.html): PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.
+- [PVR SCADA Server](https://www.processvaluerecorder.com/it/scada.html): PVR SCADA Server legge PLC S7, OPC UA e drive tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.
 - [Edizioni](https://www.processvaluerecorder.com/it/editions.html): Cosa fa la versione Free di PVR e cosa aggiunge PRO: la tabella completa delle funzioni.
 - [Licenza](https://www.processvaluerecorder.com/it/licence.html): Come richiedere la licenza di PVR e di PVR SCADA Server: codice macchina, richiesta dal portale, file di licenza. Attivazione senza internet.
 - [Scarica](https://www.processvaluerecorder.com/it/download.html): Il setup di PVR per Windows 10 e 11 a 64 bit, con Process Value Recorder e PVR SCADA Server, e il setup separato per Windows 7 SP1.
 - [Supporto](https://www.processvaluerecorder.com/it/support.html): Apri un ticket o scrivi all'assistenza di PVR, in italiano o in inglese; indirizzi per informazioni, preventivi e licenze.
-- [Scheda tecnica](https://www.processvaluerecorder.com/it/datasheet.html): Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.
-- [Scheda tecnica del server](https://www.processvaluerecorder.com/it/datasheet-scada.html): Scheda tecnica di PVR SCADA Server: linee S7 e OPC UA, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti.
-- [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi.
+- [Scheda tecnica](https://www.processvaluerecorder.com/it/datasheet.html): Scheda tecnica di PVR: connessioni, drive ABB e SINAMICS, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.
+- [Scheda tecnica del server](https://www.processvaluerecorder.com/it/datasheet-scada.html): Scheda tecnica di PVR SCADA Server: linee S7, OPC UA e drive, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti.
+- [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dalla prima installazione al primo file registrato: collegamento al PLC S7 o a un drive, nomi dei segnali, scelta dei canali, registrazione e analisi.
 - [FAQ](https://www.processvaluerecorder.com/it/faq.html): Domande frequenti su licenza, requisiti, installazione, attivazione, uso e supporto di PVR.
-- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server.
+- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.3.0, per il programma e per il server.
 
 ## Downloads and support
 

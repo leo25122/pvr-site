@@ -11,8 +11,8 @@
 <link rel="stylesheet" href="assets/css/site.css?v=20261009b">
 </head>
 <body data-title-it="Scheda tecnica | PVR – Process Value Recorder" data-title-en="Datasheet | PVR – Process Value Recorder"
-      data-desc-it="Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti."
-      data-desc-en="PVR datasheet: connections, symbolic names, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
+      data-desc-it="Scheda tecnica di PVR: connessioni, drive ABB e SINAMICS, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti."
+      data-desc-en="PVR datasheet: connections, ABB and SINAMICS drives, sampling, recording, analysis, computed signals, web dashboard, licensing, requirements and limitations.">
 
 <header class="top"></header>
 
@@ -32,9 +32,10 @@
 
     <table class="doc-meta">
       <tr><th data-it>Documento</th><th data-en>Document</th><td>DS-PVR-32</td></tr>
-      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.2.1 <span style="font-weight:400;color:var(--ink-3)" data-it>(setup PVR 3.2.1; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PVR 3.2.1 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
+      <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)" data-it>(setup PVR 3.3.0; il server ha la <a href="datasheet-scada.html">sua scheda</a>)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PVR 3.3.0 setup; the server has <a href="datasheet-scada.html">its own datasheet</a>)</span></td></tr>
       <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit · Windows 7 SP1, 32 / 64 bit (setup a parte)</span><span data-en>Windows 10 / 11, 64-bit · Windows 7 SP1, 32 / 64-bit (separate setup)</span></td></tr>
       <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500</td></tr>
+      <tr><th data-it>Azionamenti</th><th data-en>Drives</th><td>ABB · Siemens SINAMICS · <span data-it>altri con Modbus/TCP</span><span data-en>others with Modbus/TCP</span></td></tr>
     </table>
   </div>
 </section>
@@ -48,6 +49,7 @@
         <ol>
           <li><a href="#panoramica" data-it>Panoramica</a><a href="#panoramica" data-en>Overview</a></li>
           <li><a href="#connessioni" data-it>Connessioni supportate</a><a href="#connessioni" data-en>Supported connections</a></li>
+          <li><a href="#azionamenti" data-it>Drive elettrici</a><a href="#azionamenti" data-en>Electric drives</a></li>
           <li><a href="#simbolici" data-it>Nomi simbolici e struttura</a><a href="#simbolici" data-en>Symbolic names and structure</a></li>
           <li><a href="#acquisizione" data-it>Architettura di acquisizione</a><a href="#acquisizione" data-en>Acquisition architecture</a></li>
           <li><a href="#campionamento" data-it>Campionamento</a><a href="#campionamento" data-en>Sampling</a></li>
@@ -146,6 +148,34 @@
             <span data-it> Non hanno indirizzi assoluti e quindi non si possono leggere con PUT/GET. Il programma li riconosce e lo segnala, invece di restituire valori nulli. Per leggerli serve OPC UA o S7comm-Plus.</span>
             <span data-en> They have no absolute addresses and therefore cannot be read with PUT/GET. The program detects them and reports it instead of returning null values. Reading them requires OPC UA or S7comm-Plus.</span>
           </div>
+        </article>
+
+        <!-- 2a drives ─────────────────────────────────────────────────── -->
+        <article class="doc-sec" id="azionamenti">
+          <h3 data-it>Azionamenti elettrici (sola lettura)</h3><h3 data-en>Electric drives (reading only)</h3>
+          <table class="spec">
+            <tr><td>ABB</td>
+              <td data-it>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP dal modulo Ethernet, o porta seriale con un gateway Modbus. Serie riconosciuta dai parametri del drive, elenco completo della serie con nome, unità e testi</td>
+              <td data-en>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP on the Ethernet module, or the serial port with a Modbus gateway. The range is recognised by the parameters of the drive; whole list of the range with name, unit and texts</td></tr>
+            <tr><td>Siemens SINAMICS</td>
+              <td data-it>G120 (firmware da 4.7), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, dalla porta Ethernet del drive, via S7</td>
+              <td data-en>G120 (firmware 4.7 or later), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, on the drive's Ethernet port, over S7</td></tr>
+            <tr><td data-it>Altri</td><td data-en>Others</td>
+              <td data-it>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; qualunque altro con i numeri di registro del suo manuale</td>
+              <td data-en>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; any other with the register numbers of its manual</td></tr>
+            <tr><td data-it>Collegamento</td><td data-en>Connection</td>
+              <td data-it>un solo collegamento per volta verso il drive, una domanda alla volta; consenso esplicito prima della prima domanda; controllo della sorveglianza del drive sul suo PLC</td>
+              <td data-en>one connection to the drive at a time, one question at a time; an explicit consent before the first question; the drive's watch on its PLC is checked</td></tr>
+            <tr><td data-it>Scala dei valori</td><td data-en>Scale of the values</td>
+              <td data-it>sulle serie ABB attuali provata confrontando la lettura a 32 e a 16 bit; una scala cambiata nel drive viene seguita e annotata nel file</td>
+              <td data-en>on the present ABB ranges proved by comparing the 32-bit and the 16-bit reading; a scale changed in the drive is followed and noted in the file</td></tr>
+            <tr><td data-it>Rapporto del drive</td><td data-en>Drive report</td>
+              <td data-it>tutti i parametri della serie letti una volta e salvati in CSV</td>
+              <td data-en>every parameter of the range read once and saved as CSV</td></tr>
+            <tr><td data-it>Limiti</td><td data-en>Limits</td>
+              <td data-it>PROFINET ed EtherNet/IP non sono letti direttamente; un drive rinnova i suoi valori ogni 2-10 ms, le temperature più lentamente. Funzione provata con drive simulati: sul primo drive vero confrontare i valori con il pannello</td>
+              <td data-en>PROFINET and EtherNet/IP are not read directly; a drive renews its values every 2 to 10 ms, temperatures more slowly. The function was proved with simulated drives: on the first real one compare the values with the panel</td></tr>
+          </table>
         </article>
 
         <!-- 3 ─────────────────────────────────────────────────────────── -->
@@ -488,11 +518,14 @@
               <td data-it>HTTP sulla porta 8085 (configurabile)</td>
               <td data-en>HTTP on port 8085 (configurable)</td></tr>
             <tr><td data-it>Funzioni</td><td data-en>Functions</td>
-              <td data-it>valori in tempo reale, andamento recente, selezione dei segnali, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
-              <td data-en>live values, recent trend, signal selection, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+              <td data-it>un pulsante per ogni finestra Live e per ogni registrazione rimasta senza finestra; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; valori in tempo reale, andamento recente, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
+              <td data-en>one button for each Live window and for each recording left without its window; the choice of recording and of signals is of each page, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
             <tr><td data-it>Autenticazione</td><td data-en>Authentication</td>
               <td data-it>nessuna: solo per reti di impianto protette</td>
               <td data-en>none: for protected plant networks only</td></tr>
+            <tr id="another-pc"><td data-it>Da un altro PC con PVR</td><td data-en>From another PC with PVR</td>
+              <td data-it>finestra Live, Mode «Another PC»: elenco delle registrazioni in corso su quel PC e lavoro su quella scelta (segnali, grafici, analisi, trigger, STOP); avvio di registrazioni nuove, lette e scritte da quel PC; copia dei suoi file, controllata con SHA-256; per PLC e drive; una finestra alla volta ha il comando; con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso; chi guarda l'elenco, prende il comando, avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>; spento finché quel PC non imposta una password; TLS, password provata senza inviarla (SRP-6a), porta 8087; stessa versione e licenza PRO su entrambi i PC; escluse le registrazioni da OPC UA; provato su un solo PC con apparecchi simulati</td>
+              <td data-en>Live window, Mode "Another PC": the list of the recordings in progress on that PC and work on the one chosen (signals, charts, analysis, trigger, STOP); new recordings started there, read and written by that PC; copy of its files, checked with SHA-256; for PLCs and drives; one window at a time has the command; with one tick that PC answers with PVR closed too, from the moment the Windows user who switched it on signs in there; who looks at the list, takes the command, starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>; off until that PC sets a password; TLS, password proved without sending it (SRP-6a), port 8087; same version and PRO licence on both PCs; recordings from OPC UA excluded; proved on one PC with simulated devices</td></tr>
             <tr><td data-it>Disponibilità</td><td data-en>Availability</td>
               <td data-it>funzione PRO</td><td data-en>PRO feature</td></tr>
           </table>
@@ -516,6 +549,18 @@
             <tr><td data-it>Attivazione</td><td data-en>Activation</td>
               <td data-it>non richiede internet; se una connessione è disponibile, lo stato della licenza viene verificato sul portale senza inviare dati d'impianto</td>
               <td data-en>does not need internet; if a connection is available, the licence status is checked on the portal without sending plant data</td></tr>
+            <tr id="new-versions"><td data-it>Versioni nuove</td><td data-en>New versions</td>
+              <td data-it>PVR chiede al sito il numero dell'ultima versione all'apertura e una volta al giorno, senza inviare dati; una riga lo dice, Update scarica il setup, ne controlla l'impronta SHA-256 e lo avvia dopo aver chiesto di chiudere PVR; avviso all'apertura facoltativo</td>
+              <td data-en>PVR asks the site for the number of the latest version when it opens and once a day, without sending data; a line says so, Update downloads the setup, checks its SHA-256 and starts it after asking to close PVR; optional notice at the opening</td></tr>
+            <tr><td data-it>Segnalazioni</td><td data-en>Reports</td>
+              <td data-it>un errore o un messaggio si inviano dal programma, solo quando premi Send. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo internet da cui arriva si tiene 30 giorni, contro gli abusi.</td>
+              <td data-en>an error or a message is sent from the program, only when you press Send. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the internet address it comes from is kept for 30 days, against abuse.</td></tr>
+            <tr><td data-it>Dati sull'uso</td><td data-en>Usage data</td>
+              <td data-it>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; altrimenti dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
+              <td data-en>only with your consent, asked at the first opening with the internet: once a day errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; otherwise after 24 months. The administrator can switch it off for every PC</td></tr>
+            <tr><td data-it>Porte in uscita (facoltative)</td><td data-en>Outgoing ports (optional)</td>
+              <td data-it>443 verso www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com e *.githubusercontent.com</td>
+              <td data-en>443 towards www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com</td></tr>
             <tr><td data-it>Legame con il PC</td><td data-en>Binding to the PC</td>
               <td data-it>licenza (file .pvrlic) legata a un solo PC e firmata digitalmente</td>
               <td data-en>licence (.pvrlic file) bound to a single PC and digitally signed</td></tr>

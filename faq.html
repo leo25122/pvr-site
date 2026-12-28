@@ -34,14 +34,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.processvaluerecorder.com/faq.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -49,6 +49,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -80,6 +82,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -179,7 +183,7 @@
       <details id="faq-internet">
         <summary><span>Does it need internet?</span></summary>
         <div class="a">
-          <span>No, neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal without sending plant data. There are no cloud services and no remote access from outside the plant network.</span>
+          <span>No, neither for use nor for activating the licence. If a connection is available, the program checks the licence status on the portal and asks the site whether there is a new version, without sending plant data. There are no cloud services and no remote access from outside the plant network.</span>
         </div>
       </details>
       <details>
@@ -210,6 +214,24 @@
                 <summary><span>Does the program write to the PLC? What can I do with the Free version?</span></summary>
                 <div class="a"><span>The answers about <a href="#faq-sola-lettura">read-only operation</a> and the <a href="#faq-free">Free and PRO features</a> are in the general questions above.</span></div>
               </details>
+              <details id="a-azionamenti">
+                <summary><span>Which drives can I read, and what does the drive need?</span></summary>
+                <div class="a">
+                  <span>ABB, Siemens SINAMICS and the others with Modbus/TCP: the list is in the <a href="datasheet.html#azionamenti">datasheet</a>. An ABB drive needs its network module on Modbus/TCP, or its serial port behind a Modbus gateway. A SINAMICS only needs its own Ethernet port. The kind of drive can stay on Automatic: PVR recognises it.</span>
+                </div>
+              </details>
+              <details id="a-drive-sicuro">
+                <summary><span>Can reading a drive stop the motor?</span></summary>
+                <div class="a">
+                  <span>PVR writes nothing to the drive. Some drives, however, watch their network and stop when the messages stop, and for some of them a reading counts as a message too. So PVR checks how the drive is set, says it before it begins and reads only after a yes. Try it with the machine standing still, together with the person responsible for the plant.</span>
+                </div>
+              </details>
+              <details id="a-drive-profinet">
+                <summary><span>My ABB drive is on PROFINET: can PVR read it?</span></summary>
+                <div class="a">
+                  <span>Not directly: a network module speaks one language at a time. The values can be read through the PLC or, on an ACS880, with a second module set to Modbus/TCP. The module the PLC uses to command the drive must not be changed.</span>
+                </div>
+              </details>
               <details id="a-connessioni">
                 <summary><span>Which connections are supported and what must be enabled on the CPU?</span></summary>
                 <div class="a">
@@ -232,9 +254,25 @@
                   </ul>
                 </div>
               </details>
+              <details id="a-aggiornare">
+                <summary><span>How is PVR updated?</span></summary>
+                <div class="a"><span>A line at the bottom of the analysis window says when there is a new version. Update downloads the setup, checks that it is the one published, asks to close PVR and starts it; with Not now the setup stays in your Downloads folder and, if PVR was closed in the meantime, press Update again: it finds the setup already downloaded. In Settings → General → New versions you add a notice at the opening, and ask at once. Without internet, install the setup downloaded from another PC over it. Recordings, settings and licence stay.</span></div>
+              </details>
+              <details id="a-firewall">
+                <summary><span>What does the company firewall have to open?</span></summary>
+                <div class="a"><span>Nothing, to work: PVR runs without internet. For the updates, the licence status and the reports, port 443 outgoing towards www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com is enough (the last ones deliver the files of the setup). On the plant network: 102 to S7 CPUs and SINAMICS, 502 to the other drives, 4840 for OPC UA, 8085 for the web page, 8087 to work from another PC, 8086 for PVR SCADA Server.</span></div>
+              </details>
               <details id="a-dati">
                 <summary><span>What data leaves the PC?</span></summary>
-                <div class="a"><span>PLC values, signal names and recording files stay on the PC and are not uploaded to cloud services. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. For use without internet, see also the <a href="#faq-internet">general answer</a>.</span></div>
+                <div class="a"><span>PLC values, signal names and recording files stay on the PC and are not uploaded to cloud services. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. When it opens and once a day PVR asks the site for the number of the latest version, and sends nothing. A report leaves only when you press Send (<a href="#a-segnalazioni">what it contains</a>); <a href="#a-uso">usage data</a> only if you agreed. For use without internet, see also the <a href="#faq-internet">general answer</a>.</span></div>
+              </details>
+              <details id="a-segnalazioni">
+                <summary><span>What is in a report sent from the program?</span></summary>
+                <div class="a"><span>What happened, the versions of PVR and Windows, FREE or PRO, what you write and, if you would like an answer, your e-mail. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the internet address it comes from is kept for 30 days, against abuse.</span></div>
+              </details>
+              <details id="a-uso">
+                <summary><span>Does PVR send data about me?</span></summary>
+                <div class="a"><span>Only if you agree. At the first opening with the internet PVR asks whether it may tell us once a day how it is doing: errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, your name or your company: the data of the plant do not leave the PC. No and yes are worth the same and the program is the same. Change your mind at any time in Settings, General: what was sent is then deleted, otherwise after 24 months. The administrator can switch it off for every PC of the company.</span></div>
               </details>
             </div>
           </article>
@@ -396,11 +434,11 @@
               </details>
               <details id="h-lgpl">
                 <summary><span>Where can I get the source of the LGPL library?</span></summary>
-                <div class="a"><span>The source code of the distributed version of the <code>TKH.S7Plus.Net</code> library is in the <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/TKH.S7Plus.Net-0.6.1-source.zip">ZIP attached to release 3.2.1</a> (it also covers the copy shipped with PVR SCADA Server). The installation contains the LGPL-3.0 licence text and the other notices.</span></div>
+                <div class="a"><span>The source code of the distributed version of the <code>TKH.S7Plus.Net</code> library is in the <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/TKH.S7Plus.Net-0.6.1-source.zip">ZIP attached to release 3.3.0</a> (it also covers the copy shipped with PVR SCADA Server). The installation contains the LGPL-3.0 licence text and the other notices.</span></div>
               </details>
               <details id="h-marchi">
                 <summary><span>Is PVR a Siemens product?</span></summary>
-                <div class="a"><span>No. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG. Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of their respective owners and are mentioned only to describe compatibility.</span></div>
+                <div class="a"><span>No. Process Value Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG. Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of their respective owners and are mentioned only to describe compatibility.</span></div>
               </details>
             </div>
           </article>
@@ -466,7 +504,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -474,6 +512,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -513,7 +553,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · FAQ</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

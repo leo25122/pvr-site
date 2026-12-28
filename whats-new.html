@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/whats-new.html'+location.search+location.hash)})();</script>
-<title>What's new in version 3.2.1 | PVR – Process Value Recorder</title>
-<meta name="description" content="What is new in PVR 3.2.1, for the program and for the server.">
+<title>What's new in version 3.3.0 | PVR – Process Value Recorder</title>
+<meta name="description" content="What is new in PVR 3.3.0, for the program and for the server.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/whats-new.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/whats-new.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/whats-new.html">
@@ -14,8 +14,8 @@
 <meta http-equiv="content-language" content="en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="What's new in version 3.2.1 | PVR – Process Value Recorder">
-<meta property="og:description" content="What is new in PVR 3.2.1, for the program and for the server.">
+<meta property="og:title" content="What's new in version 3.3.0 | PVR – Process Value Recorder">
+<meta property="og:description" content="What is new in PVR 3.3.0, for the program and for the server.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/whats-new.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -34,14 +34,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"What's new","item":"https://www.processvaluerecorder.com/whats-new.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -49,6 +49,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -80,6 +82,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -99,9 +103,9 @@
   <section class="doc-head">
     <div class="wrap">
     <p class="crumb"><a href="./">PVR</a> / <b>What's new</b></p>
-      <h1>What's new in PVR 3.2.1</h1>
-      <p class="lead">25 December 2026. It installs over the version you have: recordings, settings and licence stay. The same list opens from the program: ? → Documents…</p>
-      <p style="margin:26px 0 0"><a class="btn" href="download.html"><span>Download PVR 3.2.1</span></a></p>
+      <h1>What's new in PVR 3.3.0</h1>
+      <p class="lead">28 December 2026. It installs over the version you have: recordings, settings and licence stay. The same list opens from the program: ? → Documents…</p>
+      <p style="margin:26px 0 0"><a class="btn" href="download.html"><span>Download PVR 3.3.0</span></a></p>
     </div>
   </section>
 
@@ -111,17 +115,76 @@
         <aside class="toc">
           <h4>On this page</h4>
           <ol>
-            <li><a href="#n1"><span>3.2.1 · Advanced analysis (PRO)</span></a></li>
-            <li><a href="#n2"><span>3.2.1 · Corrected and improved</span></a></li>
-            <li><a href="#n3"><span>3.2.0 · A new name</span></a></li>
-            <li><a href="#n4"><span>3.2.0 · Corrected</span></a></li>
-            <li><a href="#n5"><span>3.1.2 · PVR SCADA Server</span></a></li>
-            <li><a href="#n6"><span>3.1.2 · Process Value Recorder</span></a></li>
+            <li><a href="#n1"><span>3.3.0 · Electric drives (PRO)</span></a></li>
+            <li><a href="#n2"><span>3.3.0 · Another PC, and several recordings at once</span></a></li>
+            <li><a href="#n3"><span>3.3.0 · New versions, and a word to us</span></a></li>
+            <li><a href="#n4"><span>3.3.0 · PVR SCADA Server</span></a></li>
+            <li><a href="#n5"><span>3.3.0 · Corrected</span></a></li>
+            <li><a href="#n6"><span>3.2.1 · Advanced analysis (PRO)</span></a></li>
+            <li><a href="#n7"><span>3.2.1 · Corrected and improved</span></a></li>
+            <li><a href="#n8"><span>3.2.0 · A new name</span></a></li>
+            <li><a href="#n9"><span>3.2.0 · Corrected</span></a></li>
+            <li><a href="#n10"><span>3.1.2 · PVR SCADA Server</span></a></li>
+            <li><a href="#n11"><span>3.1.2 · Process Value Recorder</span></a></li>
           </ol>
         </aside>
 
         <div>
           <article class="doc-sec" id="n1">
+            <h2><span>3.3.0 · Electric drives (PRO)</span></h2>
+            <ul>
+              <li><b>PVR reads drives, without going through the PLC.</b> Type the IP address: speed, current, torque, temperatures, status words and any other parameter become channels like those of a PLC, with charts, trigger, formulas, recording and analysis. PVR only reads: it has no function that writes a parameter, a command or a speed.</li>
+              <li><b>The address is enough.</b> With Mode on Automatic PVR finds out whether a PLC or a drive answers, and which one. Everything can still be set by hand in S7 setup: choosing PLC shows only the fields of a PLC, choosing Drive only those of a drive.</li>
+              <li><b>ABB, all the common ranges.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, and the earlier ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR recognises the range by the parameters of the drive and shows the whole list of that range, with name, unit and texts. The network module of the drive must be on Modbus/TCP, or its serial port needs a gateway.</li>
+              <li><b>SINAMICS.</b> On their own network port, with the list of the parameters that drive really has. Of an S120 you see the control unit, the infeed and every axis together.</li>
+              <li><b>Other makers.</b> Danfoss, Schneider, Yaskawa, Rockwell and many others with Modbus/TCP; for twelve ranges (among them Danfoss VLT and VACON 100, WEG, Hitachi, Inovance, LS) the list has from 150 to 1800 parameters. For a drive PVR does not know, type the register numbers of its manual.</li>
+              <li><b>It takes the scale from the drive.</b> The present ABB ranges give nearly every value twice, in 32 and in 16 bits: PVR compares the two, and if the drive counts differently from the manual it corrects this by itself.</li>
+              <li><b>Status words, bit by bit.</b> When a trigger looks at one bit of a status word, PVR lists the bits with their meaning, for example "bit 3 - Fault".</li>
+              <li><b>It asks first.</b> On some drives a reading counts as a message of the PLC. PVR checks how the drive is set, says so, and sends nothing until the answer is yes.</li>
+              <li><b>It puts itself right.</b> Cable out, drive switched off and on, a parameter that does not answer, a scale changed in the drive: PVR goes on by itself and writes in the file what happened and when. A missing value stays a gap, never the last value again.</li>
+              <li><b>Drive report.</b> "Drive report…" saves every parameter of a drive, as it was that day, in a CSV table.</li>
+              <li><b>Good to know.</b> The reading of drives was proved with simulated drives: on the first real one compare the values with its panel. A drive that speaks only PROFINET or EtherNet/IP is not read directly: its values are read through the PLC.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n2">
+            <h2><span>3.3.0 · Another PC, and several recordings at once</span></h2>
+            <ul>
+              <li><b>Every PC a server.</b> Type the address of a PC that is recording: PVR shows how many recordings it is making and which, and on the one you choose your Live window works as if you were there: signals added and taken out, charts, analysis, trigger, STOP. The recording stays on that PC and never stops because somebody comes, goes, or loses the network. Off until that PC sets a password; the connection is encrypted and the password never travels.</li>
+              <li><b>The web page lets you choose.</b> With several PLCs, drives or recordings there is one button for each. Every page keeps its own choice and its own signals: open one for the PLC and one for the drive, and save their addresses.</li>
+              <li><b>A recording whose window was closed</b> is on the web page too, and can be stopped from there.</li>
+              <li><b>New recordings from there.</b> From your window you also start a new recording on that PC: you choose the PLC or the drive, that PC reads it and writes the file, with its own licence and in its own folder.</li>
+              <li><b>Its files, copied here.</b> The list of the recordings of that PC, and the copy of the ones you choose, checked byte for byte.</li>
+              <li><b>A PC that works as a server.</b> One tick in its Settings, and it answers also when PVR is closed: it starts when that Windows user signs in.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n3">
+            <h2><span>3.3.0 · New versions, and a word to us</span></h2>
+            <ul>
+              <li><b>PVR says when there is a new version.</b> One line at the bottom of the analysis window, with its number; it stays there also when the internet is gone again. A window at the opening is added by a tick in Settings, off at first.</li>
+              <li><b>Update, in one press.</b> PVR downloads the setup, checks that it is the one published, tells you that it has to close, closes and starts it. If you would rather wait, the setup stays in your Downloads folder.</li>
+              <li><b>Help improve PVR, only if you agree.</b> At the first opening PVR asks whether it may tell us once a day how it is doing: errors, functions used, versions. Never names or values of signals, addresses, files or recordings. The two answers are worth the same, and in the Settings you can change your mind: what was sent is then deleted.</li>
+              <li><b>Send a report.</b> Beside an error there is a button that tells us, without e-mail: you see every word before it leaves. Recordings are never sent; addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them. If the firewall of the company stops it, PVR says so. The button is there only when the PC has the internet.</li>
+              <li><b>Send a message.</b> In the ? menu, for a question or an idea.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n4">
+            <h2><span>3.3.0 · PVR SCADA Server</span></h2>
+            <ul>
+              <li><b>A line can be a drive.</b> Its tags use the same table, the history, the pages, the alarms and the exports of a PLC's tags. A drive is never written, and nothing is sent until a person has read the warning and agreed.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n5">
+            <h2><span>3.3.0 · Corrected</span></h2>
+            <ul>
+              <li><b>The web dashboard with two PVR programs open</b> showed values of one under the names of the other, in turn. Now every window is kept apart. The recorded files were always right.</li>
+              <li><b>SCADA: a new tag no longer shows the past of a deleted one.</b> After the last tag made was deleted, the one added next took over its history; the same held for a line, and a new alarm could be active from its first moment. A number used once inside the server is now never used again.</li>
+              <li><b>The status line of the Live window can always be read whole:</b> when it does not fit it ends with "…" and the full text appears when the mouse is over it.</li>
+              <li><b>OPC UA: a lost connection is seen, and comes back by itself.</b> An OPC UA server sends a value only when it changes: with the cable out the last value stayed on the screen and in the recording as if it were good, and the reading did not go on even when the server was back. Now the channels have no value after a few seconds, the recording marks the moment, and PVR connects again and reads everything again by itself.</li>
+              <li><b>Trigger with FastCapture and network signals together:</b> two captures very close to each other each end at the right moment. Before, the second one could go on too long.</li>
+              <li><b>The ACQUISITION box</b> could show a negative rate in the first second after a new connection. This concerned PLCs too.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n6">
             <h2><span>3.2.1 · Advanced analysis (PRO)</span></h2>
             <ul>
               <li><b>One click away.</b> The Advanced analysis button is now in the toolbar of the main window too, after SCADA. It does the same as Tools → Advanced analysis…, which is always there: in a narrow window the button may be cut or out of sight.</li>
@@ -130,7 +193,7 @@
               <li><b>One signal for each calculation.</b> Press Add as signal again and the same signal takes the new values, also if you gave it another name. A main chart that already draws it shows the new values and keeps its time and its scales; it is fitted again only when nothing of the signal is left in the time it shows. If two calculations give results with the same name, the second signal is called "… (2)". A detail window already open on the signal keeps the values of before: open it again to see the new ones.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n2">
+          <article class="doc-sec" id="n7">
             <h2><span>3.2.1 · Corrected and improved</span></h2>
             <ul>
               <li><b>Stopping a recording on a busy PC.</b> The writing of the last rows no longer comes after the other work of the PC. If they still cannot be written within 30 seconds (a slow folder, a very busy PC), the log says that the file is not complete yet and, while PVR stays open and connected, says when it is. Until then do not open, copy or move the file. If PVR is closed or disconnected first, the rows kept on this PC go into the file the next time PVR starts there. If the log says that they could not be kept on this PC, do not close PVR, do not disconnect and do not switch the PC off until the file is complete: those rows would be lost.</li>
@@ -141,7 +204,7 @@
               <li><b>Licence.</b> General improvements to the handling of licences.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n3">
+          <article class="doc-sec" id="n8">
             <h2><span>3.2.0 · A new name</span></h2>
             <ul>
               <li><b>The product is now called PVR – Process Value Recorder</b>, and its server PVR SCADA Server. It is the same product, by the same author, with a new logo and a new site, www.processvaluerecorder.com.</li>
@@ -158,7 +221,7 @@
               <li><b>For who manages the PCs:</b> the services are now PVRWeb, PVRRecorder and PVRScada; the folders %LOCALAPPDATA%\Programs\PVR and PVRScada, %APPDATA%\PVR, %PROGRAMDATA%\PVR and PVRScada; the ports are the same (8085 and 8086). An icon pinned to the taskbar has to be pinned again.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n4">
+          <article class="doc-sec" id="n9">
             <h2><span>3.2.0 · Corrected</span></h2>
             <ul>
               <li><b>PVR SCADA Server, the pages never show an old value as good.</b> When the server cannot be reached any more, even with the cable pulled or its PC without power, every value becomes a dash within 15 seconds, in full screen too; where the page keeps the last value, it is faded. A lamp without a value is drawn empty, with a dashed edge: before, it looked off. A value that is no longer read (line switched off, tag deleted, server restarted while the PLC is off) leaves the screen by itself.</li>
@@ -169,7 +232,7 @@
               <li><b>Installing or removing the services works also with the Windows "Server" service off</b>, as on many plant PCs: before, the script could start itself again without end.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n5">
+          <article class="doc-sec" id="n10">
             <h2><span>3.1.2 · PVR SCADA Server</span></h2>
             <ul>
               <li><b>It opens without a sign-in.</b> https://server:8086/ to look, https://server:8086/editor to draw; there is no administrator to create.</li>
@@ -184,7 +247,7 @@
               <li>After the update, who used the SCADA over https signs in once more.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n6">
+          <article class="doc-sec" id="n11">
             <h2><span>3.1.2 · Process Value Recorder</span></h2>
             <ul>
               <li><b>Important: recordings without values after a network drop, corrected.</b> When the network to the PLC dropped, PVR connected again by itself and showed every value, but a recording started after that held no value for the channels read by name — and nothing said it. It concerns the versions from 2.1.13 to 3.1.0. A recording already running when the network dropped went on saving, unless a channel was renamed after the drop. The update is recommended to everyone who records.</li>
@@ -244,7 +307,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -252,6 +315,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -290,8 +355,8 @@
     </div>
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
-      <p><span>PVR 3.2.1 · What's new</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p><span>PVR 3.3.0 · What's new</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/'+location.search+location.hash)})();</script>
 <title>PVR – Process Value Recorder | Record and analyse S7 PLC signals</title>
-<meta name="description" content="PVR records and analyses the signals of S7-300, 400, 1200 and 1500 PLCs: the real read time of every sample, missing values never replaced with zero.">
+<meta name="description" content="PVR records and analyses the signals of S7 PLCs and of ABB, SINAMICS and other drives: the real read time of every sample, missing values never replaced.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/">
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
 <meta property="og:title" content="PVR – Process Value Recorder | Record and analyse S7 PLC signals">
-<meta property="og:description" content="PVR records and analyses the signals of S7-300, 400, 1200 and 1500 PLCs: the real read time of every sample, missing values never replaced with zero.">
+<meta property="og:description" content="PVR records and analyses the signals of S7 PLCs and of ABB, SINAMICS and other drives: the real read time of every sample, missing values never replaced.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -44,23 +44,23 @@
   "alternateName":["PVR","Process Value Recorder"],
   "applicationCategory":"EngineeringApplication",
   "operatingSystem":"Windows 10, Windows 11 (64-bit); Windows 7 SP1 (32/64-bit, separate setup)",
-  "softwareVersion":"3.2.1",
+  "softwareVersion":"3.3.0",
   "downloadUrl":"https://github.com/leo25122/pvr-site/releases/latest",
   "author":{"@type":"Person","name":"Leonardo Dogariu","email":"info@processvaluerecorder.com"},
   "url":"https://www.processvaluerecorder.com/",
   "image":"https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg",
-  "description":"Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs: acquisition over PUT/GET, OPC UA and S7comm-Plus, recording with the real read time of every sample, analysis with markers and statistics, an advanced analysis on the exact instants (36 views, 135 measurements, 68 calculations) and 175 functions for computed signals.",
+  "description":"Signal recorder and analyser for S7-300, 400, 1200 and 1500 PLCs and for electric drives (ABB, SINAMICS and others): acquisition over PUT/GET, OPC UA and S7comm-Plus, recording with the real read time of every sample, analysis with markers and statistics, an advanced analysis on the exact instants (36 views, 135 measurements, 68 calculations) and 175 functions for computed signals.",
   "offers":{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Free edition; PRO features enabled by a licence file, activated without internet"}
 }
 </script>
-<script>(function(){var m={"perche":"recording.html","prodotto":"recording.html#prodotto","interfaccia":"recording.html#interfaccia","velocita":"recording.html#velocita","registrazione":"recording.html#registrazione","web":"recording.html#web","analisi":"analysis.html","analisi-avanzata":"analysis.html#analisi-avanzata","calcolati":"analysis.html#calcolati","collegamento":"connection.html","limiti":"connection.html#limiti","fastcapture":"fastcapture.html","ring":"fastcapture.html","scada":"scada.html","edizioni":"editions.html","licenza":"licence.html","download":"download.html","contatti":"support.html","faq":"faq.html#faq","faq-sola-lettura":"faq.html#faq-sola-lettura","faq-free":"faq.html#faq-free","faq-scada":"faq.html#faq-scada","faq-internet":"faq.html#faq-internet"},h=location.hash.slice(1);if(m.hasOwnProperty(h))location.replace(m[h])})();</script>
+<script>(function(){var m={"perche":"recording.html","prodotto":"recording.html#prodotto","interfaccia":"recording.html#interfaccia","velocita":"recording.html#velocita","registrazione":"recording.html#registrazione","web":"network.html#web","another-pc":"network.html#another-pc","azionamenti":"drives.html","analisi":"analysis.html","analisi-avanzata":"analysis.html#analisi-avanzata","calcolati":"analysis.html#calcolati","collegamento":"connection.html","limiti":"connection.html#limiti","fastcapture":"fastcapture.html","ring":"fastcapture.html","scada":"scada.html","edizioni":"editions.html","licenza":"licence.html","download":"download.html","contatti":"support.html","faq":"faq.html#faq","faq-sola-lettura":"faq.html#faq-sola-lettura","faq-free":"faq.html#faq-free","faq-scada":"faq.html#faq-scada","faq-internet":"faq.html#faq-internet"},h=location.hash.slice(1);if(m.hasOwnProperty(h))location.replace(m[h])})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"PVR","alternateName":["PVR – Process Value Recorder","Process Value Recorder"],"url":"https://www.processvaluerecorder.com/"}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" class="here" aria-current="page"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./" class="here" aria-current="page"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Product</span></summary>
@@ -68,6 +68,8 @@
           <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
         </div>
       </details>
@@ -99,6 +101,8 @@
     <a href="recording.html">Recording</a>
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
@@ -124,14 +128,14 @@
         <h1>What was the PLC doing before the stop?</h1>
       </div>
       <div>
-        <p class="lead">PVR records the signals of S7-300, 400, 1200 and 1500 PLCs while the line is in production and saves every value with the time it was read. When the machine stops, you open the recording and measure what changed, and when.</p>
+        <p class="lead">PVR records the signals of S7 PLCs and drives while the line is in production and saves every value with the time it was read. When the machine stops, you open the recording and measure what changed, and when.</p>
         <div class="actions">
-          <!-- PVR 3.3.0 and later read the two setups in this page, as it is served: the full addresses stay here, never written by a script -->
-          <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1.exe"><span>Download for Windows</span></a>
+          <!-- PVR reads the two setups in this page, as it is served: the full addresses stay here, never written by a script -->
+          <a class="btn" href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0.exe"><span>Download for Windows</span></a>
           <a class="btn-line" href="quickstart.html"><span>Quick start</span></a>
         </div>
-        <p class="req"><span>PVR 3.2.1 for 64-bit Windows 10 and 11. Works without internet.</span><br>
-          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/PVR_Setup_v3.2.1_Windows7.exe"><span>Setup for Windows 7 SP1</span></a> · <a href="download.html"><span>How to install</span></a></p>
+        <p class="req"><span>PVR 3.3.0 for 64-bit Windows 10 and 11. Works without internet.</span><br>
+          <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0_Windows7.exe"><span>Setup for Windows 7 SP1</span></a> · <a href="download.html"><span>How to install</span></a></p>
       </div>
     </div>
     <div class="ruler" aria-hidden="true"></div>
@@ -149,10 +153,10 @@
 <section class="plate-sec home">
   <div class="wrap">
     <dl class="plate">
-      <div class="id"><img src="assets/img/pvr-mark-64.png" alt=""><div><b>PVR</b><span><span>version</span> 3.2.1</span></div></div>
+      <div class="id"><img src="assets/img/pvr-mark-64.png" alt=""><div><b>PVR</b><span><span>version</span> 3.3.0</span></div></div>
       <div><dt>CPU</dt><dd>S7-300, 400, 1200, 1500</dd></div>
       <div><dt>Connection</dt><dd>PUT/GET, OPC UA, S7comm-Plus</dd></div>
-      <div><dt>TIA projects</dt><dd>V16 to V21</dd></div>
+      <div><dt>Drives</dt><dd>ABB, SINAMICS<small>and others with Modbus/TCP</small></dd></div>
       <div><dt>Interval</dt><dd><span>from 1 ms</span><small>if the CPU can keep up</small></dd></div>
       <div><dt>Computed signals</dt><dd><span>175 functions</span></dd></div>
       <div><dt>System and licence</dt><dd>Windows 10 / 11<small>activation without internet</small></dd></div>
@@ -184,7 +188,7 @@
       <article>
         <div>
           <h3><a href="recording.html"><span>Recording</span></a></h3>
-          <p>Drag the channels into the list and press REC. With a trigger, PVR writes only around the event, with the seconds before and after it. If a value is not read, the file keeps a gap: it never becomes zero.</p>
+          <p>Drag the channels into the list and press REC. With a trigger, PVR writes only around the event, with the seconds before and after it. If a value is not read, the file keeps a gap: it never becomes zero. You can also follow and control the recording <a href="network.html">from a browser or from another PC</a>.</p>
         </div>
         <img src="assets/img/app-charts-wide.webp" width="1182" height="498" loading="lazy" decoding="async" alt="Live charts of several PLC signals on one time axis.">
       </article>
@@ -204,10 +208,17 @@
       </article>
       <article>
         <div>
+          <h3><a href="drives.html"><span>Electric drives</span></a></h3>
+          <p>Type the IP address of the drive: speed, current, torque and its other parameters become channels like those of the PLC. PVR recognises ABB and SINAMICS, reads other makers over Modbus/TCP and never writes to the drive.</p>
+        </div>
+        <img src="assets/img/drive-detail.webp" width="1264" height="681" loading="lazy" decoding="async" alt="Speed, current and torque of a motor during a working cycle, each with its own scale.">
+      </article>
+      <article>
+        <div>
           <h3><a href="connection.html"><span>Connection and limits</span></a></h3>
           <p>PUT/GET reads by address; OPC UA and S7comm-Plus read by name, including the optimised blocks of S7-1200 and 1500. PVR does not write to the PLC. This page also lists everything else it does not do.</p>
         </div>
-        <img src="assets/img/dialog-s7.webp" width="544" height="815" loading="lazy" decoding="async" alt="S7 connection settings: port, rack, slot, timeouts and connection tests.">
+        <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async" alt="S7 connection settings: port, rack, slot, timeouts and connection tests.">
       </article>
     </div>
   </div>
@@ -238,7 +249,7 @@
     <div class="split wide-r mid">
       <div>
         <h2>PVR SCADA Server</h2>
-        <p class="after-h">For the whole year's history, the alarms and the plant pages there is the server, in the same setup. It is a Windows service that reads S7 and OPC UA PLCs; operators use it from the browser, with nothing to install.</p>
+        <p class="after-h">For the whole year's history, the alarms and the plant pages there is the server, in the same setup. It is a Windows service that reads S7 and OPC UA PLCs and drives; operators use it from the browser, with nothing to install.</p>
         <p>It runs for 30 days with every function as an evaluation.</p>
         <p><a class="btn-2" href="scada.html"><span>See the server</span></a></p>
       </div>
@@ -277,7 +288,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Product</h4>
@@ -285,6 +296,8 @@
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
@@ -324,7 +337,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
     </div>
   </div>
 </footer>

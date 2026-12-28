@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!-- Written by tools/build_site.py from _src/drives.html: edit the source, not this page. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/drives.html'+location.search+location.hash)})();</script>
+<title>Read and record an ABB or SINAMICS drive | PVR</title>
+<meta name="description" content="PVR reads ABB, SINAMICS and other Modbus/TCP drives at their IP address, without going through the PLC: ranges, requirements and limits.">
+<link rel="canonical" href="https://www.processvaluerecorder.com/drives.html">
+<link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/drives.html">
+<link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/drives.html">
+<link rel="alternate" hreflang="x-default" href="https://www.processvaluerecorder.com/drives.html">
+<meta http-equiv="content-language" content="en">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PVR">
+<meta property="og:title" content="Read and record an ABB or SINAMICS drive | PVR">
+<meta property="og:description" content="PVR reads ABB, SINAMICS and other Modbus/TCP drives at their IP address, without going through the PLC: ranges, requirements and limits.">
+<meta property="og:url" content="https://www.processvaluerecorder.com/drives.html">
+<meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PVR – Process Value Recorder: the signals of an S7 PLC recorded and analysed">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="it_IT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#071f3c">
+<meta name="author" content="Leonardo Dogariu">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Electric drives","item":"https://www.processvaluerecorder.com/drives.html"}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
+    <nav>
+      <details class="drop here">
+        <summary><span>Product</span></summary>
+        <div>
+          <a href="recording.html"><b>Recording</b><span>Channels, triggers, read times</span></a>
+          <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
+          <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
+          <a href="drives.html" class="here" aria-current="page"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
+          <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
+          <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+        </div>
+      </details>
+      <a href="scada.html">SCADA Server</a>
+      <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+      <details class="drop">
+        <summary><span>Resources</span></summary>
+        <div>
+          <a href="quickstart.html"><b>Quick start</b></a>
+          <a href="datasheet.html"><b>PVR datasheet</b></a>
+          <a href="datasheet-scada.html"><b>Server datasheet</b></a>
+          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="whats-new.html"><b>What's new</b></a>
+        </div>
+      </details>
+      <a href="support.html">Support</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" aria-label="Language">
+        <a href="it/drives.html" hreflang="it" lang="it" data-lang="it">IT</a><span>/</span><a href="drives.html" hreflang="en" lang="en" data-lang="en" aria-current="true">EN</a>
+      </div>
+      <a class="btn btn-sm" href="download.html"><span>Download</span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false">Menu</button>
+    </div>
+  </div>
+  <div class="menu">
+    <p>Product</p>
+    <a href="recording.html">Recording</a>
+    <a href="analysis.html">Analysis</a>
+    <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html" class="here" aria-current="page">Electric drives</a>
+    <a href="network.html">Browser and other PCs</a>
+    <a href="connection.html">Connection and limits</a>
+    <a href="scada.html">SCADA Server</a>
+    <a href="editions.html">Editions</a>
+      <a href="licence.html">Licence</a>
+    <p>Resources</p>
+    <a href="quickstart.html">Quick start</a>
+    <a href="datasheet.html">PVR datasheet</a>
+    <a href="datasheet-scada.html">Server datasheet</a>
+    <a href="faq.html">Frequent questions</a>
+    <a href="whats-new.html">What's new</a>
+    <a href="support.html">Support</a>
+    <a href="download.html">Download</a>
+  </div>
+</header>
+
+<main>
+  <section class="doc-head">
+    <div class="wrap">
+      <p class="crumb"><a href="./">PVR</a> / <b>Electric drives</b></p>
+      <h1><span>Drives too, without going through the PLC</span> <span class="pro">PRO</span></h1>
+      <p class="lead">Type the IP address of the drive and PVR finds out by itself who answers. Its parameters become channels like those of a PLC: charts, trigger, formulas, recording, analysis.</p>
+      <ul class="onpage">
+        <li><a href="#serie"><span>Drives it reads</span></a></li>
+        <li><a href="#prima"><span>Before connecting</span></a></li>
+        <li><a href="#lettura"><span>How it reads</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+<section class="sec" id="azionamenti">
+  <div class="wrap">
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Recording a drive</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/drive-list.webp" width="1424" height="364" loading="lazy" decoding="async" data-zoom="assets/img/drive-list.webp" alt="Live window of PVR connected to an ABB ACS580 drive: list of the parameters, six channels with speed, current, torque, voltage, power and temperature, recording under way.">
+      </div>
+      <figcaption><span>An ABB ACS580 while it is recorded: at the top the drive that was recognised, on the left its 1268 parameters with their names, in the middle the channels. The drive in this picture is simulated.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec alt" id="serie">
+  <div class="wrap">
+    <header class="sec-h"><div><h2>Which drives it reads</h2></div></header>
+    <div class="ruled">
+      <div>
+        <h3>ABB: the range is recognised by itself</h3>
+        <p>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 and the earlier ranges: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR looks at which parameters the drive has and shows the list of its range: about 500 to 2000 parameters, with name, unit and meaning.</p>
+      </div>
+      <div>
+        <h3>Siemens SINAMICS</h3>
+        <p>G120, S120, S210, V90 PN, G220, DCM and others, on their own network port. PVR shows the parameters that drive has; of an S120, those of all its axes. Nothing has to be loaded into the drive. A G120 needs firmware 4.7 or later; on a G220 S7 access has to be switched on.</p>
+      </div>
+      <div>
+        <h3>Other makers</h3>
+        <p>With Modbus/TCP switched on in the drive: Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi and others. For twelve ranges, among them Danfoss VLT and VACON 100, the list has from 150 to 1800 parameters; for the others, the most used ones. For a drive PVR does not know, type the register numbers of its manual.</p>
+      </div>
+    </div>
+    <p style="margin-top:34px"><a href="datasheet.html#azionamenti"><span>Full list in the datasheet</span></a></p>
+  </div>
+</section>
+
+<section class="sec" id="prima">
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <h2>The first reading starts only after a yes</h2>
+        <p class="after-h">Some drives watch their network and stop when the messages stop, and for some of them a reading counts as a message too. PVR says so before it sends anything. Try it with the machine standing still, together with the person responsible for the plant.</p>
+        <p><a href="quickstart.html#drive"><span>Connecting to a drive, step by step</span></a></p>
+      </div>
+      <figure>
+        <div class="win flat" style="max-width:593px"><img src="assets/img/drive-question.webp" width="593" height="290" loading="lazy" decoding="async" data-zoom="assets/img/drive-question.webp" alt="The question PVR asks before the first connection to a drive: Connect and read, or Do not connect."></div>
+        <figcaption><span>The coloured button is the careful one: it sends nothing to the drive.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lettura">
+  <div class="wrap">
+    <header class="sec-h"><div><h2>How it reads, and what it does not do</h2></div></header>
+    <figure>
+      <div class="win">
+        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Speed, current and torque of a drive</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/drive-detail.webp" width="1264" height="681" loading="lazy" decoding="async" data-zoom="assets/img/drive-detail.webp" alt="Detail window with the speed, current and torque of a motor during a working cycle, each with its own scale.">
+      </div>
+      <figcaption><span>The same data in the detail window: start, load, braking. Every signal has its own scale; on the left minimum, maximum, mean and RMS value.</span></figcaption>
+    </figure>
+    <div style="height:48px"></div>
+    <ul class="checks indent cols">
+      <li><h3>It only reads</h3><p>The program has no function that writes to a drive: no parameter, no command, no speed.</p></li>
+      <li><h3>It asks first</h3><p>On some drives a reading counts as a message of the PLC. So the first question leaves only after a person has read the warning and said yes.</p></li>
+      <li><h3>It takes the scale from the drive</h3><p>The present ABB ranges give nearly every value twice, in 32 and in 16 bits. PVR compares them, and if the drive counts differently from the manual it corrects this by itself, from the first value.</p></li>
+      <li><h3>It recovers by itself</h3><p>Cable out, drive switched off and on, a parameter that does not answer: PVR picks up again by itself, and the file keeps a gap, never an old value.</p></li>
+      <li><h3>The drive report</h3><p>One click saves every parameter as it was that day in a table. After a replacement you know what to set again.</p></li>
+      <li><h3>A module on PROFINET does not answer PVR</h3><p>It takes Modbus/TCP, or the values are read through the PLC. PVR has not yet been tried on real drives of every range: the first values are compared with the panel.</p></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-cols">
+      <div>
+        <a class="brand" href="./"><img src="assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
+        <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="recording.html">Recording</a></li>
+          <li><a href="analysis.html">Analysis</a></li>
+          <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Electric drives</a></li>
+          <li><a href="network.html">Browser and other PCs</a></li>
+          <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="scada.html">PVR SCADA Server</a></li>
+          <li><a href="editions.html">Editions</a></li>
+          <li><a href="licence.html">Request a licence</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="quickstart.html">Quick start</a></li>
+          <li><a href="datasheet.html">PVR datasheet</a></li>
+          <li><a href="datasheet-scada.html">Server datasheet</a></li>
+          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="whats-new.html">What's new</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
+          <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a></li>
+          <li><span class="what">Information and licences</span><a href="mailto:info@processvaluerecorder.com">info@processvaluerecorder.com</a></li>
+          <li><a href="https://license.processvaluerecorder.com/">Licence portal</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Download</h4>
+        <ul>
+          <li><a href="download.html">Download and install</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site">GitHub</a></li>
+          <li><a href="https://github.com/leo25122/pvr-site/issues">Report an issue</a></li>
+          <li><a href="EULA.txt">PVR EULA</a></li>
+          <li><a href="EULA_SCADA.txt">Server EULA</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
+    <div class="legal">
+      <p>© <span data-year>2026</span> Leonardo Dogariu</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+    </div>
+  </div>
+</footer>
+
+<dialog class="lb" id="lightbox">
+  <button class="x" type="button"><span>Close</span></button>
+  <img alt="">
+  <p class="cap"></p>
+</dialog>
+
+<script src="assets/js/site.js?v=549384d6"></script>
+</body>
+</html>

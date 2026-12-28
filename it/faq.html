@@ -33,14 +33,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=78625ed4">
+<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.processvaluerecorder.com/it/faq.html"}]}</script>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.2.1</small></a>
+    <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="30" height="30" alt=""><span>PVR</span><small>3.3.0</small></a>
     <nav>
       <details class="drop">
         <summary><span>Prodotto</span></summary>
@@ -48,6 +48,8 @@
           <a href="recording.html"><b>Registrazione</b><span>Canali, trigger, tempi di lettura</span></a>
           <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
+          <a href="drives.html"><b>Drive elettrici</b><span>ABB, SINAMICS e altri</span></a>
+          <a href="network.html"><b>Browser e altri PC</b><span>La registrazione vista da un altro posto</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
         </div>
       </details>
@@ -79,6 +81,8 @@
     <a href="recording.html">Registrazione</a>
     <a href="analysis.html">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
+    <a href="drives.html">Drive elettrici</a>
+    <a href="network.html">Browser e altri PC</a>
     <a href="connection.html">Collegamento e limiti</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
@@ -178,7 +182,7 @@
       <details id="faq-internet">
         <summary><span>Serve internet?</span></summary>
         <div class="a">
-          <span>No, né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale senza inviare dati d'impianto. Non ci sono servizi cloud né accessi remoti dall'esterno della rete di impianto.</span>
+          <span>No, né per l'uso né per attivare la licenza. Se una connessione è disponibile, il programma verifica lo stato della licenza sul portale e chiede al sito se c'è una versione nuova, senza inviare dati d'impianto. Non ci sono servizi cloud né accessi remoti dall'esterno della rete di impianto.</span>
         </div>
       </details>
       <details>
@@ -209,6 +213,24 @@
                 <summary><span>Il programma scrive nel PLC? Cosa si può fare con la versione Free?</span></summary>
                 <div class="a"><span>Le risposte sulla <a href="#faq-sola-lettura">sola lettura</a> e sulle funzioni <a href="#faq-free">Free e PRO</a> sono nelle domande generali, qui sopra.</span></div>
               </details>
+              <details id="a-azionamenti">
+                <summary><span>Quali drive posso leggere, e che cosa serve nel drive?</span></summary>
+                <div class="a">
+                  <span>ABB, Siemens SINAMICS e gli altri con Modbus/TCP: l'elenco è nella <a href="datasheet.html#azionamenti">scheda tecnica</a>. Un ABB deve avere il modulo di rete su Modbus/TCP, oppure la porta seriale dietro un gateway Modbus. Su un SINAMICS basta la sua porta Ethernet. Il tipo di drive si può lasciare su Automatic: PVR lo riconosce.</span>
+                </div>
+              </details>
+              <details id="a-drive-sicuro">
+                <summary><span>Leggere un drive può fermare il motore?</span></summary>
+                <div class="a">
+                  <span>PVR non scrive niente nel drive. Alcuni drive però sorvegliano la rete e si fermano quando i messaggi cessano, e per alcuni anche una lettura vale come messaggio. Per questo PVR controlla come è impostato il drive, lo dice prima di cominciare e legge solo dopo un sì. La prova si fa a macchina ferma, con chi è responsabile dell'impianto.</span>
+                </div>
+              </details>
+              <details id="a-drive-profinet">
+                <summary><span>Il mio drive ABB è su PROFINET: PVR lo legge?</span></summary>
+                <div class="a">
+                  <span>Non direttamente: un modulo di rete parla una lingua sola per volta. Si possono leggere i valori attraverso il PLC, oppure, su un ACS880, aggiungere un secondo modulo su Modbus/TCP. Il modulo che il PLC usa per comandare il drive non va cambiato.</span>
+                </div>
+              </details>
               <details id="a-connessioni">
                 <summary><span>Quali collegamenti sono supportati e cosa va abilitato sulla CPU?</span></summary>
                 <div class="a">
@@ -231,9 +253,25 @@
                   </ul>
                 </div>
               </details>
+              <details id="a-aggiornare">
+                <summary><span>Come si aggiorna PVR?</span></summary>
+                <div class="a"><span>Una riga in fondo alla finestra di analisi dice quando c'è una versione nuova. Update scarica il setup, controlla che sia quello pubblicato, chiede di chiudere PVR e lo avvia; con Not now il setup resta nella cartella Download e, se nel frattempo PVR è stato chiuso, basta premere di nuovo Update: lo trova già scaricato. Da Settings → General → New versions si aggiunge un avviso all'apertura e si chiede subito. Senza internet si installa sopra il setup scaricato da un altro PC. Registrazioni, impostazioni e licenza restano.</span></div>
+              </details>
+              <details id="a-firewall">
+                <summary><span>Che cosa deve aprire il firewall dell'azienda?</span></summary>
+                <div class="a"><span>Niente, per lavorare: PVR funziona senza internet. Per gli aggiornamenti, lo stato della licenza e le segnalazioni basta la porta 443 in uscita verso www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com e *.githubusercontent.com (da questi ultimi arrivano i file del setup). Sulla rete dell'impianto: 102 verso le CPU S7 e i SINAMICS, 502 verso gli altri drive, 4840 per OPC UA, 8085 per la pagina web, 8087 per lavorare da un altro PC, 8086 per PVR SCADA Server.</span></div>
+              </details>
               <details id="a-dati">
                 <summary><span>Quali dati escono dal PC?</span></summary>
-                <div class="a"><span>I valori del PLC, i nomi dei segnali e i file di registrazione restano sul PC e non vengono caricati su servizi cloud. L'attivazione non richiede internet. Se una connessione è disponibile, il controllo dello stato della licenza invia solo il seriale della licenza e il codice macchina, nessun dato d'impianto. Per l'uso senza internet vedi anche la <a href="#faq-internet">risposta generale</a>.</span></div>
+                <div class="a"><span>I valori del PLC, i nomi dei segnali e i file di registrazione restano sul PC e non vengono caricati su servizi cloud. L'attivazione non richiede internet. Se una connessione è disponibile, il controllo dello stato della licenza invia solo il seriale della licenza e il codice macchina, nessun dato d'impianto. All'apertura e una volta al giorno PVR chiede al sito il numero dell'ultima versione, senza mandare niente. Una segnalazione parte solo se premi Send (<a href="#a-segnalazioni">che cosa contiene</a>); i <a href="#a-uso">dati sull'uso</a> solo se hai accettato. Per l'uso senza internet vedi anche la <a href="#faq-internet">risposta generale</a>.</span></div>
+              </details>
+              <details id="a-segnalazioni">
+                <summary><span>Che cosa contiene una segnalazione inviata dal programma?</span></summary>
+                <div class="a"><span>Che cosa è successo, le versioni di PVR e di Windows, FREE o PRO, ciò che scrivi e, se vuoi una risposta, la tua e-mail. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo internet da cui arriva si tiene 30 giorni, contro gli abusi.</span></div>
+              </details>
+              <details id="a-uso">
+                <summary><span>PVR invia dati su di me?</span></summary>
+                <div class="a"><span>Solo se accetti. Alla prima apertura con internet PVR chiede se può dirci una volta al giorno come sta andando: errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, il tuo nome o la tua azienda: i dati dell'impianto non escono dal PC. No e sì valgono uguale e il programma è lo stesso. Cambi idea quando vuoi in Settings, General: quello che è stato inviato viene cancellato, altrimenti dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC dell'azienda.</span></div>
               </details>
             </div>
           </article>
@@ -395,11 +433,11 @@
               </details>
               <details id="h-lgpl">
                 <summary><span>Dove si trovano i sorgenti della libreria LGPL?</span></summary>
-                <div class="a"><span>Il codice sorgente della libreria <code>TKH.S7Plus.Net</code> nella versione distribuita si trova nello <a href="https://github.com/leo25122/pvr-site/releases/download/v3.2.1/TKH.S7Plus.Net-0.6.1-source.zip">ZIP allegato alla release 3.2.1</a> (vale anche per la copia distribuita con PVR SCADA Server). Nell'installazione ci sono il testo della licenza LGPL-3.0 e gli altri avvisi.</span></div>
+                <div class="a"><span>Il codice sorgente della libreria <code>TKH.S7Plus.Net</code> nella versione distribuita si trova nello <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/TKH.S7Plus.Net-0.6.1-source.zip">ZIP allegato alla release 3.3.0</a> (vale anche per la copia distribuita con PVR SCADA Server). Nell'installazione ci sono il testo della licenza LGPL-3.0 e gli altri avvisi.</span></div>
               </details>
               <details id="h-marchi">
                 <summary><span>PVR è un prodotto Siemens?</span></summary>
-                <div class="a"><span>No. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG. Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi dei rispettivi titolari; sono citati solo per descrivere la compatibilità.</span></div>
+                <div class="a"><span>No. Process Value Recorder è un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG. Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi dei rispettivi titolari; sono citati solo per descrivere la compatibilità.</span></div>
               </details>
             </div>
           </article>
@@ -465,7 +503,7 @@
     <div class="foot-cols">
       <div>
         <a class="brand" href="./"><img src="../assets/img/pvr-mark-64.png" width="26" height="26" alt=""><span>PVR</span></a>
-        <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
+        <p>Registratore e analizzatore di segnali per PLC S7 e drive elettrici, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
         <h4>Prodotto</h4>
@@ -473,6 +511,8 @@
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
+          <li><a href="drives.html">Drive elettrici</a></li>
+          <li><a href="network.html">Browser e altri PC</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
@@ -512,7 +552,7 @@
     <p class="print-only">support@processvaluerecorder.com, info@processvaluerecorder.com, www.processvaluerecorder.com</p>
     <div class="legal">
       <p><span>PVR · FAQ</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
-      <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation. ABB e i nomi degli altri costruttori di azionamenti e dei loro prodotti sono marchi dei rispettivi titolari, citati solo per dire quali apparecchi si possono leggere: nessuna affiliazione, sponsorizzazione o approvazione.</p>
     </div>
   </div>
 </footer>
