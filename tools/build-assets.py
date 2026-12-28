@@ -31,7 +31,7 @@ C = lambda n: os.path.join(SHOTS, "PVRScada", n + ".png")
 #  out name              source          crop (l, t, r, b) or None     max width
 JOBS = [
     # -- the Live window, recording the simulated CPU (harness scenario SITE) --
-    ("app-workspace",       L("live_list"),        (0, 0, 1424, 781),      1516),
+    ("app-workspace",       L("live_list"),        (0, 0, 1108, 781),      1516),     # cut before the LOG panel
     ("app-toolbar",         L("live_list"),        (0, 0, 1424, 112),      1516),
     ("app-io",              L("live_list"),        (300, 112, 1113, 740),  1022),
     ("tip-folder",          L("live_list"),        (452, 40, 768, 68),     316),

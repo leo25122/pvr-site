@@ -331,7 +331,7 @@ def one_release(sources):
         old = sorted({v for x in re.findall(marks, text) for v in x if v} - {m.group(1)})
         if old: wrong.append(f'_src/{name}: {", ".join(old)}')
     if wrong: raise SystemExit(f'the release is {m.group(1)} (softwareVersion in _src/index.html), but these still have another one:\n  ' + '\n  '.join(wrong))
-    # PVR 3.3.0 and later look for a new version in the links of the home page, as it is served: both setups, with their full address
+    # PVR looks for a new version in the links of the home page, as it is served: both setups, with their full address
     want = {f'{SETUPS}v{m.group(1)}/PVR_Setup_v{m.group(1)}{w}.exe' for w in ('', '_Windows7')}
     for name in ('index.html', 'download.html'):
         there = set(re.findall(r'href="(https://[^"]+/PVR_Setup_v[^"]+\.exe)"', re.sub(r'<!--.*?-->|<script\b.*?</script>', '', sources[name], flags=re.S)))

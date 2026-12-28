@@ -103,6 +103,7 @@ html[lang="en"] [data-it] { display: none !important; }
 .hero h1 { color: #fff; margin-bottom: 22px; max-width: 13ch; }
 .hero .lead { color: #c9d5e3; font-size: 1.16rem; max-width: 46ch; }
 .hero .req { font-size: .95rem; color: #9fb2c8; }
+.hero .req a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .hero-shot { position: relative; margin-bottom: -150px; z-index: 2; }
 /* the time axis that closes the hero */
 .ruler {

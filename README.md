@@ -79,7 +79,7 @@ menu and foot in every page, also where a source still has its own (`whats-new.h
 version beside the logo is in `_src/_header.html`.
 
 **The links to the two setups stay in the home page, in both languages, written in the HTML with their full address.** PVR
-3.3.0 and later read `/` without running its scripts and look for `.../PVR_Setup_vX.Y.Z.exe` and
+reads `/` without running its scripts and looks for `.../PVR_Setup_vX.Y.Z.exe` and
 `.../PVR_Setup_vX.Y.Z_Windows7.exe` to know whether there is a new version. The names of the files never change form.
 
 A release changes `softwareVersion`, the version and the two links in `_src/index.html`, the version in `_src/_header.html`,
