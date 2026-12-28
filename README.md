@@ -86,6 +86,9 @@ A release changes `softwareVersion`, the version and the two links in `_src/inde
 and version, file names, sizes and links in `_src/download.html`. The build stops when a version, a link to a setup or the
 size of the setup was left behind in one of the sources, or when a link to a setup is missing in the home page.
 
+E-mail links are written `mailto:support@...` or `mailto:info@...`, with `#problem` or `#quote` for a particular message: the build adds the
+subject and the message begun, in the language of the page (`MAIL` in `tools/build_site.py`).
+
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.
 

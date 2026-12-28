@@ -30,6 +30,7 @@ EDIT THE SOURCES, NEVER THE PAGES: every page is written again at each build. A 
 """
 import datetime, hashlib, html, io, json, os, re, subprocess, sys
 from html.parser import HTMLParser
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, '_src')
@@ -58,6 +59,17 @@ MOVED = {'perche': 'recording.html', 'prodotto': 'recording.html#prodotto', 'int
          'ring': 'fastcapture.html', 'scada': 'scada.html', 'edizioni': 'editions.html', 'licenza': 'licence.html', 'download': 'download.html',
          'contatti': 'support.html', 'faq': 'faq.html#faq', 'faq-sola-lettura': 'faq.html#faq-sola-lettura', 'faq-free': 'faq.html#faq-free',
          'faq-scada': 'faq.html#faq-scada', 'faq-internet': 'faq.html#faq-internet'}
+# The e-mail links open a message already begun, in the language of the page: subject and what is useful to know. A source writes only
+# mailto:support@... or mailto:info@..., and may add which message it wants (#problem, #quote).
+MAIL = {
+    'support': {'it': ('PVR – Richiesta di assistenza', ['Buongiorno,', '', '', '', 'Versione di PVR: ', 'Modello della CPU: ', 'Testo del messaggio di errore: ']),
+                'en': ('PVR – Support request', ['Hello,', '', '', '', 'PVR version: ', 'CPU model: ', 'Text of the error message: '])},
+    'problem': {'it': ('PVR – Segnalazione di un problema', ['Che cosa stavo facendo: ', '', 'Che cosa è successo: ', '', 'Testo del messaggio di errore: ', 'Versione di PVR: ', 'Versione di Windows: ', 'Modello della CPU: ']),
+                'en': ('PVR – Problem report', ['What I was doing: ', '', 'What happened: ', '', 'Text of the error message: ', 'PVR version: ', 'Windows version: ', 'CPU model: '])},
+    'info': {'it': ('PVR – Richiesta di informazioni', ['Buongiorno,', '', '', '', 'Nome: ', 'Azienda: ']),
+             'en': ('PVR – Information request', ['Hello,', '', '', '', 'Name: ', 'Company: '])},
+    'quote': {'it': ('PVR – Richiesta di preventivo', ['Buongiorno,', '', '', '', 'Programma (PVR o PVR SCADA Server): ', 'Numero di PC o di server: ', 'Numero di tag, per il server: ', 'Nome: ', 'Azienda: ']),
+              'en': ('PVR – Quotation request', ['Hello,', '', '', '', 'Program (PVR or PVR SCADA Server): ', 'Number of PCs or servers: ', 'Number of tags, for the server: ', 'Name: ', 'Company: '])}}
 CARD_ALT = {'pvr': {'en': 'PVR – Process Value Recorder: the signals of an S7 PLC recorded and analysed',
                     'it': 'PVR – Process Value Recorder: i segnali di un PLC S7 registrati e analizzati'},
             'scada': {'en': 'PVR SCADA Server: plant pages, history and alarms in the browser',
@@ -148,7 +160,16 @@ def local(u, lang):
     return path + rest
 
 
+def mails(t, lang):
+    """The e-mail links with their subject and the message begun (MAIL)."""
+    def begun(m):
+        subject, lines = MAIL[m.group(2) or m.group(1)][lang]
+        return f'href="mailto:{m.group(1)}@processvaluerecorder.com?subject={quote(subject, safe="")}&amp;body={quote(chr(13) + chr(10), safe="").join(quote(x, safe="") for x in lines)}"'
+    return re.sub(r'href="mailto:(support|info)@processvaluerecorder\.com(?:#(\w+))?"', begun, t)
+
+
 def addresses(t, lang):
+    t = mails(t, lang)
     t = re.sub(r'(?<![\w-])(href|src|data-zoom|poster)="([^"]*)"', lambda m: f'{m.group(1)}="{local(m.group(2), lang)}"', t)
     return re.sub(r'(?<![\w-])srcset="([^"]*)"', lambda m: 'srcset="' + ', '.join(
         ' '.join([local(x.split()[0], lang)] + x.split()[1:]) for x in m.group(1).split(',') if x.strip()) + '"', t)
