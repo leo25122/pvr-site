@@ -25,7 +25,7 @@
 - [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.
 - [FAQ](https://www.processvaluerecorder.com/faq.html): Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.
 - [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.1, for the program and for the SCADA server, and what the versions before it had brought.
-- [Every function](https://www.processvaluerecorder.com/functions.html): 94 functions and 1,984 single controls of PVR: charts, analysis, live S7 recording, trigger, FastCapture and SCADA Server. Each one explained, with real pictures.
+- [Every function](https://www.processvaluerecorder.com/functions.html): 94 functions and 1,984 individual controls of PVR: charts, analysis, live S7 recording, trigger, FastCapture and SCADA Server. Each one explained, with real pictures.
 
 ## Pagine in italiano
 
