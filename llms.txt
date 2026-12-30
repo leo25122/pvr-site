@@ -15,7 +15,7 @@
 - [Analysis](https://www.processvaluerecorder.com/analysis.html): The analysis in PVR: markers, statistics and drawings on the chart, 36 advanced views on the exact instants and 175 functions for computed channels.
 - [FastCapture](https://www.processvaluerecorder.com/fastcapture.html): FastCapture stores in the PLC one sample of every signal at every scan, with the CPU time to 0.1 µs. For S7-1500 and S7-1200, loaded in RUN.
 - [Connection and limits](https://www.processvaluerecorder.com/connection.html): PUT/GET, OPC UA and S7comm-Plus: which S7 CPUs PVR reads, what must be enabled, where the signal names come from and what the program does not do.
-- [PVR SCADA Server](https://www.processvaluerecorder.com/scada.html): PVR SCADA Server reads S7 and OPC UA PLCs all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.
+- [PVR SCADA Server](https://www.processvaluerecorder.com/scada.html): PVR SCADA Server reads S7 and OPC UA PLCs all day, keeps a history that repairs itself, handles alarms and shows plant pages in any browser.
 - [Editions](https://www.processvaluerecorder.com/editions.html): What the Free version of PVR does and what PRO adds: the full table of features.
 - [Licence](https://www.processvaluerecorder.com/licence.html): How to request the licence of PVR and of PVR SCADA Server: Machine Code, request from the portal, licence file. Activation without internet.
 - [Download](https://www.processvaluerecorder.com/download.html): The PVR setup for 64-bit Windows 10 and 11, with Process Value Recorder and PVR SCADA Server, and the separate setup for Windows 7 SP1.
@@ -24,7 +24,8 @@
 - [Server datasheet](https://www.processvaluerecorder.com/datasheet-scada.html): PVR SCADA Server datasheet: S7 and OPC UA lines, tags, pages and editor, history, trends, alarms, writes to the PLC, users, security, requirements and limits.
 - [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC, signal names, choosing channels, checking the rate, recording and analysis.
 - [FAQ](https://www.processvaluerecorder.com/faq.html): Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.
-- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.1, for the program and for the server.
+- [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.2.1, for the program and for the SCADA server, and what the versions before it had brought.
+- [Every function](https://www.processvaluerecorder.com/functions.html): 94 functions and 1,984 single controls of PVR: charts, analysis, live S7 recording, trigger, FastCapture and SCADA Server. Each one explained, with real pictures.
 
 ## Pagine in italiano
 
@@ -33,16 +34,17 @@
 - [Analisi](https://www.processvaluerecorder.com/it/analysis.html): L'analisi di PVR: marker, statistiche e disegni sul grafico, 36 viste avanzate sugli istanti esatti e 175 funzioni per i canali calcolati.
 - [FastCapture](https://www.processvaluerecorder.com/it/fastcapture.html): FastCapture salva nel PLC un campione di ogni segnale a ogni scan, con il tempo della CPU a 0,1 µs. Per S7-1500 e S7-1200, con caricamento in RUN.
 - [Collegamento e limiti](https://www.processvaluerecorder.com/it/connection.html): PUT/GET, OPC UA e S7comm-Plus: quali CPU S7 legge PVR, cosa va abilitato, come arrivano i nomi dei segnali e che cosa il programma non fa.
-- [PVR SCADA Server](https://www.processvaluerecorder.com/it/scada.html): PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.
+- [PVR SCADA Server](https://www.processvaluerecorder.com/it/scada.html): PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che si ripara da solo e mostra allarmi e pagine di impianto in ogni browser.
 - [Edizioni](https://www.processvaluerecorder.com/it/editions.html): Cosa fa la versione Free di PVR e cosa aggiunge PRO: la tabella completa delle funzioni.
 - [Licenza](https://www.processvaluerecorder.com/it/licence.html): Come richiedere la licenza di PVR e di PVR SCADA Server: codice macchina, richiesta dal portale, file di licenza. Attivazione senza internet.
 - [Scarica](https://www.processvaluerecorder.com/it/download.html): Il setup di PVR per Windows 10 e 11 a 64 bit, con Process Value Recorder e PVR SCADA Server, e il setup separato per Windows 7 SP1.
 - [Supporto](https://www.processvaluerecorder.com/it/support.html): Apri un ticket o scrivi all'assistenza di PVR, in italiano o in inglese; indirizzi per informazioni, preventivi e licenze.
 - [Scheda tecnica](https://www.processvaluerecorder.com/it/datasheet.html): Scheda tecnica di PVR: connessioni, nomi simbolici, campionamento, registrazione, analisi, segnali calcolati, dashboard web, licenza, requisiti e limiti.
 - [Scheda tecnica del server](https://www.processvaluerecorder.com/it/datasheet-scada.html): Scheda tecnica di PVR SCADA Server: linee S7 e OPC UA, tag, pagine ed editor, storico, trend, allarmi, scritture nel PLC, utenti, sicurezza, requisiti e limiti.
-- [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dalla prima installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi.
+- [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dall'installazione al primo file registrato: collegamento al PLC S7, nomi dei segnali, scelta dei canali, verifica della velocità, registrazione e analisi.
 - [FAQ](https://www.processvaluerecorder.com/it/faq.html): Domande frequenti su licenza, requisiti, installazione, attivazione, uso e supporto di PVR.
-- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server.
+- [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.2.1, per il programma e per il server SCADA, e che cosa avevano portato le versioni prima.
+- [Tutte le funzioni](https://www.processvaluerecorder.com/it/functions.html): Le 94 funzioni e i 1.984 singoli comandi di PVR: grafici, analisi, registrazione dal vivo di PLC S7, trigger, FastCapture e SCADA Server. Ognuno spiegato, con figure vere.
 
 ## Downloads and support
 

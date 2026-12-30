@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261207a">
 </head>
 <body data-title-it="Registrare i segnali di un PLC S7 | PVR" data-title-en="Recording the signals of an S7 PLC | PVR"
@@ -37,6 +36,7 @@
 
 <section class="sec" id="perche">
   <div class="wrap">
+    <h2 class="vh" data-it>Perché gli strumenti di solito non bastano</h2><h2 class="vh" data-en>Why the usual tools are not enough</h2>
     <div class="rows indent">
       <div>
         <h3 data-it>Il trace della CPU</h3><h3 data-en>The CPU trace</h3>
@@ -64,8 +64,8 @@
         <h2 data-it>Ti colleghi, scegli i canali e registri</h2>
         <h2 data-en>Connect, choose the channels and record</h2>
       </div>
-      <p class="sec-lead" data-it>Non serve preparare un progetto né caricare blocchi nella CPU: si può registrare pochi minuti dopo l'installazione.</p>
-      <p class="sec-lead" data-en>There is no project to prepare and nothing to load into the CPU: you can record a few minutes after installing.</p>
+      <p class="sec-lead" data-it>Non serve preparare un progetto né caricare blocchi nella CPU: con la licenza PRO attiva si registra pochi minuti dopo l'installazione.</p>
+      <p class="sec-lead" data-en>There is no project to prepare and nothing to load into the CPU: with an active PRO licence you can record a few minutes after installing.</p>
     </header>
     <ol class="process">
       <li>
@@ -80,12 +80,12 @@
       <li>
         <div class="node">2</div>
         <h3 data-it>I segnali con i nomi di TIA</h3><h3 data-en>Signals with their TIA names</h3>
-        <p data-it>I blocchi si leggono dal progetto TIA, da una tabella dei tag o direttamente dalla CPU. I segnali si aggiungono trascinandoli nell'elenco.</p>
-        <p data-en>Blocks are read from the TIA project, from a tag table or directly from the CPU. You add signals by dragging them into the list.</p>
+        <p data-it>I nomi arrivano dal progetto TIA, dalle sorgenti dei blocchi, da una tabella dei tag o, sulle S7-1200 e 1500, direttamente dalla CPU. I segnali si aggiungono trascinandoli nell'elenco.</p>
+        <p data-en>Names come from the TIA project, from block sources, from a tag table or, on S7-1200 and 1500, directly from the CPU. You add signals by dragging them into the list.</p>
         <p data-it>Ogni segnale si può guardare come un altro tipo, come in TIA Portal: una WORD come INT o in esadecimale, un REAL nei suoi bit. Cambia solo la vista, non la registrazione.</p>
         <p data-en>Any signal can be viewed as another type, as in TIA Portal: a WORD as INT or in hexadecimal, a REAL as its bits. Only the view changes, not the recording.</p>
-        <figure class="thumb clip" data-zoom="assets/img/app-tree.webp">
-          <img src="assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async" alt="The data-block browser of PVR listing the PLC's data blocks read from the CPU." data-alt-it="Il browser dei blocchi dati di PVR con l'elenco dei blocchi dati del PLC letti dalla CPU.">
+        <figure class="thumb thumb-fit">
+          <img src="assets/img/app-tree.webp" width="300" height="326" loading="lazy" decoding="async" alt="The data-block browser of PVR listing the PLC's data blocks read from the CPU." data-alt-it="Il browser dei blocchi dati di PVR con l'elenco dei blocchi dati del PLC letti dalla CPU.">
         </figure>
       </li>
       <li>
@@ -93,12 +93,12 @@
         <h3 data-it>Registrazione</h3><h3 data-en>Recording</h3>
         <p data-it>Prima di aprire il file, il programma verifica che la CPU riesca a rispondere all'intervallo richiesto. Se non ci riesce, lo segnala e propone un intervallo più lungo.</p>
         <p data-en>Before opening the file, the program checks that the CPU can answer at the requested interval. If it cannot, it says so and suggests a longer interval.</p>
-        <p data-it>Oppure su un trigger: il programma tiene in memoria gli ultimi secondi e scrive solo intorno a un evento, con i secondi prima e dopo.</p>
-        <p data-en>Or on a trigger: the program keeps the last seconds in memory and writes only around an event, with the seconds before and after it.</p>
+        <p data-it>Si può anche registrare su trigger: il programma tiene in memoria gli ultimi secondi e scrive solo intorno a un evento, con i secondi prima e dopo.</p>
+        <p data-en>You can also record on a trigger: the program keeps the last seconds in memory and writes only around an event, with the seconds before and after it.</p>
         <p data-it>Un canale può anche essere una formula sugli altri: si calcola a ogni lettura e si registra con loro, anche se aggiunto a registrazione avviata.</p>
         <p data-en>A channel can also be a formula on the others: it is computed at every read and recorded with them, also when added during a recording.</p>
-        <figure class="thumb" data-zoom="assets/img/app-acquisition.webp">
-          <img src="assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async" alt="Acquisition panel: frequency, period, samples, duration, channels and interval." data-alt-it="Pannello Acquisition: frequenza, periodo, campioni, durata, canali e intervallo.">
+        <figure class="thumb thumb-fit">
+          <img src="assets/img/app-acquisition.webp" width="310" height="246" loading="lazy" decoding="async" alt="Acquisition panel: frequency, period, samples, duration, channels and interval." data-alt-it="Pannello Acquisition: frequenza, periodo, campioni, durata, canali e intervallo.">
         </figure>
       </li>
     </ol>
@@ -180,8 +180,8 @@
         <h2 data-it>Acquisizione separata dall'interfaccia</h2>
         <h2 data-en>Acquisition kept separate from the user interface</h2>
       </div>
-      <p class="sec-lead" data-it>Quando l'acquisizione gira nello stesso processo della finestra, basta scorrere un elenco o ridisegnare un grafico perché una lettura parta in ritardo. In PVR l'acquisizione gira in un processo separato ad alta priorità che non disegna nulla: legge il PLC e assegna a ogni campione l'istante in cui è arrivata la risposta. È lui a scrivere la registrazione: chiudendo la finestra, o anche l'applicazione, la registrazione continua; con il servizio registratore anche senza nessuno collegato a Windows, e riparte da sola se il processo viene terminato o il PC si riavvia.</p>
-      <p class="sec-lead" data-en>When acquisition runs in the same process as the window, scrolling a list or redrawing a chart is enough to delay a read. In PVR acquisition runs in a separate high-priority process that draws nothing: it reads the PLC and gives each sample the time at which the answer arrived. It also writes the recording: closing the window, or even the application, leaves the recording running; with the recorder service, even with nobody signed in to Windows, and it starts again by itself if the process is ended or the PC restarts.</p>
+      <p class="sec-lead" data-it>Quando l'acquisizione gira nello stesso processo della finestra, basta scorrere un elenco o ridisegnare un grafico perché una lettura parta in ritardo. In PVR l'acquisizione gira in un processo separato ad alta priorità che non disegna nulla: legge il PLC e assegna a ogni campione l'istante in cui è arrivata la risposta. È lui a scrivere la registrazione: chiudendo la finestra, o anche l'applicazione, la registrazione continua; con il servizio registratore anche senza nessuno collegato a Windows, e riparte da sola se il processo viene terminato o il PC si riavvia. Fa eccezione OPC UA: quelle registrazioni le scrive la finestra Live, che deve restare aperta.</p>
+      <p class="sec-lead" data-en>When acquisition runs in the same process as the window, scrolling a list or redrawing a chart is enough to delay a read. In PVR acquisition runs in a separate high-priority process that draws nothing: it reads the PLC and gives each sample the time at which the answer arrived. It also writes the recording: closing the window, or even the application, leaves the recording running; with the recorder service, even with nobody signed in to Windows, and it starts again by itself if the process is ended or the PC restarts. OPC UA is the exception: those recordings are written by the Live window, which must stay open.</p>
     </header>
     <div class="split indent">
       <div>
@@ -201,8 +201,8 @@
           <span data-en> The limit is the CPU: its response time depends on the model, the number of channels and the network traffic, so there is no single figure for every plant. The program measures the real period, shows it next to each channel and warns before recording if the requested interval cannot be reached.</span>
         </div>
         <figure>
-          <div class="win flat" style="max-width:480px">
-            <img src="assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="Status bar of PVR reading: 1 ms does not fit — use 10 ms." data-alt-it="La barra di stato di PVR avvisa che 1 ms non basta e propone 10 ms.">
+          <div class="win flat strip">
+            <img src="assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="Status bar of PVR reading: 1 ms does not fit — use 10 ms." data-alt-it="La barra di stato di PVR avvisa che l'intervallo di 1 ms non è raggiungibile e propone 10 ms.">
           </div>
           <figcaption><span data-it>Su una CPU reale: l'intervallo richiesto non era raggiungibile e il programma lo ha segnalato.</span><span data-en>On a real CPU: the requested interval could not be reached and the program reported it.</span></figcaption>
         </figure>
@@ -240,8 +240,8 @@
         </li>
         <li>
           <h3 data-it>Scrittura controllata</h3><h3 data-en>Monitored writing</h3>
-          <p data-it>La scrittura su disco è controllata per tutta la durata della registrazione e lo spazio su disco è gestito automaticamente. Se la scrittura si interrompe, il programma lo segnala subito.</p>
-          <p data-en>Writing to disk is monitored for the whole recording and disk space is managed automatically. If writing stops, the program reports it immediately.</p>
+          <p data-it>La scrittura su disco è controllata per tutta la durata della registrazione e lo spazio su disco è gestito automaticamente. Se la cartella di registrazione non è raggiungibile, la registrazione continua: le righe restano su questo PC ed entrano nel file quando la cartella torna. Il programma lo segnala subito.</p>
+          <p data-en>Writing to disk is monitored for the whole recording and disk space is managed automatically. If the recording folder cannot be reached, the recording goes on: the rows are kept on this PC and go into the file when the folder is back. The program reports it immediately.</p>
         </li>
       </ul>
       <div>
@@ -308,7 +308,7 @@
 
 <section class="sec alt" id="web">
   <div class="wrap">
-    <div class="narrow">
+    <div class="split wide-r mid">
       <div>
         <h2><span data-it>Valori e registrazione dal browser</span><span data-en>Values and recording from a browser</span><span class="pro">PRO</span></h2>
         <p style="color:var(--ink-2)" data-it>Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
@@ -320,11 +320,11 @@
           <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta vede i valori e può avviare la registrazione, e fermarla se non è protetta da password. Non va esposta a internet.</span>
           <span data-en> The page has no authentication: anyone who can reach the port sees the values and can start the recording, and stop it unless it is protected by a password. It must not be exposed to the internet.</span>
         </div>
-        <figure style="max-width:440px">
-          <div class="win flat"><img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="In-app hint for the web dashboard button." data-alt-it="Suggerimento del programma per il pulsante della dashboard web."></div>
-          <figcaption><span data-it>La pagina si apre dall'applicazione; il servizio si avvia con Windows.</span><span data-en>The page opens from the application; the service starts with Windows.</span></figcaption>
-        </figure>
       </div>
+      <figure>
+        <div class="win flat"><img src="assets/img/web-page.webp" width="1180" height="700" loading="lazy" decoding="async" data-zoom="assets/img/web-page.webp" alt="The web page of PVR: the live curve of every channel with its value, and the state of the recording." data-alt-it="La pagina web di PVR: la curva dal vivo di ogni canale con il suo valore, e lo stato della registrazione."></div>
+        <figcaption><span data-it>La pagina si apre dall'applicazione con il pulsante Web; il servizio si avvia con Windows.</span><span data-en>The page opens from the application with the Web button; the service starts with Windows.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>

@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVR SCADA Server | Pagine di impianto, storico e allarmi nel browser</title>
-<meta name="description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
+<title>PVR SCADA Server | Impianto, storico e allarmi nel browser</title>
+<meta name="description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che si ripara da solo e mostra allarmi e pagine di impianto in ogni browser.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/it/scada.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/scada.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/scada.html">
@@ -13,8 +13,8 @@
 <meta http-equiv="content-language" content="it">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="PVR SCADA Server | Pagine di impianto, storico e allarmi nel browser">
-<meta property="og:description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che non perde nulla, gestisce gli allarmi e mostra le pagine di impianto in qualsiasi browser.">
+<meta property="og:title" content="PVR SCADA Server | Impianto, storico e allarmi nel browser">
+<meta property="og:description" content="PVR SCADA Server legge i PLC S7 e OPC UA tutto il giorno, tiene uno storico che si ripara da solo e mostra allarmi e pagine di impianto in ogni browser.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/it/scada.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-scada-it.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -31,10 +31,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -66,6 +65,7 @@
           <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+          <a href="functions.html"><b>Tutte le funzioni</b><span>Una mappa da esplorare</span></a>
         </div>
       </details>
       <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
@@ -97,6 +97,7 @@
     <a href="analysis.html">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
     <a href="connection.html">Collegamento e limiti</a>
+    <a href="functions.html">Tutte le funzioni</a>
     <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
       <a href="licence.html">Licenza</a>
@@ -139,7 +140,7 @@
         <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR SCADA Server · Pagine</span><span class="c"><i></i><i></i><i></i></span></div>
         <div style="position:relative" data-zoom="../assets/img/scada-pages.webp">
           <img src="../assets/img/scada-pages.webp" width="1516" height="948" decoding="async"
-               alt="PVR SCADA Server nel browser: una pagina di impianto pubblicata con il simbolo di un motore, valori, un indicatore di pressione, una barra di temperatura, un trend, una tabella e l'elenco degli allarmi, viva con i valori del PLC.">
+               alt="PVR SCADA Server nel browser: una pagina di impianto pubblicata con il simbolo di un motore, valori, un indicatore di pressione, una barra di temperatura, un trend, una tabella e l'elenco degli allarmi, aggiornata dal vivo con i valori del PLC.">
           <button type="button" class="pin" data-pin="1" style="left:8%;top:22%" aria-label="1">1</button>
           <button type="button" class="pin" data-pin="2" style="left:9%;top:52%" aria-label="2">2</button>
           <button type="button" class="pin" data-pin="3" style="left:60%;top:20%" aria-label="3">3</button>
@@ -158,7 +159,7 @@
       <div><dt>PLC</dt><dd>S7-300 · 400 · 1200 · 1500<small>per nome, per indirizzo (PUT/GET) o OPC UA</small></dd></div>
       <div><dt>Tag</dt><dd><span>ciclo da 50 ms</span><small>a 1 ora, per tag; provato con 1 000 tag a 100 ms</small></dd></div>
       <div><dt>Browser</dt><dd><span>fino a 200 insieme</span><small>valori spinti in circa 0,25 s</small></dd></div>
-      <div><dt>Storico</dt><dd><span>ogni cambiamento</span><small>un anno, controllato, con seconda copia</small></dd></div>
+      <div><dt>Storico</dt><dd><span>ogni cambiamento</span><small>un anno, controllato, seconda copia facoltativa</small></dd></div>
       <div><dt>Pagine</dt><dd><span>17 tipi di oggetto</span><small>106 proprietà, livelli, versioni</small></dd></div>
       <div><dt>Sistema e licenza</dt><dd>Windows 10 / 11<small>servizio, HTTPS, licenza a numero di tag</small></dd></div>
     </dl>
@@ -236,7 +237,7 @@
       <li>
         <div class="node">3</div>
         <h3>Le pagine</h3>
-        <p>Nell'editor trascini valori, indicatori, serbatoi, lampade, simboli, pulsanti, trend e liste di allarmi; li colleghi ai tag; pubblichi. Chi non deve disegnare vede solo la versione pubblicata, viva con i valori del PLC.</p>
+        <p>Nell'editor trascini valori, indicatori, serbatoi, lampade, simboli, pulsanti, trend e liste di allarmi; li colleghi ai tag; pubblichi. Chi non deve disegnare vede solo la versione pubblicata, con i valori del PLC aggiornati dal vivo.</p>
         <figure class="thumb thumb-fit" data-zoom="../assets/img/scada-editor.webp">
           <img src="../assets/img/scada-editor.webp" width="1516" height="948" loading="lazy" decoding="async" alt="L'editor delle pagine di PVR SCADA Server con un indicatore selezionato e il suo pannello delle proprietà aperto.">
         </figure>
@@ -249,7 +250,7 @@
         <img src="../assets/img/scada-plant.webp" width="1516" height="531" loading="lazy" decoding="async" data-zoom="../assets/img/scada-plant.webp" alt="La vista Impianto di PVR SCADA Server: ogni linea con i suoi tag, i valori e le curve recenti su un'unica superficie che si può ingrandire.">
       </div>
       <figcaption>
-        <span>La vista Impianto esiste da sola, prima di qualunque pagina: tutte le linee e i tag su una superficie, con la rotella ci si avvicina fino alla curva recente di ogni tag.</span>
+        <span>La vista Impianto c'è già, anche senza aver disegnato nessuna pagina: tutte le linee e i tag su una superficie, con la rotella ci si avvicina fino alla curva recente di ogni tag.</span>
       </figcaption>
     </figure>
   </div>
@@ -281,7 +282,7 @@
       </div>
       <div>
         <dt>Versioni che non si perdono</dt>
-        <dd>Ogni salvataggio è una versione con ora e autore; un salvataggio su una versione vecchia è rifiutato, mai sovrascritto; qualunque versione si rimette come nuova bozza. Pubblica rende una versione quella che tutti vedono.</dd>
+        <dd>Ogni salvataggio è una versione con ora e autore; un salvataggio partito da una versione vecchia è rifiutato e non sovrascrive nulla; qualunque versione si rimette come nuova bozza. Pubblica rende una versione quella che tutti vedono.</dd>
       </div>
       <div>
         <dt>Libreria e copie</dt>
@@ -317,9 +318,9 @@
   <div class="wrap">
     <header class="sec-h">
       <div>
-        <h2>Uno storico in due copie, che si ripara da solo</h2>
+        <h2>Uno storico che si ripara da solo, in due copie se vuoi</h2>
       </div>
-      <p class="sec-lead">Ogni punto è scritto con un controllo, nella cartella principale e nella seconda copia insieme, e forzato su disco ogni secondo.</p>
+      <p class="sec-lead">Ogni punto è scritto con un controllo, nella cartella principale e, se la imposti, anche nella seconda copia, ed è forzato su disco ogni secondo.</p>
       <details class="more">
       <summary><span>Cosa succede se un disco non risponde</span></summary>
         <p>Se un disco non risponde l'altro continua; se non risponde nessuno i punti aspettano in memoria, fino a due milioni, e vengono scritti appena si può. Ogni ora diventa un segmento per tag con indice e riassunti: il trend di un anno di un tag esce in mezzo secondo.</p>
@@ -333,13 +334,13 @@
           <div><span>Memoria in 8 ore</span><b><span>+0,3</span><small>MB/h</small></b></div>
           <div><span>Anno simulato riletto</span><b><span>13,1 M</span><small>punti, uguali al bit</small></b></div>
         </div>
-        <p class="readout-note">Banco di prova dall'esterno, con la CPU simulata e browser che entrano ed escono: 8 ore con 1 000 tag a 100 ms, storico compattato e controllato durante la prova, linea sempre collegata. Un anno simulato: ogni punto riletto identico.</p>
+        <p class="readout-note">Prova al banco, dall'esterno, con una CPU simulata e browser che si collegano e si scollegano: 8 ore con 1 000 tag a 100 ms, storico compattato e controllato durante la prova, linea sempre collegata. Un anno simulato: ogni punto riletto identico.</p>
       </div>
       <div>
         <ul class="checks" style="color:#dbe4ee">
-          <li><h3 style="color:#fff">Ogni blocco ha il suo controllo</h3><p style="color:#b8c7d8">Un blocco rovinato è ricostruito dalla parità (uno ogni 16 blocchi) o dalla seconda copia; un file mancante è rimesso dall'altra copia; ogni giorno tutto lo storico viene riletto.</p></li>
-          <li><h3 style="color:#fff">Mai un valore sbagliato</h3><p style="color:#b8c7d8">Ciò che non si può riparare non viene mostrato come valore ed è scritto in chiaro nella pagina Salute. I lettori aprono un'istantanea: un trend non vede mai un pezzo a metà.</p></li>
-          <li><h3 style="color:#fff">Esportazioni aperte</h3><p style="color:#b8c7d8">CSV con ogni punto registrato (ora locale, UTC, tag, valore, qualità) e <strong>Export for PVR</strong>: una registrazione .drug che PVR apre con tutte le sue analisi, anche la versione Free.</p></li>
+          <li><h3 style="color:#fff">Ogni blocco ha il suo controllo</h3><p style="color:#b8c7d8">Un blocco rovinato è ricostruito dalla parità (un blocco di parità ogni 16) o dalla seconda copia; un file mancante è rimesso dall'altra copia; ogni giorno tutto lo storico viene riletto.</p></li>
+          <li><h3 style="color:#fff">Mai un valore sbagliato</h3><p style="color:#b8c7d8">Ciò che non si può riparare non viene mostrato come valore ed è scritto in chiaro nella pagina Salute. I lettori aprono un'istantanea: un trend non vede mai un pezzo scritto a metà.</p></li>
+          <li><h3 style="color:#fff">Esportazioni aperte</h3><p style="color:#b8c7d8">CSV con ogni punto registrato (ora locale, UTC, tag, valore, qualità) e <strong>Esporta per PVR</strong>: una registrazione .drug che PVR apre con tutte le sue analisi, anche la versione Free.</p></li>
           <li><h3 style="color:#fff">Conservazione e disco</h3><p style="color:#b8c7d8">Un anno di storico predefinito; sotto 2 GB liberi se ne vanno i giorni più vecchi, su entrambe le copie; la configurazione è controllata a ogni avvio e rimessa dall'ultima copia buona se rovinata.</p></li>
         </ul>
       </div>
@@ -347,7 +348,7 @@
     <figure class="fig">
       <div class="win">
         <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR SCADA Server · Trend</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="../assets/img/scada-trends.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="../assets/img/scada-trends.webp" alt="La vista Trend: tre tag negli ultimi dieci minuti con la lettura al cursore, «segui dal vivo», l'esportazione CSV ed Export for PVR.">
+        <img src="../assets/img/scada-trends.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="../assets/img/scada-trends.webp" alt="La vista Trend: tre tag negli ultimi dieci minuti con la lettura al cursore, «segui il live», l'esportazione CSV ed Esporta per PVR.">
       </div>
       <figcaption>
         <span>Trend: fino a otto tag, da 10 minuti a 7 giorni, cursore su ogni traccia, bit su corsie sottili; Esporta CSV scarica ogni punto, mai ridotto.</span>
@@ -376,11 +377,11 @@
         <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt>Dove si vedono</dt>
-            <dd>Il banner nella barra (quanti attivi, quanti da confermare, il colore della priorità più alta), la vista Allarmi con conferma singola o di tutti e un suono a scelta, l'oggetto lista allarmi nelle pagine, una pagina che si apre da sola su un bit di allarme.</dd>
+            <dd>Il banner nella barra (quanti attivi, quanti da confermare, il colore della priorità più alta), la vista Allarmi con la conferma di uno o di tutti e un suono facoltativo, l'oggetto lista allarmi nelle pagine, una pagina che si apre da sola su un bit di allarme.</dd>
           </div>
           <div>
             <dt>Storico degli episodi</dt>
-            <dd>Ogni episodio è una riga scritta dal server: inizio, fine, conferma con chi, quando e il commento, il valore all'inizio. Gli ultimi 200 000 episodi restano, con filtri ed esportazione CSV; ogni conferma è anche nell'audit.</dd>
+            <dd>Ogni episodio è una riga scritta dal server: inizio, fine, conferma (chi, quando, commento) e valore iniziale. Gli ultimi 200 000 episodi restano, con filtri ed esportazione CSV; ogni conferma è anche nell'audit.</dd>
           </div>
           <div>
             <dt>Avvisi fuori dalla sala</dt>
@@ -388,7 +389,7 @@
           </div>
           <div>
             <dt>Tag calcolati</dt>
-            <dd>Un tag può essere una formula sugli altri, con le 175 funzioni di PVR, calcolata dal server al ciclo del tag e scritta nello storico come ogni tag: un allarme può stare su una media, una differenza, un filtro. Una formula sbagliata è rifiutata con il motivo.</dd>
+            <dd>Un tag può essere una formula sugli altri tag della stessa linea, con le 175 funzioni di PVR, calcolata dal server al ciclo del tag e scritta nello storico come ogni tag: un allarme può stare su una media, una differenza, un filtro. Una formula sbagliata è rifiutata con il motivo.</dd>
           </div>
         </dl>
       </div>
@@ -403,7 +404,7 @@
       <div>
         <h2>Comandi al PLC solo dove il progettista li permette</h2>
       </div>
-      <p class="sec-lead">Di base nessun tag si scrive. Il progettista segna un tag come scrivibile, con un minimo e un massimo; lo usa solo chi può comandare: il PC del server, gli altri con la password dei comandi, oppure gli operatori dove ci sono gli utenti; il pulsante chiede conferma e il server controlla di nuovo i limiti.</p>
+      <p class="sec-lead">Di base nessun tag si scrive. Il progettista segna un tag come scrivibile, con un minimo e un massimo; lo usa solo chi può comandare: il PC del server, gli altri con la password dei comandi, oppure gli operatori dove ci sono gli utenti; il pulsante chiede conferma (il progettista può toglierla) e il server controlla di nuovo i limiti.</p>
       <details class="more">
       <summary><span>Come avviene la scrittura</span></summary>
         <p>La scrittura la fa il thread della linea, la CPU la conferma e il tag è riletto subito: la pagina mostra ciò che il PLC ha davvero.</p>
@@ -412,7 +413,7 @@
     <ul class="checks indent cols">
       <li><h3>Comandi a due passi</h3><p>Un tag può richiedere arma → conferma entro 20 secondi, dalla stessa persona o dallo stesso PC, con lo stesso valore, con il conto alla rovescia in finestra; una conferma tardiva o diversa è rifiutata e il PLC resta com'era.</p></li>
       <li><h3>Nessun comando per interposta persona</h3><p>Da un PC che non può comandare non si rende scrivibile un tag, non si sposta la linea a cui appartiene e non si pubblica una pagina che scrive: resta salvata come bozza.</p></li>
-      <li><h3>Un registro che non si cancella</h3><p>Ogni tentativo, accettato o rifiutato, va in un registro in sola aggiunta (vista Registro dell'editor) e nell'audit: chi, quando, quale tag, quale valore, l'esito.</p></li>
+      <li><h3>Un registro che non si cancella</h3><p>Ogni tentativo, accettato o rifiutato, va in un registro in sola aggiunta (vista Registro dell'editor): chi, quando, quale tag, quale valore, l'esito. Le scritture mandate al PLC sono anche nell'audit.</p></li>
       <li><h3>Ritirata se il PLC non risponde</h3><p>Una scrittura che il PLC non ha preso entro 4 secondi è ritirata e dichiarata tale, mai eseguita più tardi all'insaputa di chi l'ha chiesta.</p></li>
       <li><h3>Non è un sistema di sicurezza</h3><p>Il PLC, il suo programma di sicurezza e le protezioni dell'impianto restano i soli responsabili di macchine e persone; la EULA lo dice in chiaro.</p></li>
     </ul>
@@ -432,7 +433,7 @@
         <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt>Tre password, tutte facoltative</dt>
-            <dd>Una per guardare le pagine, una per modificarle, una per comandare il PLC dagli altri PC. Finché la terza è spenta il PLC si comanda solo dal PC del server. Un monitor di reparto ricorda la password finché non la cambi.</dd>
+            <dd>Una per guardare le pagine, una per modificarle, una per comandare il PLC dagli altri PC. Finché la terza è spenta il PLC si comanda, e gli allarmi si confermano, solo dal PC del server. Un monitor di reparto ricorda la password finché non la cambi.</dd>
           </div>
           <div>
             <dt>Password dimenticata</dt>
@@ -456,7 +457,7 @@
           </div>
           <div>
             <dt>HTTPS</dt>
-            <dd>Acceso dal primo avvio del servizio: il server crea un certificato per il PC (5 anni, rinnovato da solo un mese prima della fine) oppure usa il tuo .pfx. «Scarica il certificato» lo porta sui PC operatore, che smettono di avvisare. Si accettano solo richieste partite dalle pagine dello SCADA: un sito aperto nello stesso browser non può comandare l'impianto.</dd>
+            <dd>Acceso dal primo avvio del servizio: il server crea un certificato per il PC (5 anni, rinnovato da solo un mese prima della fine) oppure usa il tuo .pfx. Con «Scarica il certificato» lo porti sui PC operatore: installato come attendibile, gli avvisi spariscono. Si accettano solo richieste partite dalle pagine dello SCADA: un sito aperto nello stesso browser non può comandare l'impianto.</dd>
           </div>
         </dl>
     </details>
@@ -485,7 +486,7 @@
       <div>
         <h2>Nella lingua di chi lo usa, con l'aiuto dentro</h2>
       </div>
-      <p class="sec-lead">Nessun testo è scritto nel codice: ogni parola viene da un pacchetto di lingua. Il server esce in inglese e in italiano; la scelta resta nel browser e, dove ci sono gli utenti, segue l'utente su ogni PC.</p>
+      <p class="sec-lead">Nessun testo è scritto nel codice: ogni parola viene da un pacchetto di lingua. Il server è fornito in inglese e in italiano; la scelta resta nel browser e, dove ci sono gli utenti, segue l'utente su ogni PC.</p>
       <details class="more">
       <summary><span>Aggiungere una lingua</span></summary>
         <p>Un cliente aggiunge una lingua o corregge un testo con un file JSON nella cartella dei dati, letto senza riavvio e conservato dagli aggiornamenti. Descrizioni dei tag, etichette, testi degli allarmi e aiuto degli oggetti si scrivono in ogni lingua installata.</p>
@@ -497,14 +498,14 @@
           <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>Manuale</span><span class="c"><i></i><i></i><i></i></span></div>
           <img src="../assets/img/scada-manual.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="../assets/img/scada-manual.webp" alt="Il manuale utente servito dal server: capitoli, ricerca e il capitolo dell'editor aperto.">
         </div>
-        <figcaption><span>Il manuale è servito dal server (pulsante Manuale, Maiusc+F1): 14 capitoli in inglese e italiano, tre scritti dal programma stesso — ogni comando, ogni oggetto con le sue proprietà, azioni e regole — quindi sempre completi.</span></figcaption>
+        <figcaption><span>Il manuale è servito dal server (pulsante Manuale, Maiusc+F1): 15 capitoli in inglese e italiano, tre scritti dal programma stesso — ogni comando, ogni oggetto con le sue proprietà, azioni e regole — quindi sempre completi.</span></figcaption>
       </figure>
       <figure>
         <div class="win flat">
           <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>Pagina chiara</span><span class="c"><i></i><i></i><i></i></span></div>
           <img src="../assets/img/scada-pages-light.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="../assets/img/scada-pages-light.webp" alt="La stessa pagina di impianto con il tema chiaro delle pagine nel browser.">
         </div>
-        <figcaption><span>Tema chiaro o scuro per browser; con ? o F1 ogni comando, campo e scheda spiega cosa fa: 364 spiegazioni, controllate dalla prova automatica a ogni versione.</span></figcaption>
+        <figcaption><span>Tema chiaro o scuro per browser; con ? o F1 ogni comando, campo e scheda spiega cosa fa: 379 spiegazioni, controllate dalla prova automatica a ogni versione.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -517,7 +518,7 @@
       <div>
         <h2>Con PVR: lo storico diventa una registrazione da analizzare</h2>
       </div>
-      <p class="sec-lead">PVR campiona fino a ogni scan del PLC quando serve capire un guasto; il server tiene l'impianto sotto controllo tutto l'anno. Dalla vista Trend <strong>Export for PVR</strong> scrive i tag e il tempo scelti come registrazione .drug, con il codice di registrazione di PVR, e PVR la apre con marker, statistiche, formule e confronti. Nella pagina principale di PVR il pulsante <strong>SCADA</strong> apre le pagine del server.</p>
+      <p class="sec-lead">PVR campiona fino a ogni scan del PLC quando serve capire un guasto; il server tiene l'impianto sotto controllo tutto l'anno. Dalla vista Trend <strong>Esporta per PVR</strong> scrive i tag e il tempo scelti come registrazione .drug, con lo stesso codice con cui registra PVR, e PVR la apre con marker, statistiche, formule e confronti. Nella pagina principale di PVR il pulsante <strong>SCADA</strong> apre le pagine del server.</p>
     </header>
     <div class="tbl indent">
       <table>
@@ -546,9 +547,9 @@
     <ul class="checks minus indent cols">
       <li><h3>Non è un sistema di sicurezza</h3><p>Non è certificato per funzioni di sicurezza: il PLC, il suo programma di sicurezza e le protezioni dell'impianto restano i soli responsabili di macchine e persone.</p></li>
       <li><h3>Non legge ogni scan</h3><p>Il ciclo di un tag va da 50 ms a un'ora. Per vedere ogni scan o campionare a 1 ms c'è PVR con PVR FastCapture.</p></li>
-      <li><h3>Solo S7 e OPC UA</h3><p>Linee S7-1200/1500 per nome, anche nei blocchi ottimizzati, S7-300/400/1200/1500 per indirizzo (PUT/GET) e qualunque server OPC UA. Una variabile letta per nome per ora non si scrive: per i comandi serve il suo indirizzo, oppure OPC UA. Altre famiglie di PLC arriveranno con PVR.</p></li>
+      <li><h3>Solo S7 e OPC UA</h3><p>Linee S7-1200/1500 per nome, anche nei blocchi ottimizzati, S7-300/400/1200/1500 per indirizzo (PUT/GET) e qualunque server OPC UA. Una variabile letta per nome per ora non si scrive: per i comandi serve il suo indirizzo, oppure OPC UA. </p></li>
       <li><h3>Un server per cartella di dati</h3><p>Nessuna ridondanza fra due server: la protezione è la seconda copia dello storico su un altro disco e il riavvio automatico del servizio.</p></li>
-      <li><h3>Non è un database relazionale</h3><p>Lo storico ha un formato proprio, documentato, con riassunti per ora e per tag; si esporta in CSV e come registrazione PVR. Non espone SQL né report stampati.</p></li>
+      <li><h3>Non è un database relazionale</h3><p>Lo storico ha un formato proprio, documentato, con riassunti per ora e per tag; si esporta in CSV e come registrazione PVR. Non offre accesso SQL né report stampati.</p></li>
       <li><h3>Non va su internet</h3><p>È fatto per la rete di impianto, con HTTPS; dall'esterno si entra con una VPN. Nessun cloud, nessun accesso remoto del fornitore.</p></li>
       <li><h3>Senza UPS un'interruzione di corrente può costare l'ultimo secondo</h3><p>I punti sono forzati su disco ogni secondo; nulla d'altro si perde, e ciò che è su disco si ripara da solo.</p></li>
     </ul>
@@ -570,7 +571,7 @@
         <ol>
           <li>Nel server apri <em>Salute → Licenza</em> e copia il <em>codice macchina</em> (è lo stesso della finestra About di PVR sullo stesso PC).</li>
           <li>Invia la richiesta dal portale licenze con il codice, i tuoi dati e, nelle note, «PVR SCADA Server» e il numero di tag che ti serve. Ogni richiesta viene verificata personalmente.</li>
-          <li>Ricevuto il testo della licenza, dal PC del server lo si incolla in <em>Salute → Licenza → Enter a licence…</em>: vale subito, senza riavvio e senza internet.</li>
+          <li>Ricevuto il testo della licenza, dal PC del server lo si incolla in <em>Salute → Licenza → Inserisci una licenza…</em>: vale subito, senza riavvio e senza internet.</li>
         </ol>
         <p class="host">license.processvaluerecorder.com</p>
       </div>
@@ -593,7 +594,7 @@
       <div>
         <h2>Un setup per tutto</h2>
       </div>
-      <p class="sec-lead">PVR 3.2.1 è un solo prodotto e un solo file di installazione con i suoi due programmi, Process Value Recorder e PVR SCADA Server: nella pagina Opzioni scegli quali installare. Il server chiede se installare e avviare il servizio di Windows (diritti di amministratore). Ogni prodotto si disinstalla da solo da «App installate».</p>
+      <p class="sec-lead">PVR 3.2.1 è un solo prodotto e un solo file di installazione con i suoi due programmi, Process Value Recorder e PVR SCADA Server: nella pagina Opzioni scegli quali installare. Per il server il setup chiede se installare e avviare il servizio di Windows (diritti di amministratore). I due programmi si disinstallano separatamente da «App installate».</p>
     </header>
     <div class="split wide-l indent">
       <div>
@@ -652,19 +653,19 @@
       <details>
         <summary><span>Interferisce con il PLC in produzione?</span></summary>
         <div class="a">
-          <span>Legge in modo ciclico e raggruppa i tag dello stesso blocco dati in una richiesta; il ciclo di ogni tag lo scegli tu, da 50 ms in su. Scrive solo i tag che il progettista ha segnato scrivibili, entro i limiti, dopo una conferma. Una CPU muta è riconosciuta in pochi secondi: i valori perdono la qualità e la linea torna da sola quando la CPU risponde.</span>
+          <span>Legge in modo ciclico e raggruppa i tag dello stesso blocco dati in una richiesta; il ciclo di ogni tag lo scegli tu, da 50 ms in su. Scrive solo i tag che il progettista ha segnato scrivibili, entro i limiti; il pulsante chiede conferma, se il progettista non l'ha tolta. Una CPU muta è riconosciuta in pochi secondi: i valori perdono la qualità e la linea torna da sola quando la CPU risponde.</span>
         </div>
       </details>
       <details>
         <summary><span>Che succede se il PC server si spegne o il disco si rompe?</span></summary>
         <div class="a">
-          <span>Il servizio riparte con Windows e da solo dopo un arresto; lo storico riapre controllando ogni file, toglie l'ultimo record a metà e riprende. Con la seconda copia su un altro disco (Salute → Cambia…), un disco rotto non porta via nulla: ciò che manca viene ricostruito dall'altra copia. Senza UPS un'interruzione di corrente può costare l'ultimo secondo.</span>
+          <span>Il servizio riparte con Windows e da solo dopo un arresto; lo storico si riapre controllando ogni file, scarta l'ultimo record se è scritto a metà e riprende. Con la seconda copia su un altro disco (Salute → Cambia…), un disco rotto non porta via nulla: ciò che manca viene ricostruito dall'altra copia. Senza UPS un'interruzione di corrente può costare l'ultimo secondo.</span>
         </div>
       </details>
       <details>
         <summary><span>Posso aprire lo storico con PVR?</span></summary>
         <div class="a">
-          <span>Sì: dalla vista Trend, <em>Export for PVR</em> scrive i tag sul grafico e il tempo mostrato come registrazione .drug, su una griglia del ciclo più piccolo, senza inventare valori dove un tag non ne aveva. PVR la apre anche nella versione Free. Un'esportazione sopra i 50 milioni di valori è rifiutata con la griglia da chiedere.</span>
+          <span>Sì: dalla vista Trend, <em>Esporta per PVR</em> scrive i tag sul grafico e il tempo mostrato come registrazione .drug, su una griglia del ciclo più piccolo, senza inventare valori dove un tag non ne aveva. PVR la apre anche nella versione Free. Un'esportazione sopra i 50 milioni di valori è rifiutata, e il messaggio dice quale passo di tempo chiedere.</span>
         </div>
       </details>
       <details>
@@ -688,19 +689,20 @@
         <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Prodotto</h4>
+        <h2>Prodotto</h2>
         <ul>
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="functions.html">Tutte le funzioni</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
           <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Risorse</h4>
+        <h2>Risorse</h2>
         <ul>
           <li><a href="quickstart.html">Guida rapida</a></li>
           <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
@@ -710,7 +712,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h2>Contatti</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
           <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
@@ -721,7 +723,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
@@ -733,6 +735,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p class="none">Questo sito non usa cookie e non raccoglie statistiche sulle visite.</p>
     </div>
   </div>
 </footer>

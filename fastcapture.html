@@ -32,10 +32,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FastCapture","item":"https://www.processvaluerecorder.com/fastcapture.html"}]}</script>
 </head>
 <body>
@@ -51,6 +50,7 @@
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html" class="here" aria-current="page"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -62,7 +62,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -82,6 +82,7 @@
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html" class="here" aria-current="page">FastCapture</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -89,7 +90,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -100,8 +101,8 @@
   <section class="doc-head">
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>FastCapture</b></p>
-      <h1>PVR FastCapture: every scan, at the PLC's own time</h1>
-      <p class="lead">A network read arrives when the CPU finds the time to answer, tens of milliseconds apart: nobody sees what happens in between. FastCapture samples inside the PLC. A small block stores every signal each time it runs, with the CPU's own time to 0.1 µs.</p>
+      <h1>PVR FastCapture: every scan, with the PLC's own time</h1>
+      <p class="lead">Network reads arrive when the CPU finds the time to answer, often tens of milliseconds apart: nobody sees what happens in between. FastCapture samples inside the PLC. A small block stores every signal each time it runs, with the CPU's own time to 0.1 µs.</p>
     </div>
   </section>
 
@@ -111,10 +112,10 @@
 
     <h2>Where it makes the difference</h2>
     <ul class="checks indent cols" style="margin-top:22px">
-      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay is outside it.</p></li>
+      <li><h3>The command that came late</h3><p>A valve, a clamp, a cut that now and then happens late: with Cycle_us next to the command you see whether the PLC scan stretched at that moment or the delay comes from outside the PLC.</p></li>
       <li><h3>Cycle time, scan by scan</h3><p>Not only the minimum and maximum TIA shows online: every single scan, together with what the signals were doing at that moment.</p></li>
-      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long it lasted and when it stopped being called.</p></li>
-      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, at its value and its time.</p></li>
+      <li><h3>One step of a sequence</h3><p>Called inside the FC of one step: every execution of that FC, how long the step stayed active and when the FC stopped being called.</p></li>
+      <li><h3>Peaks between two reads</h3><p>A 4 ms pressure or torque peak slips past a network read every 50 ms. FastCapture has it, with its value and its time.</p></li>
       <li><h3>The cyclic OB that misses its period</h3><p>In a 2 ms OB, Cycle_us shows every overrun and the jitter while the rest of the program runs, without stopping anything.</p></li>
       <li><h3>Signals of the same scan</h3><p>Values stored in the same call are consistent with each other: comparing an encoder with a cam output, you compare what the PLC saw in that scan.</p></li>
     </ul>
@@ -142,7 +143,7 @@
         <details class="more">
       <summary><span>Signal names, Live windows and formulas</span></summary>
         <p style="color:var(--ink-2);margin-top:14px">The real names of the signals come from the program: right-click the <b>PVR FastCapture</b> node of the browser → <em>Take the signal names from TIA</em>. PVR reads in the project open in TIA Portal what was put on every slot — in the whole program, in one block or in an exported file — in SCL, LAD and FBD, and gives the channels that name. The last write the PLC executes wins, in the order of execution (the OBs network after network, every FC and FB at the place it is called); a slot written in more than one place is marked, with its call path.</p>
-        <p style="color:var(--ink-2);margin-top:14px">The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every slot (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
+        <p style="color:var(--ink-2);margin-top:14px">The Live detail windows hold <strong>every sample</strong> of a FastCapture channel at the PLC's own instant, like the recorded file, from the moment the channel is added — not from the moment the window opens — for as long as the chart memory allows (512 MB by default). A 0.75 ms step in the PLC is a point every 0.75 ms, however far you zoom in. The Chart view lanes show, for every screen interval (up to 50 a second), the <strong>lowest and the highest</strong> sample at their own instants: a pulse of a single sample is on the lane, as in the file, and every lane point is a sample the PLC took.</p>
         <p style="color:var(--ink-2);margin-top:14px">A <strong>formula</strong> on a FastCapture channel is computed at every step on screen too: its lane, its detail window and its value in the list follow the PLC's step, with the file's own rule (a formula with a network channel too, or a formula of a formula).</p>
     </details>
       </div>
@@ -278,29 +279,30 @@
         <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -311,7 +313,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -323,6 +325,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

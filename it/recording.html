@@ -31,10 +31,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Registrazione","item":"https://www.processvaluerecorder.com/it/recording.html"}]}</script>
 </head>
 <body>
@@ -50,6 +49,7 @@
           <a href="analysis.html"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+          <a href="functions.html"><b>Tutte le funzioni</b><span>Una mappa da esplorare</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -81,6 +81,7 @@
     <a href="analysis.html">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
     <a href="connection.html">Collegamento e limiti</a>
+    <a href="functions.html">Tutte le funzioni</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
       <a href="licence.html">Licenza</a>
@@ -113,6 +114,7 @@
 
 <section class="sec" id="perche">
   <div class="wrap">
+    <h2 class="vh">Perché gli strumenti di solito non bastano</h2>
     <div class="rows indent">
       <div>
         <h3>Il trace della CPU</h3>
@@ -136,7 +138,7 @@
       <div>
         <h2>Ti colleghi, scegli i canali e registri</h2>
       </div>
-      <p class="sec-lead">Non serve preparare un progetto né caricare blocchi nella CPU: si può registrare pochi minuti dopo l'installazione.</p>
+      <p class="sec-lead">Non serve preparare un progetto né caricare blocchi nella CPU: con la licenza PRO attiva si registra pochi minuti dopo l'installazione.</p>
     </header>
     <ol class="process">
       <li>
@@ -150,20 +152,20 @@
       <li>
         <div class="node">2</div>
         <h3>I segnali con i nomi di TIA</h3>
-        <p>I blocchi si leggono dal progetto TIA, da una tabella dei tag o direttamente dalla CPU. I segnali si aggiungono trascinandoli nell'elenco.</p>
+        <p>I nomi arrivano dal progetto TIA, dalle sorgenti dei blocchi, da una tabella dei tag o, sulle S7-1200 e 1500, direttamente dalla CPU. I segnali si aggiungono trascinandoli nell'elenco.</p>
         <p>Ogni segnale si può guardare come un altro tipo, come in TIA Portal: una WORD come INT o in esadecimale, un REAL nei suoi bit. Cambia solo la vista, non la registrazione.</p>
-        <figure class="thumb clip" data-zoom="../assets/img/app-tree.webp">
-          <img src="../assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async" alt="Il browser dei blocchi dati di PVR con l'elenco dei blocchi dati del PLC letti dalla CPU.">
+        <figure class="thumb thumb-fit">
+          <img src="../assets/img/app-tree.webp" width="300" height="326" loading="lazy" decoding="async" alt="Il browser dei blocchi dati di PVR con l'elenco dei blocchi dati del PLC letti dalla CPU.">
         </figure>
       </li>
       <li>
         <div class="node">3</div>
         <h3>Registrazione</h3>
         <p>Prima di aprire il file, il programma verifica che la CPU riesca a rispondere all'intervallo richiesto. Se non ci riesce, lo segnala e propone un intervallo più lungo.</p>
-        <p>Oppure su un trigger: il programma tiene in memoria gli ultimi secondi e scrive solo intorno a un evento, con i secondi prima e dopo.</p>
+        <p>Si può anche registrare su trigger: il programma tiene in memoria gli ultimi secondi e scrive solo intorno a un evento, con i secondi prima e dopo.</p>
         <p>Un canale può anche essere una formula sugli altri: si calcola a ogni lettura e si registra con loro, anche se aggiunto a registrazione avviata.</p>
-        <figure class="thumb" data-zoom="../assets/img/app-acquisition.webp">
-          <img src="../assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async" alt="Pannello Acquisition: frequenza, periodo, campioni, durata, canali e intervallo.">
+        <figure class="thumb thumb-fit">
+          <img src="../assets/img/app-acquisition.webp" width="310" height="246" loading="lazy" decoding="async" alt="Pannello Acquisition: frequenza, periodo, campioni, durata, canali e intervallo.">
         </figure>
       </li>
     </ol>
@@ -237,7 +239,7 @@
       <div>
         <h2>Acquisizione separata dall'interfaccia</h2>
       </div>
-      <p class="sec-lead">Quando l'acquisizione gira nello stesso processo della finestra, basta scorrere un elenco o ridisegnare un grafico perché una lettura parta in ritardo. In PVR l'acquisizione gira in un processo separato ad alta priorità che non disegna nulla: legge il PLC e assegna a ogni campione l'istante in cui è arrivata la risposta. È lui a scrivere la registrazione: chiudendo la finestra, o anche l'applicazione, la registrazione continua; con il servizio registratore anche senza nessuno collegato a Windows, e riparte da sola se il processo viene terminato o il PC si riavvia.</p>
+      <p class="sec-lead">Quando l'acquisizione gira nello stesso processo della finestra, basta scorrere un elenco o ridisegnare un grafico perché una lettura parta in ritardo. In PVR l'acquisizione gira in un processo separato ad alta priorità che non disegna nulla: legge il PLC e assegna a ogni campione l'istante in cui è arrivata la risposta. È lui a scrivere la registrazione: chiudendo la finestra, o anche l'applicazione, la registrazione continua; con il servizio registratore anche senza nessuno collegato a Windows, e riparte da sola se il processo viene terminato o il PC si riavvia. Fa eccezione OPC UA: quelle registrazioni le scrive la finestra Live, che deve restare aperta.</p>
     </header>
     <div class="split indent">
       <div>
@@ -255,8 +257,8 @@
           <span> Il limite resta la CPU: il tempo di risposta dipende dal modello, dal numero di canali e dal traffico di rete, quindi non esiste un valore valido per tutti gli impianti. Il programma misura il periodo reale, lo mostra accanto a ogni canale e avvisa prima di registrare se l'intervallo richiesto non è raggiungibile.</span>
         </div>
         <figure>
-          <div class="win flat" style="max-width:480px">
-            <img src="../assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="La barra di stato di PVR avvisa che 1 ms non basta e propone 10 ms.">
+          <div class="win flat strip">
+            <img src="../assets/img/app-rate-warning.webp" width="430" height="22" loading="lazy" decoding="async" alt="La barra di stato di PVR avvisa che l'intervallo di 1 ms non è raggiungibile e propone 10 ms.">
           </div>
           <figcaption><span>Su una CPU reale: l'intervallo richiesto non era raggiungibile e il programma lo ha segnalato.</span></figcaption>
         </figure>
@@ -289,7 +291,7 @@
         </li>
         <li>
           <h3>Scrittura controllata</h3>
-          <p>La scrittura su disco è controllata per tutta la durata della registrazione e lo spazio su disco è gestito automaticamente. Se la scrittura si interrompe, il programma lo segnala subito.</p>
+          <p>La scrittura su disco è controllata per tutta la durata della registrazione e lo spazio su disco è gestito automaticamente. Se la cartella di registrazione non è raggiungibile, la registrazione continua: le righe restano su questo PC ed entrano nel file quando la cartella torna. Il programma lo segnala subito.</p>
         </li>
       </ul>
       <div>
@@ -346,7 +348,7 @@
 
 <section class="sec alt" id="web">
   <div class="wrap">
-    <div class="narrow">
+    <div class="split wide-r mid">
       <div>
         <h2><span>Valori e registrazione dal browser</span><span class="pro">PRO</span></h2>
         <p style="color:var(--ink-2)">Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
@@ -355,11 +357,11 @@
           <b>Solo su una rete di impianto protetta.</b>
           <span> La pagina non ha autenticazione: chiunque raggiunga la porta vede i valori e può avviare la registrazione, e fermarla se non è protetta da password. Non va esposta a internet.</span>
         </div>
-        <figure style="max-width:440px">
-          <div class="win flat"><img src="../assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async" alt="Suggerimento del programma per il pulsante della dashboard web."></div>
-          <figcaption><span>La pagina si apre dall'applicazione; il servizio si avvia con Windows.</span></figcaption>
-        </figure>
       </div>
+      <figure>
+        <div class="win flat"><img src="../assets/img/web-page.webp" width="1180" height="700" loading="lazy" decoding="async" data-zoom="../assets/img/web-page.webp" alt="La pagina web di PVR: la curva dal vivo di ogni canale con il suo valore, e lo stato della registrazione."></div>
+        <figcaption><span>La pagina si apre dall'applicazione con il pulsante Web; il servizio si avvia con Windows.</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -374,19 +376,20 @@
         <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Prodotto</h4>
+        <h2>Prodotto</h2>
         <ul>
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="functions.html">Tutte le funzioni</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
           <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Risorse</h4>
+        <h2>Risorse</h2>
         <ul>
           <li><a href="quickstart.html">Guida rapida</a></li>
           <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
@@ -396,7 +399,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h2>Contatti</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
           <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
@@ -407,7 +410,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
@@ -419,6 +422,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p class="none">Questo sito non usa cookie e non raccoglie statistiche sulle visite.</p>
     </div>
   </div>
 </footer>

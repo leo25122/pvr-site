@@ -31,10 +31,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Analisi","item":"https://www.processvaluerecorder.com/it/analysis.html"}]}</script>
 </head>
 <body>
@@ -50,6 +49,7 @@
           <a href="analysis.html" class="here" aria-current="page"><b>Analisi</b><span>Marker, statistiche, formule</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>Un campione a ogni scan del PLC</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+          <a href="functions.html"><b>Tutte le funzioni</b><span>Una mappa da esplorare</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -81,6 +81,7 @@
     <a href="analysis.html" class="here" aria-current="page">Analisi</a>
     <a href="fastcapture.html">FastCapture</a>
     <a href="connection.html">Collegamento e limiti</a>
+    <a href="functions.html">Tutte le funzioni</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
       <a href="licence.html">Licenza</a>
@@ -111,25 +112,29 @@
 
 <section class="sec alt" id="analisi">
   <div class="wrap">
+    <h2 class="vh">Marker e statistiche</h2>
     <figure>
         <div class="win callouts">
-          <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR · Analisi</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR · Finestra di dettaglio</span><span class="c"><i></i><i></i><i></i></span></div>
           <div style="position:relative" data-zoom="../assets/img/analysis.webp">
-            <img src="../assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
-                 alt="Finestra di analisi di PVR: elenco dei segnali, statistiche globali, tre segnali su un solo asse del tempo e gli strumenti dei marker.">
-            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
-            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
-            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
-            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
+            <img src="../assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="La finestra di dettaglio di PVR: tre segnali su un solo asse del tempo, il riepilogo di ognuno, due marker e la tabella che li confronta.">
+            <button type="button" class="pin" data-pin="1" style="left:15.6%;top:14%" aria-label="1">1</button>
+            <button type="button" class="pin" data-pin="2" style="left:15.6%;top:35%" aria-label="2">2</button>
+            <button type="button" class="pin" data-pin="3" style="left:63%;top:27%" aria-label="3">3</button>
+            <button type="button" class="pin" data-pin="4" style="left:49.6%;top:6.6%" aria-label="4">4</button>
+            <button type="button" class="pin" data-pin="5" style="left:86%;top:83%" aria-label="5">5</button>
           </div>
         </div>
     </figure>
     <ol class="legend">
-      <li data-n="1"><b>1</b><span>Segnali del file, attivabili uno per uno.</span></li>
-      <li data-n="2"><b>2</b><span>Statistiche per segnale: minimo, massimo, media, RMS, numero di campioni e periodo.</span></li>
-      <li data-n="3"><b>3</b><span>Tre segnali sullo stesso asse dei tempi, un campione ogni 10 ms.</span></li>
-      <li data-n="4"><b>4</b><span>Marker verticali e orizzontali, zoom e copia del grafico.</span></li>
+      <li data-n="1"><b>1</b><span>I segnali, attivabili uno per uno.</span></li>
+      <li data-n="2"><b>2</b><span>Il riepilogo di ogni segnale: minimo, massimo, picco-picco, media, RMS, deviazione standard, numero di campioni e periodo.</span></li>
+      <li data-n="3"><b>3</b><span>Tre segnali sullo stesso asse dei tempi, ognuno con la sua scala, un campione ogni millisecondo.</span></li>
+      <li data-n="4"><b>4</b><span>Marker verticali e orizzontali, disegni, immagine e copia del grafico.</span></li>
+      <li data-n="5"><b>5</b><span>Fra due marker: il tempo, la frequenza e quanto è cambiato ogni segnale.</span></li>
     </ol>
+    <p class="cap-txt"><span>È la registrazione della prima pagina del sito. La finestra di dettaglio è una funzione PRO; i marker con la differenza di tempo ci sono anche nella finestra principale, con la versione Free.</span></p>
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3>Marker e misure</h3>
@@ -151,21 +156,18 @@
       </figure>
       <div>
         <h3><span>Disegnare sul grafico</span><span class="pro">PRO</span></h3>
-        <p>Il pulsante <em>Draw</em> apre linee, frecce, forme, curve, testi e un laser per indicare un punto mentre lo si spiega. Le linee si mettono da sole dritte o a 45°. Un disegno ancorato segue il segnale nel Live e resta sul suo istante; uno fermo resta dov'è sullo schermo.</p>
+        <p>Il pulsante <em>Draw</em> apre linee, frecce, forme, curve, testi e un laser per indicare un punto mentre lo si spiega. Le linee si agganciano da sole a 0°, 30°, 45°, 60° o 90°. Un disegno ancorato segue il segnale nel Live e resta sul suo istante; uno fermo resta dov'è sullo schermo.</p>
         <p>I disegni finiscono nell'immagine esportata, mai nella registrazione.</p>
       </div>
     </div>
-    <div class="pair" style="grid-template-columns:3fr 2fr">
+    <div class="pair" style="grid-template-columns:minmax(0,1fr) auto;gap:44px">
       <figure>
-        <div class="win flat"><img src="../assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-markers.webp" alt="Tabella dell'analisi con i marker: differenza di tempo, frequenza e differenze per segnale tra i marker."></div>
+        <div class="win flat"><img src="../assets/img/analysis-markers.webp" width="1100" height="697" loading="lazy" decoding="async" data-zoom="../assets/img/analysis-markers.webp" alt="Due marker, V1 sul comando e V2 sulla conferma della pinza; sotto, l'analisi dei marker: 329 ms, la frequenza e la variazione di ogni segnale."></div>
         <figcaption><span>ΔT, frequenza e differenze di ogni segnale fra due marker.</span></figcaption>
       </figure>
       <figure>
-        <div class="g2" style="gap:14px">
-          <div class="win flat" style="max-height:210px" data-zoom="../assets/img/analysis-stats.webp"><img src="../assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Statistiche globali per segnale: minimo, massimo, picco-picco, media, RMS, deviazione standard, numero di campioni e passo di campionamento."></div>
-          <div class="win flat" style="max-height:210px" data-zoom="../assets/img/analysis-summary.webp"><img src="../assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Riepilogo per segnale con minimo, massimo, picco-picco, media, RMS, numero di campioni e passo di campionamento."></div>
-        </div>
-        <figcaption><span>Statistiche generali e riepilogo per segnale, con numero di campioni e periodo di campionamento.</span></figcaption>
+        <div class="win flat" style="width:264px"><img src="../assets/img/analysis-summary.webp" width="262" height="590" loading="lazy" decoding="async" alt="Il riepilogo di tre segnali e i dati del file: inizio, fine, durata, numero di campioni."></div>
+        <figcaption style="max-width:264px"><span>Il riepilogo per segnale, con numero di campioni e periodo reale.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -189,7 +191,7 @@
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3>36 viste</h3>
-        <p>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni, il cursore e i marker delle altre finestre, e si esporta come immagine o come dati CSV.</p>
+        <p>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni, lo stesso cursore e gli stessi marker delle finestre di dettaglio, e si esporta come immagine o come dati CSV.</p>
       </div>
       <div>
         <h3>135 misure e 68 calcoli</h3>
@@ -259,19 +261,20 @@
         <p>Registratore e analizzatore di segnali per PLC S7, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Prodotto</h4>
+        <h2>Prodotto</h2>
         <ul>
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="functions.html">Tutte le funzioni</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
           <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Risorse</h4>
+        <h2>Risorse</h2>
         <ul>
           <li><a href="quickstart.html">Guida rapida</a></li>
           <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
@@ -281,7 +284,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h2>Contatti</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
           <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
@@ -292,7 +295,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
@@ -304,6 +307,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation.</p>
+      <p class="none">Questo sito non usa cookie e non raccoglie statistiche sulle visite.</p>
     </div>
   </div>
 </footer>

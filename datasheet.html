@@ -31,10 +31,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Datasheet","item":"https://www.processvaluerecorder.com/datasheet.html"}]}</script>
 </head>
 <body>
@@ -50,6 +49,7 @@
           <a href="analysis.html"><b>Analysis</b><span>Markers, statistics, formulas</span></a>
           <a href="fastcapture.html"><b>FastCapture</b><span>One sample at every PLC scan</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -61,7 +61,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html" class="here" aria-current="page"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -81,6 +81,7 @@
     <a href="analysis.html">Analysis</a>
     <a href="fastcapture.html">FastCapture</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -88,7 +89,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html" class="here" aria-current="page">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -119,7 +120,7 @@
     <div class="doc">
 
       <aside class="toc" data-spy>
-        <h4>Contents</h4>
+        <h2>Contents</h2>
         <ol>
           <li><a href="#panoramica">Overview</a></li>
           <li><a href="#connessioni">Supported connections</a></li>
@@ -174,7 +175,7 @@
             </table>
           </div>
           <table class="spec">
-            <tr><td>Transport</td><td>ISO-on-TCP<span>, port 102 (configurable)</span></td></tr>
+            <tr><td>Transport</td><td><span>PUT/GET and S7comm-Plus: ISO-on-TCP, port 102 (configurable for PUT/GET) · OPC UA: port 4840 (configurable)</span></td></tr>
             <tr>
               <td>Parameters</td>
               <td>rack, slot (with &ldquo;auto&rdquo; the CPU is recognised by itself: S7-300/400 or S7-1200/1500, from its order number), port, connect and operation timeouts, number of attempts</td>
@@ -215,9 +216,9 @@
               </thead>
               <tbody>
                 <tr><td>TIA project</td><td class="mono">.ap16 … .ap21</td><td>block names and numbers, structure and offsets declared in the project</td></tr>
-                <tr><td>Block sources</td><td class="mono">.db .scl .udt</td><td>DB variables, with nested structures, UDTs and multi-dimensional arrays</td></tr>
+                <tr><td>Block sources</td><td class="mono">.db .scl .udt .awl</td><td>DB variables, with nested structures, UDTs and multi-dimensional arrays</td></tr>
                 <tr><td>Tag tables</td><td class="mono">.xlsx .csv .asc .sdf .seq .dif</td><td>name, type and comment of memory bits, inputs and outputs; several files merged into one table, also from a .zip archive</td></tr>
-                <tr><td>From the CPU</td><td>—</td><td>symbol table on S7-300/400; data-block list and structure on S7-1200/1500 via OPC UA or S7comm-Plus, without the project</td></tr>
+                <tr><td>From the CPU</td><td>—</td><td>data-block list and structure on S7-1200/1500 via OPC UA or S7comm-Plus, without the project. An S7-300/400 does not hold the names: they are taken from the STEP 7 project (.zip archive)</td></tr>
               </tbody>
             </table>
           </div>
@@ -251,7 +252,7 @@
             </tr>
             <tr>
               <td>Recording independent of the window</td>
-              <td>the recording is written by the acquisition process: closing the Live window, or the application closing or being killed, leaves it running with its files whole; the Live button and the application's start find it again</td>
+              <td>the recording is written by the acquisition process: closing the Live window, or the application closing or being killed, leaves it running with its files whole; you find it again with the Live button or when the application next starts</td>
             </tr>
             <tr>
               <td>Several recordings</td>
@@ -274,7 +275,7 @@
           <table class="spec">
             <tr>
               <td>Selectable intervals</td>
-              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 · 100 · 200 · 500 · 1000 ms <span>(2000 and 5000 ms when suggested by the preliminary check)</span></td>
+              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 · 100 · 200 · 500 · 1000 ms</td>
             </tr>
             <tr>
               <td>Effective interval</td>
@@ -290,7 +291,7 @@
             </tr>
             <tr>
               <td>Sampling inside the PLC</td>
-              <td>optional, with blocks generated by the program and imported into TIA; the PLC samples at the rate of its own OB and the data is read in batches</td>
+              <td>optional, with blocks generated by the program and imported into TIA; the PLC samples at every run of the block (cyclic OB, OB1 or FC) and the data is read in batches</td>
             </tr>
           </table>
           <div class="note" style="margin-top:18px">
@@ -298,8 +299,8 @@
             <span> It depends on the CPU model, the number and type of channels and the network load. The program measures it on site and, if the requested interval cannot be reached, reports it before the recording starts and suggests a compatible value.</span>
           </div>
 
-          <figure class="shot" style="margin:18px 0" data-zoom="assets/img/app-live-values.webp">
-            <img src="assets/img/app-live-values.webp" width="1184" height="988" loading="lazy" decoding="async"
+          <figure class="shot" style="margin:18px 0" data-zoom="assets/img/app-io.webp">
+            <img src="assets/img/app-io.webp" width="813" height="628" loading="lazy" decoding="async"
                  alt="Channel table showing, for every channel, the measured period and rate next to the live value.">
           </figure>
           <figcaption style="margin:-8px 0 22px">
@@ -334,7 +335,7 @@
             <tr><td>Organisation</td>
               <td>one folder per day; files split by size, configurable; folder offered at first PVR\Traces in Documents, whatever the language of Windows</td></tr>
             <tr><td>Time stamping</td>
-              <td>per sample, referring to the time of the controller's answer</td></tr>
+              <td>per sample, referring to the time of the controller's answer; with PVR FastCapture, to the PLC's time</td></tr>
             <tr><td>Unavailable values</td>
               <td>recorded as a missing value, not as zero</td></tr>
             <tr><td>Supervision</td>
@@ -344,7 +345,7 @@
             <tr><td>Recording protection</td>
               <td>optional password to stop a recording (STOP, disconnect, closing the window, Stop on the dashboard, signing out of Windows); off until one is set; if forgotten, it can be removed only while nothing records; no internet needed</td></tr>
             <tr><td>Sleep and the Windows session</td>
-              <td>while recording the PC does not go to sleep on its own; locking the screen or switching user does not stop it; after a sleep chosen by hand the reading resumes by itself and the time elapsed stays a gap in the file; with the recorder service (a setup option, administrator rights) the recording also goes on after signing out of Windows, and the files are closed whole at shutdown; after a restart of the PC the recordings that were running start again by themselves, with nobody signed in; the recorder process is not its user's to end and, if an administrator ends it, it starts again within seconds in new files, with the time and the length of the interruption written in the log and in a text file in the folder</td></tr>
+              <td>while recording the PC does not go to sleep on its own; locking the screen or switching user does not stop it; after a sleep chosen by hand the reading resumes by itself and the time elapsed stays a gap in the file; with the recorder service (a setup option, administrator rights) the recording also goes on after signing out of Windows, and the files are closed whole at shutdown; after a restart of the PC the recordings that were running start again by themselves, with nobody signed in; its user cannot end the recorder process and, if an administrator ends it, it starts again within seconds in new files, with the time and the length of the interruption written in the log and in a text file in the folder</td></tr>
             <tr><td>Formats read</td>
               <td class="mono">.drug · .drug.gz · .csv · .txt</td></tr>
           </table>
@@ -376,7 +377,7 @@
             <tr><td>Undo</td>
               <td>Ctrl+Z undoes the last action on the charts and in the detail windows (zoom, move, marker, signals, colours), one step at a time</td></tr>
             <tr><td>Display as</td>
-              <td>any signal, live or recorded, can be shown as another PLC type, as the display formats of TIA Portal: the same bits (a WORD as INT, a REAL as DWORD), the value converted, hexadecimal, binary, BCD, high or low word. Only the view changes: the reading, the file, the formulas and the exports keep the recorded type</td></tr>
+              <td>any signal, live or recorded, can be shown as another PLC type, like the display formats in TIA Portal: the same bits (a WORD as INT, a REAL as DWORD), the value converted, hexadecimal, binary, BCD, high or low word. Only the view changes: the reading, the file, the formulas and the exports keep the recorded type</td></tr>
             <tr><td>Statistics</td>
               <td>over the selected span and over the whole signal</td></tr>
             <tr><td>Windows</td>
@@ -386,7 +387,7 @@
             <tr><td>Status columns</td>
               <td>effective period and rate of each channel, quality of the current value</td></tr>
             <tr><td>Advanced analysis (PRO)</td>
-              <td><em>Tools → Advanced analysis…</em> on the open files and the <em>Advanced analysis</em> button in the Live window: views, measurements and calculations on the exact instant of every sample (100 ns units), never on the pixels of the chart</td></tr>
+              <td><em>Tools → Advanced analysis…</em> and the <em>Advanced analysis</em> button in the main window, in the Live window and in every detail window (from there with its signals already ticked): views, measurements and calculations on the exact instant of every sample (100 ns units), never on the pixels of the chart</td></tr>
             <tr><td>Views</td>
               <td>36. Time: motion profile, filter response, the signal before and after the filter. Frequency: amplitude spectrum, power spectral density (Welch), spectrogram, harmonics with THD, envelope spectrum, cepstrum, Lomb-Scargle on the true instants, spectral zoom. Statistics: histogram, cumulative distribution, normal probability plot, box plot, control chart, sampling quality, data table, statistics. Two signals: XY with the loop area, cross-correlation and delay, Bode with the coherence, Nyquist, correlation matrix, comparison with a reference. Step response and phase portrait. Digital and cycles: cycles, cycle density, timing, state line, state Pareto, raster, durations histogram, frequency over time, edge table</td></tr>
             <tr><td>Cursor and markers in the views</td>
@@ -394,7 +395,7 @@
             <tr><td>Measurements</td>
               <td>135, in the channel's unit: motion, spectral (THD, THD+N, SNR, SINAD, SFDR, ENOB), amplitude, statistics, integrals, quality, sampling, two signals (delay, phase, coherence), step response (rise, overshoot, settling, time constant, dead time), timing, pulses, stability, digital. A click on a measurement shows on the chart where it was taken</td></tr>
             <tr><td>Calculations</td>
-              <td>68 new signals: time base, derivatives and integrals, 16 filters, motion and process, spectral, statistics, two signals, step response, events. They are analysed like the other signals and, on a recording, can be added to the signal list of the main window</td></tr>
+              <td>68, each giving new signals: time base, derivatives and integrals, 16 filters, motion and process, spectral, statistics, two signals, step response, events. They are analysed like the other signals and, on a recording, can be added to the signal list of the main window</td></tr>
             <tr><td>Interval analysed</td>
               <td>the whole recording, what the chart shows, the span between markers A and B, or the last seconds (Live)</td></tr>
             <tr><td>Unevenly spaced samples</td>
@@ -405,8 +406,8 @@
               <td>every view as <span class="mono">.png</span>, its data as <span class="mono">.csv</span>, the measurement table as <span class="mono">.csv</span>; the decimal point is the same on every PC</td></tr>
           </table>
           <figure class="shot" style="margin-top:18px" data-zoom="assets/img/analysis.webp">
-            <img src="assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
-                 alt="Analysis window with statistics, markers and per-signal summary.">
+            <img src="assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="The detail window with three signals on one time axis, their statistics and the table that compares two markers.">
           </figure>
         </article>
 
@@ -459,13 +460,13 @@
           </table>
           <div class="note" style="margin-top:18px">
             <b>Security.</b>
-            <span> The page has no authentication: anyone who reaches the port can see the values and start the recording; stopping a protected recording needs its password, which does not travel over the network. Use it on a protected plant network and do not expose it to the internet.</span>
+            <span> The page has no authentication: anyone who reaches the port can see the values, start the recording and, if it is not protected, stop it; stopping a protected recording needs its password, which does not travel over the network. Use it on a protected plant network and do not expose it to the internet.</span>
           </div>
         </article>
 
         <!-- 10 ────────────────────────────────────────────────────────── -->
         <article class="doc-sec" id="licenza">
-          <h2>10. Licence and requirements</h2>
+          <h2>10. Licensing and editions</h2>
           <table class="spec">
             <tr><td>Free edition</td>
               <td>usable without activation and without expiry. Opening and analysing recordings (one file at a time): charts, markers, statistics</td></tr>
@@ -551,11 +552,11 @@
             </tr>
             <tr>
               <td>Sample instant</td>
-              <td>assigned when the controller's answer arrives, in the separate high-priority acquisition process</td>
+              <td>assigned when the controller's answer arrives, in the separate high-priority acquisition process; with PVR FastCapture it is the time taken by the PLC</td>
             </tr>
             <tr>
               <td>PLC clock</td>
-              <td>never read: the program uses only the PC's monotonic time base</td>
+              <td>the PLC's date-and-time clock is never read: the date comes from the PC. With PVR FastCapture the spacing between samples is measured by the PLC, to 0.1 µs</td>
             </tr>
             <tr>
               <td>In file and on screen</td>
@@ -579,11 +580,11 @@
             </tr>
             <tr>
               <td>Preliminary check</td>
-              <td>measures the real link with the real channel list (median and worst case over seven cycles) before the first byte is written; the automatic suggestion also considers 2000 and 5000 ms</td>
+              <td>measures the real link with the real channel list (median and worst case over seven cycles) before the first byte is written; the suggestion is always one of the intervals in the list</td>
             </tr>
             <tr>
               <td>Guaranteed interval</td>
-              <td>only the buffer in the PLC guarantees the interval, because the cyclic OB runs in the controller. Reading over the network gives no guarantee: a late cycle skips whole intervals and reports it, instead of queueing catch-up reads</td>
+              <td>only sampling in the PLC skips no cycles, because the block runs in the controller: in a cyclic interrupt OB the step is the OB's. Reading over the network gives no guarantee: a late cycle skips whole intervals and reports it, instead of queueing catch-up reads</td>
             </tr>
             <tr>
               <td>Measured period</td>
@@ -595,11 +596,11 @@
             </tr>
             <tr>
               <td>In-PLC buffer</td>
-              <td>the spacing between samples is set by the controller (the OB cycle, read from the block header); the PC clock is only the starting reference: time = reference + index × PLC period</td>
+              <td>each sample carries the PLC's time, to 0.1 µs, taken when the block runs (cyclic OB, OB1 or FC); the PC clock is only the starting reference. Blocks generated by earlier versions keep the fixed step of their OB</td>
             </tr>
             <tr>
               <td>Buffer depth</td>
-              <td>configurable, default 512 samples (512 ms at 1 kHz); at least 250 ms recommended; the preliminary check requires at least 4 times the read cycle (and never less than 50 ms); a non-optimised DB cannot exceed 64 KB</td>
+              <td>chosen as the seconds of reading interruption to cover (0.25 to 60 s, default 2 s); a non-optimised DB cannot exceed 64 KB and, when one is not enough, the buffer is spread over up to 8 DBs; the preliminary check requires at least 4 times the read cycle (and never less than 50 ms)</td>
             </tr>
             <tr>
               <td>Reading the buffer</td>
@@ -639,7 +640,7 @@
           <table class="spec">
             <tr>
               <td>Formats</td>
-              <td>DRG2 (earlier format, fixed columns, float32), DRG3 v3/v4/v5 and DRG4 (new recordings). DRG3 and DRG4 store numeric values at 32 or 64 bits according to their type and text as an initial value plus change events; DRG4 holds exactly the same data, written compact while recording, encrypted and signed. Earlier recordings open without conversion</td>
+              <td>DRG2 (earlier format, fixed columns, float32), DRG3 v3/v4/v5 and DRG4 (new recordings). DRG3 and DRG4 store numeric values at 32 or 64 bits according to their type, and text as an initial value plus change events; DRG4 holds exactly the same data, written compact while recording, encrypted and signed. Earlier recordings open without conversion</td>
             </tr>
             <tr>
               <td>Channels during recording</td>
@@ -647,7 +648,7 @@
             </tr>
             <tr>
               <td>Recording on a trigger</td>
-              <td>START REC arms the trigger: the last seconds of every channel stay in memory and files are written only around an event, 0 to 300 s before and 0 to 300 s after. Start on a BOOL (rising or falling edge, change, level), an integer (also thresholds and values) or a REAL (thresholds with hysteresis); stop when the condition is no longer true, after a time, on another channel or by hand; Trigger now and manual capture. One file per rate for each capture, named after the instant of the trigger, with TRIGGER and END markers inside; captures never overlap and join into one line in the analysis. A missing value never starts or stops a capture</td>
+              <td>START REC arms the trigger: the last seconds of every channel stay in memory and files are written only around an event, 0 to 300 s before and 0 to 300 s after. Start on a BOOL (rising or falling edge, change, level), an integer (also thresholds and values) or a REAL (thresholds with hysteresis), and also on a text, a formula channel, the PC time or the captures of another recording on this PC; two conditions can be joined with AND or OR; stop when the condition is no longer true, after a time, on another channel or by hand; Trigger now and manual capture. One file per rate for each capture, named after the instant of the trigger, with TRIGGER and END markers inside; captures never overlap and join into one line in the analysis. A missing value never starts or stops a capture</td>
             </tr>
             <tr>
               <td>Rotation</td>
@@ -683,7 +684,7 @@
             </tr>
             <tr>
               <td>PUT/GET</td>
-              <td>required for reading by address on S7-300/400 and S7-1200/1500; without it the connection succeeds but every read is refused. Optimised blocks also need full PG/PC and HMI access</td>
+              <td>required for reading by address on S7-300/400 and S7-1200/1500; without it the connection succeeds but every read by address is refused (if the CPU provides its symbols, the variables are read by name, more slowly). Optimised blocks also need full PG/PC and HMI access</td>
             </tr>
             <tr>
               <td>Behaviour</td>
@@ -719,7 +720,7 @@
             </tr>
             <tr>
               <td>On-screen log</td>
-              <td>in the Live window, with 3000 lines and 200000 characters per session; the save button exports all lines, including those still queued</td>
+              <td>in the Live window, up to 3000 lines and 200000 characters per session; the save button exports all lines, including those still queued</td>
             </tr>
             <tr>
               <td>Log file</td>
@@ -752,29 +753,30 @@
         <p>Signal recorder and analyser for S7 PLCs, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
           <li><a href="fastcapture.html">FastCapture</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -785,7 +787,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -797,6 +799,7 @@
     <div class="legal">
       <p><span>PVR · datasheet DS-PVR-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

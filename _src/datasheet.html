@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261009b">
 </head>
 <body data-title-it="Scheda tecnica | PVR – Process Value Recorder" data-title-en="Datasheet | PVR – Process Value Recorder"
@@ -44,7 +43,7 @@
     <div class="doc">
 
       <aside class="toc" data-spy>
-        <h4 data-it>Indice</h4><h4 data-en>Contents</h4>
+        <h2 data-it>Indice</h2><h2 data-en>Contents</h2>
         <ol>
           <li><a href="#panoramica" data-it>Panoramica</a><a href="#panoramica" data-en>Overview</a></li>
           <li><a href="#connessioni" data-it>Connessioni supportate</a><a href="#connessioni" data-en>Supported connections</a></li>
@@ -115,7 +114,7 @@
             </table>
           </div>
           <table class="spec">
-            <tr><td data-it>Trasporto</td><td data-en>Transport</td><td>ISO-on-TCP<span data-it>, porta 102 (configurabile)</span><span data-en>, port 102 (configurable)</span></td></tr>
+            <tr><td data-it>Trasporto</td><td data-en>Transport</td><td><span data-it>PUT/GET e S7comm-Plus: ISO-on-TCP, porta 102 (configurabile per PUT/GET) · OPC UA: porta 4840 (configurabile)</span><span data-en>PUT/GET and S7comm-Plus: ISO-on-TCP, port 102 (configurable for PUT/GET) · OPC UA: port 4840 (configurable)</span></td></tr>
             <tr>
               <td data-it>Parametri</td><td data-en>Parameters</td>
               <td data-it>rack, slot (con &laquo;auto&raquo; la CPU si riconosce da sola: S7-300/400 o S7-1200/1500, dal suo codice d'ordine), porta, timeout di connessione e di operazione, numero di tentativi</td>
@@ -166,12 +165,12 @@
               <tbody>
                 <tr data-it><td>Progetto TIA</td><td class="mono">.ap16 … .ap21</td><td>nome e numero dei blocchi, struttura e offset dichiarati nel progetto</td></tr>
                 <tr data-en><td>TIA project</td><td class="mono">.ap16 … .ap21</td><td>block names and numbers, structure and offsets declared in the project</td></tr>
-                <tr data-it><td>Sorgenti dei blocchi</td><td class="mono">.db .scl .udt</td><td>variabili dei DB, con strutture annidate, UDT e array a più dimensioni</td></tr>
-                <tr data-en><td>Block sources</td><td class="mono">.db .scl .udt</td><td>DB variables, with nested structures, UDTs and multi-dimensional arrays</td></tr>
+                <tr data-it><td>Sorgenti dei blocchi</td><td class="mono">.db .scl .udt .awl</td><td>variabili dei DB, con strutture annidate, UDT e array a più dimensioni</td></tr>
+                <tr data-en><td>Block sources</td><td class="mono">.db .scl .udt .awl</td><td>DB variables, with nested structures, UDTs and multi-dimensional arrays</td></tr>
                 <tr data-it><td>Tabelle dei tag</td><td class="mono">.xlsx .csv .asc .sdf .seq .dif</td><td>nome, tipo e commento di merker, ingressi e uscite; più file uniti in una tabella, anche da un archivio .zip</td></tr>
                 <tr data-en><td>Tag tables</td><td class="mono">.xlsx .csv .asc .sdf .seq .dif</td><td>name, type and comment of memory bits, inputs and outputs; several files merged into one table, also from a .zip archive</td></tr>
-                <tr data-it><td>Dalla CPU</td><td>—</td><td>tabella dei simboli su S7-300/400; elenco e struttura dei blocchi dati su S7-1200/1500 tramite OPC UA o S7comm-Plus, senza il progetto</td></tr>
-                <tr data-en><td>From the CPU</td><td>—</td><td>symbol table on S7-300/400; data-block list and structure on S7-1200/1500 via OPC UA or S7comm-Plus, without the project</td></tr>
+                <tr data-it><td>Dalla CPU</td><td>—</td><td>elenco e struttura dei blocchi dati su S7-1200/1500 tramite OPC UA o S7comm-Plus, senza il progetto. Un S7-300/400 non conserva i nomi: si prendono dal progetto STEP 7 (archivio .zip)</td></tr>
+                <tr data-en><td>From the CPU</td><td>—</td><td>data-block list and structure on S7-1200/1500 via OPC UA or S7comm-Plus, without the project. An S7-300/400 does not hold the names: they are taken from the STEP 7 project (.zip archive)</td></tr>
               </tbody>
             </table>
           </div>
@@ -215,8 +214,8 @@
             </tr>
             <tr>
               <td data-it>Registrazione indipendente dalla finestra</td><td data-en>Recording independent of the window</td>
-              <td data-it>la registrazione è scritta dal processo di acquisizione: chiudendo la finestra Live, o se l'applicazione si chiude o viene terminata, continua con i file interi; il pulsante Live e l'avvio dell'applicazione la ritrovano</td>
-              <td data-en>the recording is written by the acquisition process: closing the Live window, or the application closing or being killed, leaves it running with its files whole; the Live button and the application's start find it again</td>
+              <td data-it>la registrazione è scritta dal processo di acquisizione: chiudendo la finestra Live, o se l'applicazione si chiude o viene terminata, continua con i file interi; la si ritrova con il pulsante Live o riaprendo l'applicazione</td>
+              <td data-en>the recording is written by the acquisition process: closing the Live window, or the application closing or being killed, leaves it running with its files whole; you find it again with the Live button or when the application next starts</td>
             </tr>
             <tr>
               <td data-it>Più registrazioni</td><td data-en>Several recordings</td>
@@ -242,7 +241,7 @@
           <table class="spec">
             <tr>
               <td data-it>Intervalli selezionabili</td><td data-en>Selectable intervals</td>
-              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 · 100 · 200 · 500 · 1000 ms <span data-it>(2000 e 5000 ms quando li propone la verifica preliminare)</span><span data-en>(2000 and 5000 ms when suggested by the preliminary check)</span></td>
+              <td class="mono">1 · 2 · 5 · 10 · 20 · 50 · 100 · 200 · 500 · 1000 ms</td>
             </tr>
             <tr>
               <td data-it>Intervallo effettivo</td><td data-en>Effective interval</td>
@@ -261,8 +260,8 @@
             </tr>
             <tr>
               <td data-it>Campionamento nel PLC</td><td data-en>Sampling inside the PLC</td>
-              <td data-it>facoltativo, con blocchi generati dal programma e importati in TIA; il PLC campiona al ritmo del proprio OB e i dati vengono letti a blocchi</td>
-              <td data-en>optional, with blocks generated by the program and imported into TIA; the PLC samples at the rate of its own OB and the data is read in batches</td>
+              <td data-it>facoltativo, con blocchi generati dal programma e importati in TIA; il PLC campiona a ogni esecuzione del blocco (OB ciclico, OB1 o FC) e i dati vengono letti a blocchi</td>
+              <td data-en>optional, with blocks generated by the program and imported into TIA; the PLC samples at every run of the block (cyclic OB, OB1 or FC) and the data is read in batches</td>
             </tr>
           </table>
           <div class="note" style="margin-top:18px">
@@ -272,8 +271,8 @@
             <span data-en> It depends on the CPU model, the number and type of channels and the network load. The program measures it on site and, if the requested interval cannot be reached, reports it before the recording starts and suggests a compatible value.</span>
           </div>
 
-          <figure class="shot" style="margin:18px 0" data-zoom="assets/img/app-live-values.webp">
-            <img src="assets/img/app-live-values.webp" width="1184" height="988" loading="lazy" decoding="async"
+          <figure class="shot" style="margin:18px 0" data-zoom="assets/img/app-io.webp">
+            <img src="assets/img/app-io.webp" width="813" height="628" loading="lazy" decoding="async"
                  alt="Channel table showing, for every channel, the measured period and rate next to the live value." data-alt-it="Tabella dei canali: per ogni canale il periodo e la frequenza misurati accanto al valore dal vivo.">
           </figure>
           <figcaption style="margin:-8px 0 22px">
@@ -290,7 +289,7 @@
             The program generates the blocks to import into the TIA project: a small block stores one sample of every signal each time it runs, with the PLC's clock to 0.1 µs. It is called in a cyclic interrupt OB, in OB1 (every scan) or inside an FC (every execution); the recording follows the real cycle, and the Cycle_us channel gives that block's cycle time sample by sample. Types BOOL, BYTE, INT, DINT, WORD, DWORD, REAL, LREAL; PLC memory, seconds of buffer and KB a second to read are shown before generating. The buffer covers the seconds of interruption chosen and, when needed, spreads over several DBs (up to 8). The block measures what it costs the CPU (run time, CPU share, bytes a second); PVR shows it with its own traffic, the PLC port's traffic over SNMP and the verdict “guaranteed” or why it is not. Up to 100 signals. S7-1500 (firmware 2.5+) and S7-1200 (firmware 4.2+).
           </p>
           <p data-it>
-            I nomi veri dei segnali si leggono dal programma (tasto destro su PVR FastCapture → <em>Take the signal names from TIA</em>): dal progetto aperto in TIA Portal, tutto il programma, un blocco o un file esportato, in SCL, LAD e FBD; vince l'ultimo appoggio nell'ordine di esecuzione del PLC e uno slot scritto in più posti è segnalato. Le finestre di dettaglio Live tengono ogni campione all'istante del PLC fin da quando il canale è aggiunto, per quanto la memoria dei grafici permette (512 MB predefiniti). Le corsie della vista Chart mostrano il campione più basso e il più alto di ogni slot ai loro istanti; una formula su un canale FastCapture è calcolata a ogni passo anche a schermo.
+            I nomi veri dei segnali si leggono dal programma (tasto destro su PVR FastCapture → <em>Take the signal names from TIA</em>): dal progetto aperto in TIA Portal, tutto il programma, un blocco o un file esportato, in SCL, LAD e FBD; vince l'ultima scrittura nell'ordine di esecuzione del PLC e uno slot scritto in più posti è segnalato. Le finestre di dettaglio Live tengono ogni campione all'istante del PLC fin da quando il canale è aggiunto, per quanto la memoria dei grafici permette (512 MB predefiniti). Le corsie della vista Chart mostrano il campione più basso e il più alto di ogni slot ai loro istanti; una formula su un canale FastCapture è calcolata a ogni passo anche a schermo.
           </p>
           <p data-en>
             The real names of the signals are read from the program (right-click PVR FastCapture → <em>Take the signal names from TIA</em>): from the project open in TIA Portal, the whole program, one block or an exported file, in SCL, LAD and FBD; the last write in the PLC's order of execution wins and a slot written in more than one place is marked. The Live detail windows hold every sample at the PLC's own instant from the moment the channel is added, for as long as the chart memory allows (512 MB by default). The Chart view lanes show the lowest and the highest sample of every slot at their own instants; a formula on a FastCapture channel is computed at every step on screen too.
@@ -321,8 +320,8 @@
               <td data-it>una cartella per giorno; suddivisione dei file per dimensione, configurabile; cartella proposta all'inizio PVR\Traces in Documenti, in qualsiasi lingua sia Windows</td>
               <td data-en>one folder per day; files split by size, configurable; folder offered at first PVR\Traces in Documents, whatever the language of Windows</td></tr>
             <tr><td data-it>Marcatura temporale</td><td data-en>Time stamping</td>
-              <td data-it>per campione, riferita all'istante della risposta del controllore</td>
-              <td data-en>per sample, referring to the time of the controller's answer</td></tr>
+              <td data-it>per campione, riferita all'istante della risposta del controllore; con PVR FastCapture, al tempo del PLC</td>
+              <td data-en>per sample, referring to the time of the controller's answer; with PVR FastCapture, to the PLC's time</td></tr>
             <tr><td data-it>Valori non disponibili</td><td data-en>Unavailable values</td>
               <td data-it>registrati come valore mancante, non come zero</td>
               <td data-en>recorded as a missing value, not as zero</td></tr>
@@ -337,7 +336,7 @@
               <td data-en>optional password to stop a recording (STOP, disconnect, closing the window, Stop on the dashboard, signing out of Windows); off until one is set; if forgotten, it can be removed only while nothing records; no internet needed</td></tr>
             <tr><td data-it>Sospensione e sessione di Windows</td><td data-en>Sleep and the Windows session</td>
               <td data-it>durante la registrazione il PC non va in sospensione da solo; blocco dello schermo e cambio utente non la fermano; al risveglio da una sospensione scelta a mano la lettura riprende da sola e il tempo trascorso resta un vuoto nel file; con il servizio registratore (opzione del setup, diritti di amministratore) la registrazione continua anche dopo la disconnessione da Windows e i file si chiudono interi allo spegnimento; al riavvio del PC le registrazioni in corso ripartono da sole, senza nessuno collegato; il processo che registra non può essere terminato dal suo utente e, se un amministratore lo termina, riparte in pochi secondi in file nuovi, con l'ora e la durata dell'interruzione scritte nel log e in un file di testo nella cartella</td>
-              <td data-en>while recording the PC does not go to sleep on its own; locking the screen or switching user does not stop it; after a sleep chosen by hand the reading resumes by itself and the time elapsed stays a gap in the file; with the recorder service (a setup option, administrator rights) the recording also goes on after signing out of Windows, and the files are closed whole at shutdown; after a restart of the PC the recordings that were running start again by themselves, with nobody signed in; the recorder process is not its user's to end and, if an administrator ends it, it starts again within seconds in new files, with the time and the length of the interruption written in the log and in a text file in the folder</td></tr>
+              <td data-en>while recording the PC does not go to sleep on its own; locking the screen or switching user does not stop it; after a sleep chosen by hand the reading resumes by itself and the time elapsed stays a gap in the file; with the recorder service (a setup option, administrator rights) the recording also goes on after signing out of Windows, and the files are closed whole at shutdown; after a restart of the PC the recordings that were running start again by themselves, with nobody signed in; its user cannot end the recorder process and, if an administrator ends it, it starts again within seconds in new files, with the time and the length of the interruption written in the log and in a text file in the folder</td></tr>
             <tr><td data-it>Formati letti</td><td data-en>Formats read</td>
               <td class="mono">.drug · .drug.gz · .csv · .txt</td></tr>
           </table>
@@ -384,7 +383,7 @@
               <td data-en>Ctrl+Z undoes the last action on the charts and in the detail windows (zoom, move, marker, signals, colours), one step at a time</td></tr>
             <tr><td data-it>Visualizza come</td><td data-en>Display as</td>
               <td data-it>ogni segnale, dal vivo o registrato, si può mostrare come un altro tipo PLC, come i formati di visualizzazione di TIA Portal: gli stessi bit (una WORD come INT, un REAL come DWORD), il valore convertito, esadecimale, binario, BCD, parola alta o bassa. Cambia solo la vista: lettura, file, formule ed esportazioni restano del tipo registrato</td>
-              <td data-en>any signal, live or recorded, can be shown as another PLC type, as the display formats of TIA Portal: the same bits (a WORD as INT, a REAL as DWORD), the value converted, hexadecimal, binary, BCD, high or low word. Only the view changes: the reading, the file, the formulas and the exports keep the recorded type</td></tr>
+              <td data-en>any signal, live or recorded, can be shown as another PLC type, like the display formats in TIA Portal: the same bits (a WORD as INT, a REAL as DWORD), the value converted, hexadecimal, binary, BCD, high or low word. Only the view changes: the reading, the file, the formulas and the exports keep the recorded type</td></tr>
             <tr><td data-it>Statistiche</td><td data-en>Statistics</td>
               <td data-it>sul tratto selezionato e sull'intero segnale</td>
               <td data-en>over the selected span and over the whole signal</td></tr>
@@ -398,8 +397,8 @@
               <td data-it>periodo e frequenza effettivi di ogni canale, qualità del valore corrente</td>
               <td data-en>effective period and rate of each channel, quality of the current value</td></tr>
             <tr><td data-it>Analisi avanzata (PRO)</td><td data-en>Advanced analysis (PRO)</td>
-              <td data-it><em>Tools → Advanced analysis…</em> sui file aperti e pulsante <em>Advanced analysis</em> nella finestra Live: viste, misure e calcoli sull'istante esatto di ogni campione (unità di 100 ns), mai sui pixel del grafico</td>
-              <td data-en><em>Tools → Advanced analysis…</em> on the open files and the <em>Advanced analysis</em> button in the Live window: views, measurements and calculations on the exact instant of every sample (100 ns units), never on the pixels of the chart</td></tr>
+              <td data-it><em>Tools → Advanced analysis…</em> e pulsante <em>Advanced analysis</em> nella finestra principale, nella finestra Live e in ogni finestra di dettaglio (da lì con i suoi segnali già spuntati): viste, misure e calcoli sull'istante esatto di ogni campione (unità di 100 ns), mai sui pixel del grafico</td>
+              <td data-en><em>Tools → Advanced analysis…</em> and the <em>Advanced analysis</em> button in the main window, in the Live window and in every detail window (from there with its signals already ticked): views, measurements and calculations on the exact instant of every sample (100 ns units), never on the pixels of the chart</td></tr>
             <tr><td data-it>Viste</td><td data-en>Views</td>
               <td data-it>36. Tempo: profilo di moto, risposta di un filtro, segnale prima e dopo il filtro. Frequenza: spettro di ampiezza, densità spettrale (Welch), spettrogramma, armoniche con THD, spettro d'inviluppo, cepstrum, Lomb-Scargle sugli istanti veri, zoom spettrale. Statistica: istogramma, distribuzione cumulativa, carta normale, box plot, carta di controllo, qualità del campionamento, tabella dei dati, statistiche. Due segnali: XY con l'area del ciclo, correlazione incrociata e ritardo, Bode con la coerenza, Nyquist, matrice di correlazione, confronto con un riferimento. Risposta al gradino e ritratto di fase. Digitali e cicli: cicli, densità dei cicli, tempi, linea degli stati, Pareto degli stati, raster, istogramma delle durate, frequenza nel tempo, tabella dei fronti</td>
               <td data-en>36. Time: motion profile, filter response, the signal before and after the filter. Frequency: amplitude spectrum, power spectral density (Welch), spectrogram, harmonics with THD, envelope spectrum, cepstrum, Lomb-Scargle on the true instants, spectral zoom. Statistics: histogram, cumulative distribution, normal probability plot, box plot, control chart, sampling quality, data table, statistics. Two signals: XY with the loop area, cross-correlation and delay, Bode with the coherence, Nyquist, correlation matrix, comparison with a reference. Step response and phase portrait. Digital and cycles: cycles, cycle density, timing, state line, state Pareto, raster, durations histogram, frequency over time, edge table</td></tr>
@@ -410,8 +409,8 @@
               <td data-it>135, con l'unità del canale: moto, spettrali (THD, THD+N, SNR, SINAD, SFDR, ENOB), ampiezza, statistica, integrali, qualità, campionamento, due segnali (ritardo, fase, coerenza), risposta al gradino (salita, sovraelongazione, assestamento, costante di tempo, tempo morto), tempi, impulsi, stabilità, digitali. Un clic su una misura mostra sul grafico dove è stata presa</td>
               <td data-en>135, in the channel's unit: motion, spectral (THD, THD+N, SNR, SINAD, SFDR, ENOB), amplitude, statistics, integrals, quality, sampling, two signals (delay, phase, coherence), step response (rise, overshoot, settling, time constant, dead time), timing, pulses, stability, digital. A click on a measurement shows on the chart where it was taken</td></tr>
             <tr><td data-it>Calcoli</td><td data-en>Calculations</td>
-              <td data-it>68 segnali nuovi: base dei tempi, derivate e integrali, 16 filtri, moto e processo, spettrali, statistica, due segnali, risposta al gradino, eventi. Si analizzano come gli altri segnali e, su una registrazione, si possono aggiungere all'elenco dei segnali della finestra principale</td>
-              <td data-en>68 new signals: time base, derivatives and integrals, 16 filters, motion and process, spectral, statistics, two signals, step response, events. They are analysed like the other signals and, on a recording, can be added to the signal list of the main window</td></tr>
+              <td data-it>68, che danno segnali nuovi: base dei tempi, derivate e integrali, 16 filtri, moto e processo, spettrali, statistica, due segnali, risposta al gradino, eventi. Si analizzano come gli altri segnali e, su una registrazione, si possono aggiungere all'elenco dei segnali della finestra principale</td>
+              <td data-en>68, each giving new signals: time base, derivatives and integrals, 16 filters, motion and process, spectral, statistics, two signals, step response, events. They are analysed like the other signals and, on a recording, can be added to the signal list of the main window</td></tr>
             <tr><td data-it>Intervallo analizzato</td><td data-en>Interval analysed</td>
               <td data-it>l'intera registrazione, ciò che mostra il grafico, il tratto fra i marker A e B, oppure gli ultimi secondi (Live)</td>
               <td data-en>the whole recording, what the chart shows, the span between markers A and B, or the last seconds (Live)</td></tr>
@@ -426,8 +425,8 @@
               <td data-en>every view as <span class="mono">.png</span>, its data as <span class="mono">.csv</span>, the measurement table as <span class="mono">.csv</span>; the decimal point is the same on every PC</td></tr>
           </table>
           <figure class="shot" style="margin-top:18px" data-zoom="assets/img/analysis.webp">
-            <img src="assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
-                 alt="Analysis window with statistics, markers and per-signal summary." data-alt-it="Finestra di analisi con statistiche, marker e riepilogo per segnale.">
+            <img src="assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="The detail window with three signals on one time axis, their statistics and the table that compares two markers." data-alt-it="La finestra di dettaglio con tre segnali sullo stesso asse dei tempi, le loro statistiche e la tabella che confronta due marker.">
           </figure>
         </article>
 
@@ -498,14 +497,14 @@
           </table>
           <div class="note" style="margin-top:18px">
             <b data-it>Sicurezza.</b><b data-en>Security.</b>
-            <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta può vedere i valori e avviare la registrazione; per fermare una registrazione protetta serve la sua password, che non viaggia sulla rete. Va usata su una rete di impianto protetta e non va esposta a internet.</span>
-            <span data-en> The page has no authentication: anyone who reaches the port can see the values and start the recording; stopping a protected recording needs its password, which does not travel over the network. Use it on a protected plant network and do not expose it to the internet.</span>
+            <span data-it> La pagina non ha autenticazione: chiunque raggiunga la porta può vedere i valori, avviare la registrazione e, se non è protetta, fermarla; per fermare una registrazione protetta serve la sua password, che non viaggia sulla rete. Va usata su una rete di impianto protetta e non va esposta a internet.</span>
+            <span data-en> The page has no authentication: anyone who reaches the port can see the values, start the recording and, if it is not protected, stop it; stopping a protected recording needs its password, which does not travel over the network. Use it on a protected plant network and do not expose it to the internet.</span>
           </div>
         </article>
 
         <!-- 10 ────────────────────────────────────────────────────────── -->
         <article class="doc-sec" id="licenza">
-          <h2 data-it>10. Licenza e requisiti</h2><h2 data-en>10. Licence and requirements</h2>
+          <h2 data-it>10. Licenza ed edizioni</h2><h2 data-en>10. Licensing and editions</h2>
           <table class="spec">
             <tr><td data-it>Versione Free</td><td data-en>Free edition</td>
               <td data-it>utilizzabile senza attivazione e senza scadenza. Apertura e analisi delle registrazioni (un file alla volta): grafici, marker, statistiche</td>
@@ -623,13 +622,13 @@
             </tr>
             <tr>
               <td data-it>Istante sul campione</td><td data-en>Sample instant</td>
-              <td data-it>assegnato nell'istante in cui arriva la risposta del controllore, nel processo di acquisizione separato e ad alta priorità</td>
-              <td data-en>assigned when the controller's answer arrives, in the separate high-priority acquisition process</td>
+              <td data-it>assegnato nell'istante in cui arriva la risposta del controllore, nel processo di acquisizione separato e ad alta priorità; con PVR FastCapture è il tempo preso dal PLC</td>
+              <td data-en>assigned when the controller's answer arrives, in the separate high-priority acquisition process; with PVR FastCapture it is the time taken by the PLC</td>
             </tr>
             <tr>
               <td data-it>Orologio del PLC</td><td data-en>PLC clock</td>
-              <td data-it>non viene mai letto: il programma usa solo la base dei tempi monotona del PC</td>
-              <td data-en>never read: the program uses only the PC's monotonic time base</td>
+              <td data-it>l'orologio di data e ora del PLC non viene mai letto: la data viene dal PC. Con PVR FastCapture la distanza fra i campioni la misura il PLC, a 0,1 µs</td>
+              <td data-en>the PLC's date-and-time clock is never read: the date comes from the PC. With PVR FastCapture the spacing between samples is measured by the PLC, to 0.1 µs</td>
             </tr>
             <tr>
               <td data-it>Nel file e a video</td><td data-en>In file and on screen</td>
@@ -656,13 +655,13 @@
             </tr>
             <tr>
               <td data-it>Verifica preliminare</td><td data-en>Preliminary check</td>
-              <td data-it>misura il collegamento reale con l'elenco reale dei canali (mediana e caso peggiore su sette cicli) prima di scrivere il primo byte; il suggerimento automatico considera anche 2000 e 5000 ms</td>
-              <td data-en>measures the real link with the real channel list (median and worst case over seven cycles) before the first byte is written; the automatic suggestion also considers 2000 and 5000 ms</td>
+              <td data-it>misura il collegamento reale con l'elenco reale dei canali (mediana e caso peggiore su sette cicli) prima di scrivere il primo byte; il suggerimento è sempre uno degli intervalli dell'elenco</td>
+              <td data-en>measures the real link with the real channel list (median and worst case over seven cycles) before the first byte is written; the suggestion is always one of the intervals in the list</td>
             </tr>
             <tr>
               <td data-it>Intervallo garantito</td><td data-en>Guaranteed interval</td>
-              <td data-it>solo il buffer nel PLC garantisce l'intervallo, perché l'OB ciclico gira nel controllore. La lettura via rete non dà garanzie: un ciclo in ritardo salta interi intervalli e lo segnala, invece di accodare letture di recupero</td>
-              <td data-en>only the buffer in the PLC guarantees the interval, because the cyclic OB runs in the controller. Reading over the network gives no guarantee: a late cycle skips whole intervals and reports it, instead of queueing catch-up reads</td>
+              <td data-it>solo il campionamento nel PLC non salta cicli, perché il blocco gira nel controllore: in un OB ciclico il passo è quello dell'OB. La lettura via rete non dà garanzie: un ciclo in ritardo salta interi intervalli e lo segnala, invece di accodare letture di recupero</td>
+              <td data-en>only sampling in the PLC skips no cycles, because the block runs in the controller: in a cyclic interrupt OB the step is the OB's. Reading over the network gives no guarantee: a late cycle skips whole intervals and reports it, instead of queueing catch-up reads</td>
             </tr>
             <tr>
               <td data-it>Periodo misurato</td><td data-en>Measured period</td>
@@ -676,13 +675,13 @@
             </tr>
             <tr>
               <td data-it>Buffer nel PLC</td><td data-en>In-PLC buffer</td>
-              <td data-it>l'intervallo tra i campioni lo stabilisce il controllore (il ciclo dell'OB, letto dall'intestazione del blocco); l'orologio del PC serve solo come riferimento iniziale: istante = riferimento + indice × periodo del PLC</td>
-              <td data-en>the spacing between samples is set by the controller (the OB cycle, read from the block header); the PC clock is only the starting reference: time = reference + index × PLC period</td>
+              <td data-it>ogni campione porta il tempo del PLC, a 0,1 µs, preso quando il blocco viene eseguito (OB ciclico, OB1 o FC); l'orologio del PC serve solo come riferimento iniziale. I blocchi generati da versioni precedenti mantengono il passo fisso del loro OB</td>
+              <td data-en>each sample carries the PLC's time, to 0.1 µs, taken when the block runs (cyclic OB, OB1 or FC); the PC clock is only the starting reference. Blocks generated by earlier versions keep the fixed step of their OB</td>
             </tr>
             <tr>
               <td data-it>Profondità del buffer</td><td data-en>Buffer depth</td>
-              <td data-it>configurabile, predefinita 512 campioni (512 ms a 1 kHz); consigliati almeno 250 ms; la verifica preliminare richiede almeno 4 volte il ciclo di lettura (e comunque 50 ms); un DB non ottimizzato non può superare 64 KB</td>
-              <td data-en>configurable, default 512 samples (512 ms at 1 kHz); at least 250 ms recommended; the preliminary check requires at least 4 times the read cycle (and never less than 50 ms); a non-optimised DB cannot exceed 64 KB</td>
+              <td data-it>si sceglie in secondi di interruzione della lettura da coprire (da 0,25 a 60 s, predefiniti 2 s); un DB non ottimizzato non supera 64 KB e, se non basta, il buffer si distribuisce su un massimo di 8 DB; la verifica preliminare richiede almeno 4 volte il ciclo di lettura (e comunque 50 ms)</td>
+              <td data-en>chosen as the seconds of reading interruption to cover (0.25 to 60 s, default 2 s); a non-optimised DB cannot exceed 64 KB and, when one is not enough, the buffer is spread over up to 8 DBs; the preliminary check requires at least 4 times the read cycle (and never less than 50 ms)</td>
             </tr>
             <tr>
               <td data-it>Lettura del buffer</td><td data-en>Reading the buffer</td>
@@ -729,7 +728,7 @@
             <tr>
               <td data-it>Formati</td><td data-en>Formats</td>
               <td data-it>DRG2 (formato precedente, colonne fisse, float32), DRG3 v3/v4/v5 e DRG4 (registrazioni nuove). DRG3 e DRG4 salvano i valori numerici a 32 o 64 bit secondo il tipo e i testi come valore iniziale più gli eventi di cambio; DRG4 contiene esattamente gli stessi dati, scritti compatti mentre registra, cifrati e firmati. Le registrazioni precedenti si aprono senza conversione</td>
-              <td data-en>DRG2 (earlier format, fixed columns, float32), DRG3 v3/v4/v5 and DRG4 (new recordings). DRG3 and DRG4 store numeric values at 32 or 64 bits according to their type and text as an initial value plus change events; DRG4 holds exactly the same data, written compact while recording, encrypted and signed. Earlier recordings open without conversion</td>
+              <td data-en>DRG2 (earlier format, fixed columns, float32), DRG3 v3/v4/v5 and DRG4 (new recordings). DRG3 and DRG4 store numeric values at 32 or 64 bits according to their type, and text as an initial value plus change events; DRG4 holds exactly the same data, written compact while recording, encrypted and signed. Earlier recordings open without conversion</td>
             </tr>
             <tr>
               <td data-it>Canali durante la registrazione</td><td data-en>Channels during recording</td>
@@ -738,8 +737,8 @@
             </tr>
             <tr>
               <td data-it>Registrazione su trigger</td><td data-en>Recording on a trigger</td>
-              <td data-it>START REC arma il trigger: gli ultimi secondi di ogni canale restano in memoria e si scrivono file solo intorno a un evento, da 0 a 300 s prima e da 0 a 300 s dopo. Partenza su un canale BOOL (fronte di salita o discesa, cambio, livello), intero (anche soglie e valori) o REAL (soglie con isteresi); stop quando la condizione non è più vera, dopo un tempo, su un altro canale o a mano; Trigger now e cattura manuale. Un file per velocità per ogni cattura, con l'istante del trigger nel nome e i marker TRIGGER ed END nel file; le catture non si sovrappongono e si uniscono in una linea nell'analisi. Un valore mancante non fa mai scattare né fermare il trigger</td>
-              <td data-en>START REC arms the trigger: the last seconds of every channel stay in memory and files are written only around an event, 0 to 300 s before and 0 to 300 s after. Start on a BOOL (rising or falling edge, change, level), an integer (also thresholds and values) or a REAL (thresholds with hysteresis); stop when the condition is no longer true, after a time, on another channel or by hand; Trigger now and manual capture. One file per rate for each capture, named after the instant of the trigger, with TRIGGER and END markers inside; captures never overlap and join into one line in the analysis. A missing value never starts or stops a capture</td>
+              <td data-it>START REC arma il trigger: gli ultimi secondi di ogni canale restano in memoria e si scrivono file solo intorno a un evento, da 0 a 300 s prima e da 0 a 300 s dopo. Partenza su un canale BOOL (fronte di salita o discesa, cambio, livello), intero (anche soglie e valori) o REAL (soglie con isteresi), ma anche su un testo, un canale formula, l'ora del PC o le catture di un'altra registrazione di questo PC; due condizioni si possono unire con AND o OR; stop quando la condizione non è più vera, dopo un tempo, su un altro canale o a mano; Trigger now e cattura manuale. Un file per velocità per ogni cattura, con l'istante del trigger nel nome e i marker TRIGGER ed END nel file; le catture non si sovrappongono e si uniscono in una linea nell'analisi. Un valore mancante non fa mai scattare né fermare il trigger</td>
+              <td data-en>START REC arms the trigger: the last seconds of every channel stay in memory and files are written only around an event, 0 to 300 s before and 0 to 300 s after. Start on a BOOL (rising or falling edge, change, level), an integer (also thresholds and values) or a REAL (thresholds with hysteresis), and also on a text, a formula channel, the PC time or the captures of another recording on this PC; two conditions can be joined with AND or OR; stop when the condition is no longer true, after a time, on another channel or by hand; Trigger now and manual capture. One file per rate for each capture, named after the instant of the trigger, with TRIGGER and END markers inside; captures never overlap and join into one line in the analysis. A missing value never starts or stops a capture</td>
             </tr>
             <tr>
               <td data-it>Rotazione</td><td data-en>Rotation</td>
@@ -782,8 +781,8 @@
             </tr>
             <tr>
               <td data-it>PUT/GET</td><td data-en>PUT/GET</td>
-              <td data-it>necessario per la lettura per indirizzo su S7-300/400 e S7-1200/1500; senza, la connessione riesce ma ogni lettura viene rifiutata. Per i blocchi ottimizzati serve anche l'accesso completo PG/PC e HMI</td>
-              <td data-en>required for reading by address on S7-300/400 and S7-1200/1500; without it the connection succeeds but every read is refused. Optimised blocks also need full PG/PC and HMI access</td>
+              <td data-it>necessario per la lettura per indirizzo su S7-300/400 e S7-1200/1500; senza, la connessione riesce ma ogni lettura per indirizzo viene rifiutata (se la CPU fornisce i propri simboli, le variabili si leggono per nome, più lentamente). Per i blocchi ottimizzati serve anche l'accesso completo PG/PC e HMI</td>
+              <td data-en>required for reading by address on S7-300/400 and S7-1200/1500; without it the connection succeeds but every read by address is refused (if the CPU provides its symbols, the variables are read by name, more slowly). Optimised blocks also need full PG/PC and HMI access</td>
             </tr>
             <tr>
               <td data-it>Comportamento</td><td data-en>Behaviour</td>
@@ -792,7 +791,7 @@
             </tr>
             <tr>
               <td data-it>Elenco dei blocchi</td><td data-en>Block list</td>
-              <td data-it>letto con fino a 18 domande per richiesta (PDU di 240 byte, S7-300); con una CPU che risponde in 90 ms, M/I/Q e DB1–999 in circa 10 s; l'intervallo di DB letto è configurabile</td>
+              <td data-it>letto a gruppi, fino a 18 domande per richiesta (PDU di 240 byte, S7-300); con una CPU che risponde in 90 ms, M/I/Q e DB1–999 in circa 10 s; l'intervallo di DB letto è configurabile</td>
               <td data-en>read with up to 18 questions per request (240-byte PDU, S7-300); with a CPU answering in 90 ms, M/I/Q and DB1–999 in about 10 s; the DB range read is configurable</td>
             </tr>
             <tr>
@@ -826,8 +825,8 @@
             </tr>
             <tr>
               <td data-it>Registro a video</td><td data-en>On-screen log</td>
-              <td data-it>nella finestra Live, con 3000 righe e 200000 caratteri per sessione; il pulsante di salvataggio esporta tutte le righe, comprese quelle ancora in coda</td>
-              <td data-en>in the Live window, with 3000 lines and 200000 characters per session; the save button exports all lines, including those still queued</td>
+              <td data-it>nella finestra Live, fino a 3000 righe e 200000 caratteri per sessione; il pulsante di salvataggio esporta tutte le righe, comprese quelle ancora in coda</td>
+              <td data-en>in the Live window, up to 3000 lines and 200000 characters per session; the save button exports all lines, including those still queued</td>
             </tr>
             <tr>
               <td data-it>Registro su file</td><td data-en>Log file</td>
