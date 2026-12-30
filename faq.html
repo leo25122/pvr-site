@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/faq.html'+location.search+location.hash)})();</script>
-<title>FAQ: licence, requirements, installation | PVR – Process Value Recorder</title>
+<title>Frequently asked questions: licence, requirements | PVR</title>
 <meta name="description" content="Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/faq.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/faq.html">
@@ -14,7 +14,7 @@
 <meta http-equiv="content-language" content="en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="FAQ: licence, requirements, installation | PVR – Process Value Recorder">
+<meta property="og:title" content="Frequently asked questions: licence, requirements | PVR">
 <meta property="og:description" content="Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/faq.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
@@ -31,10 +31,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.processvaluerecorder.com/faq.html"}]}</script>
 </head>
 <body>
@@ -52,6 +51,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -63,7 +63,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html" class="here" aria-current="page"><b>Frequent questions</b></a>
+          <a href="faq.html" class="here" aria-current="page"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -85,6 +85,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -92,7 +93,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html" class="here" aria-current="page">Frequent questions</a>
+    <a href="faq.html" class="here" aria-current="page">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -112,7 +113,7 @@
     <div class="wrap">
       <div class="doc">
         <aside class="toc">
-          <h4>Question index</h4>
+          <h2>Question index</h2>
           <ol>
             <li><a href="#faq"><span>General questions</span></a></li>
             <li><a href="#gruppo-a"><span>Before you buy</span></a></li>
@@ -135,13 +136,13 @@
       <details id="faq-sola-lettura">
         <summary><span>Does it interfere with a PLC in production?</span></summary>
         <div class="a">
-          <span>No. It only reads: it does not write variables, change the program or change the CPU state. The number of simultaneous requests is limited, and while recording the program shows how much of the connection it is using; on a shared network the HMI has priority.</span>
+          <span>No. It only reads: it does not write variables, change the program or change the CPU state. The number of simultaneous requests is limited, and while recording the program shows how much of the connection it is using; the CPU also serves the HMI: the more time PVR takes, the less is left for the others.</span>
         </div>
       </details>
       <details>
         <summary><span>Can it reach 1 ms?</span></summary>
         <div class="a">
-          <span>It depends on the CPU, the number of channels and the network; the application is not the limiting factor. If the CPU answers in time, 1 ms is held; otherwise the program measures the real period and suggests the interval that can be reached. For every sample guaranteed, sampling moves into the CPU with <a href="fastcapture.html">PVR FastCapture</a>.</span>
+          <span>It depends on the CPU, the number of channels and the network; the application is not the limiting factor. If the CPU answers in time, 1 ms is held; otherwise the program measures the real period and suggests the interval that can be reached. To have every sample guaranteed, move sampling into the CPU with <a href="fastcapture.html">PVR FastCapture</a>.</span>
         </div>
       </details>
       <details>
@@ -171,7 +172,7 @@
       <details id="faq-free">
         <summary><span>What can I do without a licence?</span></summary>
         <div class="a">
-          <span>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
+          <span>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, PVR FastCapture, reading a TIA project, advanced analysis, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
         </div>
       </details>
       <details id="faq-scada">
@@ -346,7 +347,7 @@
               </details>
               <details id="d-protezione">
                 <summary><span>Can I stop someone from ending a recording?</span></summary>
-                <div class="a"><span>Yes: in <b>Settings → Live → Recording protection</b> tick the box and set a password (at least 8 characters). From then on STOP REC, Disconnect, closing the Live window, Stop on the web dashboard and signing out of Windows ask for it; five wrong passwords lock the check for 30 seconds. Until a password is set nothing is asked. If you forget it, <b>I forgot the password…</b> removes the protection while no recording is running. Ending PVR from the Task Manager does not end the recording: a process of its own writes it. With the recorder service that process is not its user's to end; an administrator of Windows can always end a process, and then the service starts it again within seconds: the recording carries on in new files, and when it happened and how much is missing stays written. A recording stopped with STOP does not start again. Without the recorder service, ending that process too ends the recording, with its files whole up to the last second.</span></div>
+                <div class="a"><span>Yes: in <b>Settings → Live → Recording protection</b> tick the box and set a password (at least 8 characters). From then on STOP REC, Disconnect, closing the Live window, Stop on the web dashboard and signing out of Windows ask for it; five wrong passwords lock the check for 30 seconds. Until a password is set nothing is asked. If you forget it, <b>I forgot the password…</b> removes the protection while no recording is running. Ending PVR from the Task Manager does not end the recording: a process of its own writes it. With the recorder service, its user cannot end that process; an administrator of Windows can always end a process, and then the service starts it again within seconds: the recording carries on in new files, and PVR notes down when it happened and how much is missing. A recording stopped with STOP does not start again. Without the recorder service, ending that process too ends the recording, with its files whole up to the last second.</span></div>
               </details>
               <details id="d-finestra">
                 <summary><span>If I close the Live window, does the recording stop?</span></summary>
@@ -354,7 +355,7 @@
               </details>
               <details id="d-sospensione">
                 <summary><span>What happens if the PC goes to sleep or I sign out of Windows?</span></summary>
-                <div class="a"><span>While recording, the PC does not go to sleep on its own. A sleep chosen by hand, hibernation or a flat battery cannot be prevented: the PLC is not read meanwhile, reading resumes by itself on waking and the time elapsed stays in the file as a gap, at its real time. Locking the screen or switching user does not stop the recording. Signing out or shutting down stops it and closes the files; with the protection on, Windows first shows PVR's notice. With the recorder service (the setup option “Record also when nobody is signed in”, administrator rights) the recording goes on after signing out and the files are closed whole at shutdown; when the PC starts again, the recordings that were running start again by themselves, also with nobody signed in to Windows (on folders of this PC).</span></div>
+                <div class="a"><span>While recording, the PC does not go to sleep on its own. A sleep chosen by hand, hibernation or a flat battery cannot be prevented: the PLC is not read meanwhile, reading resumes by itself on waking and the time elapsed stays in the file as a gap, at its real time. Locking the screen or switching user does not stop the recording. Signing out or shutting down stops it and closes the files; with the protection on, Windows first shows PVR's notice. With the recorder service (the setup option “Record also when nobody is signed in”, administrator rights) the recording goes on after signing out and the files are closed whole at shutdown; when the PC starts again, the recordings that were running start again by themselves, even with nobody signed in to Windows (if they record to folders on this PC).</span></div>
               </details>
               <details id="d-slot">
                 <summary><span>Do I have to set the CPU model, rack and slot?</span></summary>
@@ -404,7 +405,7 @@
             <div class="faq">
               <details id="g-nome">
                 <summary><span>I already have the program, under the name it had before: what do I have to do?</span></summary>
-                <div class="a"><span>Download PVR and install it: the setup recognises the version you have and takes its place. Settings, recordings and licence stay; the Windows services and, with PVR SCADA Server, pages, configuration and history are taken over. Windows asks for administrator rights once. The licence is valid until its date: there is nothing to activate again. The recordings move to the folder Documents\PVR\Traces, and the old ones open as before.</span></div>
+                <div class="a"><span>Download PVR and install it: the setup recognises the version you have and takes its place. Settings, recordings and licence stay; the Windows services and, with PVR SCADA Server, pages, configuration and history are taken over. Windows asks for administrator rights once. The licence stays valid until it expires: there is nothing to activate again. The recordings move to the folder Documents\PVR\Traces, and the old ones open as before.</span></div>
               </details>
               <details id="g-smartscreen">
                 <summary><span>Windows SmartScreen shows a warning: what do I do?</span></summary>
@@ -465,11 +466,11 @@
               </details>
               <details id="s-licenza">
                 <summary><span>How does the server licence work?</span></summary>
-                <div class="a"><span>Without a licence the server runs 30 days from its first start with every function and no tag limit. Then a licence per server is needed, bound to the machine code (Health → Licence) and to a number of tags; the connected browsers do not count. Request it from the <a href="https://license.processvaluerecorder.com/">licence portal</a> with the machine code and, in the notes, "PVR SCADA Server" and the number of tags; the text received is pasted in Health → Licence → Enter a licence… and applies at once, without internet. When the evaluation or the licence ends, the reading of the PLCs and the writes stop; history, trends, exports, alarm history and pages keep working.</span></div>
+                <div class="a"><span>Without a licence the server runs 30 days from its first start with every function and no tag limit. Then a licence per server is needed, bound to the machine code (Health → Licence) and to a number of tags; the connected browsers do not count. Request it from the <a href="https://license.processvaluerecorder.com/">licence portal</a> with the machine code and, in the notes, "PVR SCADA Server" and the number of tags; the text received is pasted in Health → Licence → Enter a licence… and applies at once, without internet. When the evaluation or the licence ends, reading from the PLCs and writing to them stop; history, trends, exports, alarm history and pages keep working.</span></div>
               </details>
               <details id="s-accesso">
-                <summary><span>Do I need a user and a password? What if I forget it?</span></summary>
-                <div class="a"><span>No: the pages open without a sign-in, at <code>/</code> to look and at <code>/editor</code> to change. If you want, from the window "PVR SCADA access" (Start menu of the server's PC, or PVR → Settings → SCADA) you switch on a password to look, one to change and one to command the PLC from the other PCs; while the last is off the PLC is commanded only from the server's own PC. The same window switches to users with names and roles. A forgotten password is changed there, with Windows administrator rights: pages, history and configuration stay.</span></div>
+                <summary><span>Do I need a user name and a password? What if I forget it?</span></summary>
+                <div class="a"><span>No: the pages open without a sign-in, at <code>/</code> to look and at <code>/editor</code> to change. If you want, from the window "PVR SCADA access" (Start menu of the server's PC, or PVR → Settings → SCADA) you switch on a password for viewing, one for editing and one for commanding the PLC from other PCs; while the last is off the PLC is commanded only from the server's own PC. The same window switches to users with names and roles. A forgotten password is changed there, with Windows administrator rights: pages, history and configuration stay.</span></div>
               </details>
               <details id="s-servizio">
                 <summary><span>Do I need Windows administrator rights?</span></summary>
@@ -477,7 +478,7 @@
               </details>
               <details id="s-aggiornare">
                 <summary><span>How do I update or uninstall? Does the data stay?</span></summary>
-                <div class="a"><span>To update, run the new setup over the installation: it asks to stop the service (Windows permission), replaces the files and starts it again; configuration, history, certificates and licence in <code>C:\ProgramData\PVRScada</code> stay. Uninstalling from "Installed apps" stops and removes the service and deletes the program files; the data folder stays and is deleted by hand.</span></div>
+                <div class="a"><span>To update, run the new setup over the installation: it asks to stop the service (Windows permission), replaces the files and starts it again; configuration, history, certificates and licence in <code>C:\ProgramData\PVRScada</code> stay. Uninstalling from "Installed apps" stops and removes the service and deletes the program files; the data folder stays: delete it by hand if you no longer need it.</span></div>
               </details>
               <details id="s-https">
                 <summary><span>The browser warns about the certificate: is that normal?</span></summary>
@@ -489,11 +490,11 @@
               </details>
               <details id="s-dashboard">
                 <summary><span>Is it the same as PVR's web dashboard?</span></summary>
-                <div class="a"><span>No. The web dashboard (port 8085) shows the current values of PVR's recording and starts and stops it; it has no users and no history of its own. PVR SCADA Server (port 8086) is a product of its own: drawn pages, optional protections, a year of history, alarms, writes, HTTPS. They can live on the same PC.</span></div>
+                <div class="a"><span>No. The web dashboard (port 8085) shows the current values of PVR's recording and starts and stops it; it has no users and no history of its own. PVR SCADA Server (port 8086) is a product of its own: pages you draw yourself, optional protections, a year of history, alarms, writes, HTTPS. They can live on the same PC.</span></div>
               </details>
               <details id="s-sicurezza">
                 <summary><span>Can it harm the plant?</span></summary>
-                <div class="a"><span>It writes to the PLC only the tags the designer marked writable, within their limits, after a confirmation and only from who may command: the server's own PC, the other PCs with the commands password, or the operators where there are users (two steps where you set them), and registers every attempt. It is not a safety system: the PLC, its safety program and the plant's protections stay solely responsible for machines and people (EULA, clause 5). Keep it inside the plant network, with HTTPS and strong passwords; never exposed to the internet without a VPN.</span></div>
+                <div class="a"><span>It writes to the PLC only the tags the designer marked writable, within their limits, only from those who may command, and after a confirmation (which the designer can switch off; "When this becomes true" actions run without one): the server's own PC, the other PCs with the commands password, or the operators where there are users (two steps where you set them), and records every attempt. It is not a safety system: the PLC, its safety program and the plant's protections stay solely responsible for machines and people (EULA, clause 5). Keep it inside the plant network, with HTTPS and strong passwords; never exposed to the internet without a VPN.</span></div>
               </details>
             </div>
           </article>
@@ -511,7 +512,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -519,23 +520,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -546,7 +548,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -558,6 +560,7 @@
     <div class="legal">
       <p><span>PVR · FAQ</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

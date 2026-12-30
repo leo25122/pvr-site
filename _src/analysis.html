@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261207a">
 </head>
 <body data-title-it="Analisi delle registrazioni: marker, spettro, formule | PVR" data-title-en="Analysing recordings: markers, spectrum, formulas | PVR"
@@ -35,25 +34,29 @@
 
 <section class="sec alt" id="analisi">
   <div class="wrap">
+    <h2 class="vh" data-it>Marker e statistiche</h2><h2 class="vh" data-en>Markers and statistics</h2>
     <figure>
         <div class="win callouts">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>PVR · Analisi</span><span data-en>PVR · Analysis</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>PVR · Finestra di dettaglio</span><span data-en>PVR · Detail window</span><span class="c"><i></i><i></i><i></i></span></div>
           <div style="position:relative" data-zoom="assets/img/analysis.webp">
-            <img src="assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
-                 alt="PVR analysis window: signal list, global statistics, three signals on one time axis and the marker tools." data-alt-it="Finestra di analisi di PVR: elenco dei segnali, statistiche globali, tre segnali su un solo asse del tempo e gli strumenti dei marker.">
-            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
-            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
-            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
-            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
+            <img src="assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="The detail window of PVR: three signals on one time axis, the summary of each one, two markers and the table that compares them." data-alt-it="La finestra di dettaglio di PVR: tre segnali su un solo asse del tempo, il riepilogo di ognuno, due marker e la tabella che li confronta.">
+            <button type="button" class="pin" data-pin="1" style="left:15.6%;top:14%" aria-label="1">1</button>
+            <button type="button" class="pin" data-pin="2" style="left:15.6%;top:35%" aria-label="2">2</button>
+            <button type="button" class="pin" data-pin="3" style="left:63%;top:27%" aria-label="3">3</button>
+            <button type="button" class="pin" data-pin="4" style="left:49.6%;top:6.6%" aria-label="4">4</button>
+            <button type="button" class="pin" data-pin="5" style="left:86%;top:83%" aria-label="5">5</button>
           </div>
         </div>
     </figure>
     <ol class="legend">
-      <li data-n="1"><b>1</b><span data-it>Segnali del file, attivabili uno per uno.</span><span data-en>The signals in the file, switched on one by one.</span></li>
-      <li data-n="2"><b>2</b><span data-it>Statistiche per segnale: minimo, massimo, media, RMS, numero di campioni e periodo.</span><span data-en>Statistics per signal: minimum, maximum, mean, RMS, sample count and period.</span></li>
-      <li data-n="3"><b>3</b><span data-it>Tre segnali sullo stesso asse dei tempi, un campione ogni 10 ms.</span><span data-en>Three signals on one time axis, one sample every 10 ms.</span></li>
-      <li data-n="4"><b>4</b><span data-it>Marker verticali e orizzontali, zoom e copia del grafico.</span><span data-en>Vertical and horizontal markers, zoom and chart copy.</span></li>
+      <li data-n="1"><b>1</b><span data-it>I segnali, attivabili uno per uno.</span><span data-en>The signals, switched on one by one.</span></li>
+      <li data-n="2"><b>2</b><span data-it>Il riepilogo di ogni segnale: minimo, massimo, picco-picco, media, RMS, deviazione standard, numero di campioni e periodo.</span><span data-en>The summary of every signal: minimum, maximum, peak-to-peak, mean, RMS, standard deviation, number of samples and period.</span></li>
+      <li data-n="3"><b>3</b><span data-it>Tre segnali sullo stesso asse dei tempi, ognuno con la sua scala, un campione ogni millisecondo.</span><span data-en>Three signals on one time axis, each with its own scale, one sample every millisecond.</span></li>
+      <li data-n="4"><b>4</b><span data-it>Marker verticali e orizzontali, disegni, immagine e copia del grafico.</span><span data-en>Vertical and horizontal markers, drawings, picture and copy of the chart.</span></li>
+      <li data-n="5"><b>5</b><span data-it>Fra due marker: il tempo, la frequenza e quanto è cambiato ogni segnale.</span><span data-en>Between two markers: the time, the frequency and how much every signal changed.</span></li>
     </ol>
+    <p class="cap-txt"><span data-it>È la registrazione della prima pagina del sito. La finestra di dettaglio è una funzione PRO; i marker con la differenza di tempo ci sono anche nella finestra principale, con la versione Free.</span><span data-en>It is the recording of the first page of the site. The detail window is a PRO feature; the markers with the time difference are in the main window too, with the Free edition.</span></p>
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3 data-it>Marker e misure</h3><h3 data-en>Markers and measurements</h3>
@@ -78,23 +81,20 @@
       </figure>
       <div>
         <h3><span data-it>Disegnare sul grafico</span><span data-en>Drawing on the chart</span><span class="pro">PRO</span></h3>
-        <p data-it>Il pulsante <em>Draw</em> apre linee, frecce, forme, curve, testi e un laser per indicare un punto mentre lo si spiega. Le linee si mettono da sole dritte o a 45°. Un disegno ancorato segue il segnale nel Live e resta sul suo istante; uno fermo resta dov'è sullo schermo.</p>
-        <p data-en>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines straighten by themselves, or go to 45°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
+        <p data-it>Il pulsante <em>Draw</em> apre linee, frecce, forme, curve, testi e un laser per indicare un punto mentre lo si spiega. Le linee si agganciano da sole a 0°, 30°, 45°, 60° o 90°. Un disegno ancorato segue il segnale nel Live e resta sul suo istante; uno fermo resta dov'è sullo schermo.</p>
+        <p data-en>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines snap by themselves to 0°, 30°, 45°, 60° or 90°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
         <p data-it>I disegni finiscono nell'immagine esportata, mai nella registrazione.</p>
         <p data-en>Drawings go into the exported picture, never into the recording.</p>
       </div>
     </div>
-    <div class="pair" style="grid-template-columns:3fr 2fr">
+    <div class="pair" style="grid-template-columns:minmax(0,1fr) auto;gap:44px">
       <figure>
-        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Marker analysis table: time difference, frequency and per-signal differences between markers." data-alt-it="Tabella dell'analisi con i marker: differenza di tempo, frequenza e differenze per segnale tra i marker."></div>
+        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1100" height="697" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Two markers, V1 on the command and V2 on the answer of the gripper; below, the marker analysis: 329 ms, the frequency and the change of every signal." data-alt-it="Due marker, V1 sul comando e V2 sulla conferma della pinza; sotto, l'analisi dei marker: 329 ms, la frequenza e la variazione di ogni segnale."></div>
         <figcaption><span data-it>ΔT, frequenza e differenze di ogni segnale fra due marker.</span><span data-en>ΔT, frequency and every signal's difference between two markers.</span></figcaption>
       </figure>
       <figure>
-        <div class="g2" style="gap:14px">
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-stats.webp"><img src="assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Global statistics per signal: min, max, peak-to-peak, average, RMS, standard deviation, sample count and sampling step." data-alt-it="Statistiche globali per segnale: minimo, massimo, picco-picco, media, RMS, deviazione standard, numero di campioni e passo di campionamento."></div>
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-summary.webp"><img src="assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Per-signal summary with minimum, maximum, peak-to-peak, average, RMS, sample count and sampling step." data-alt-it="Riepilogo per segnale con minimo, massimo, picco-picco, media, RMS, numero di campioni e passo di campionamento."></div>
-        </div>
-        <figcaption><span data-it>Statistiche generali e riepilogo per segnale, con numero di campioni e periodo di campionamento.</span><span data-en>Overall statistics and the per-signal summary, with the number of samples and the sampling period.</span></figcaption>
+        <div class="win flat" style="width:264px"><img src="assets/img/analysis-summary.webp" width="262" height="590" loading="lazy" decoding="async" alt="The summary of three signals and the data of the file: start, end, duration, number of samples." data-alt-it="Il riepilogo di tre segnali e i dati del file: inizio, fine, durata, numero di campioni."></div>
+        <figcaption style="max-width:264px"><span data-it>Il riepilogo per segnale, con numero di campioni e periodo reale.</span><span data-en>The summary per signal, with the number of samples and the real period.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -119,8 +119,8 @@
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3 data-it>36 viste</h3><h3 data-en>36 views</h3>
-        <p data-it>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni, il cursore e i marker delle altre finestre, e si esporta come immagine o come dati CSV.</p>
-        <p data-en>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings, the cursor and the markers of the other windows, and exports as a picture or as CSV data.</p>
+        <p data-it>Spettro di ampiezza, densità spettrale, spettrogramma, armoniche con THD, Bode e Nyquist, istogramma, carta di controllo, risposta al gradino, cicli, stati e fronti. Ogni vista ha le sue impostazioni, lo stesso cursore e gli stessi marker delle finestre di dettaglio, e si esporta come immagine o come dati CSV.</p>
+        <p data-en>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings and the same cursor and markers as the detail windows, and exports as a picture or as CSV data.</p>
       </div>
       <div>
         <h3 data-it>135 misure e 68 calcoli</h3><h3 data-en>135 measurements and 68 calculations</h3>
@@ -128,7 +128,7 @@
         <p data-en>Measurements in the channel's unit, such as THD, SNR, rise time, overshoot, the delay between two signals and pulse widths: a click on a measurement shows where it was taken. The calculations give new signals (16 filters, derivatives, integrals…) that, on a recording, can be added to the signal list of the main window.</p>
       </div>
       <div>
-        <h3 data-it>Dal vivo come dal file</h3><h3 data-en>Live as from the file</h3>
+        <h3 data-it>Dal vivo come dal file</h3><h3 data-en>Live, the same as from the file</h3>
         <p data-it>La stessa acquisizione analizzata nel Live e poi dal file registrato dà gli stessi risultati in tutte le viste, le misure e i calcoli. I campioni non equidistanti non vengono trattati come equidistanti, e una vista che non si può calcolare dice perché invece di mostrare un risultato fuorviante.</p>
         <p data-en>The same acquisition analysed in Live and then from the recorded file gives the same results in every view, measurement and calculation. Samples that are not evenly spaced are not treated as if they were, and a view that cannot be computed says why instead of showing a misleading result.</p>
       </div>

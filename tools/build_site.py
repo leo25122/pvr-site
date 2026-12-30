@@ -52,6 +52,9 @@ PAGES = [('index.html', 'Home', 'Home'), ('recording.html', 'Recording', 'Regist
          ('download.html', 'Download', 'Scarica'), ('support.html', 'Support', 'Supporto'), ('datasheet.html', 'Datasheet', 'Scheda tecnica'),
          ('datasheet-scada.html', 'Server datasheet', 'Scheda tecnica del server'), ('quickstart.html', 'Quick start', 'Guida rapida'),
          ('faq.html', 'FAQ', 'FAQ'), ('whats-new.html', "What's new", 'Novità')]
+# The map of every function is not written here: the product's own tools make it (functions.html, it/functions.html, assets/functions), with what the
+# version on the site has. The build checks that it is there, that its version is this one, and that the home page says the same numbers.
+MAP = ('functions.html', 'Every function', 'Tutte le funzioni')
 # The home page was once the whole story of the product: where each of its places is now. A link to one of them written in a source
 # (whats-new.html comes from the release tools) goes straight there; one from outside the site is led there by the home page.
 MOVED = {'perche': 'recording.html', 'prodotto': 'recording.html#prodotto', 'interfaccia': 'recording.html#interfaccia', 'velocita': 'recording.html#velocita',
@@ -178,7 +181,7 @@ def addresses(t, lang):
 
 def stamp(t, assets):
     """Styles and scripts are asked again by the browsers only when they change: their address carries their content."""
-    return re.sub(r'(assets/(?:css/site\.css|js/site\.js|js/functions\.js))(?:\?v=[^"]*)?(?=")', lambda m: m.group(1) + '?v=' + assets[m.group(1)], t)
+    return re.sub(r'(assets/(?:css/site\.css|js/(?:site|functions|trace|recording)\.js))(?:\?v=[^"]*)?(?=")', lambda m: m.group(1) + '?v=' + assets[m.group(1)], t)
 
 
 def body_tag(src, name):
@@ -297,9 +300,10 @@ def lost(src, assets):
 
 def changed(name):
     """The day a source last changed: today when it is not as committed, else the day of its last commit."""
+    source = name if name == MAP[0] else '_src/' + name
     try:
-        if not subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--', '_src/' + name], capture_output=True, text=True).stdout.strip():
-            day = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%cs', '--', '_src/' + name], capture_output=True, text=True).stdout.strip()
+        if not subprocess.run(['git', '-C', ROOT, 'status', '--porcelain', '--', source], capture_output=True, text=True).stdout.strip():
+            day = subprocess.run(['git', '-C', ROOT, 'log', '-1', '--format=%cs', '--', source], capture_output=True, text=True).stdout.strip()
             if re.fullmatch(r'\d{4}-\d\d-\d\d', day): return day
     except OSError:
         pass
@@ -309,7 +313,7 @@ def changed(name):
 def sitemap():
     out = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
     for lang in ('en', 'it'):
-        for name, _, _ in PAGES:
+        for name, _, _ in PAGES + [MAP]:
             out += ['  <url>', f'    <loc>{address(name, lang)}</loc>',
                     f'    <xhtml:link rel="alternate" hreflang="en" href="{address(name, "en")}"/>', f'    <xhtml:link rel="alternate" hreflang="it" href="{address(name, "it")}"/>',
                     f'    <xhtml:link rel="alternate" hreflang="x-default" href="{address(name, "en")}"/>', f'    <lastmod>{changed(name)}</lastmod>', '  </url>']
@@ -332,8 +336,8 @@ def llms(sources):
            'function, then needs a licence per server by number of tags.',
            '- Every page is in English (the addresses below) and in Italian (the same pages under /it/).',
            '- Support: support@processvaluerecorder.com. Information and licences: info@processvaluerecorder.com.', '', '## Pages', '']
-    out += [f'- [{en}]({address(name, "en")}): {d(name, "en")}' for name, en, _ in PAGES]
-    out += ['', '## Pagine in italiano', ''] + [f'- [{it}]({address(name, "it")}): {d(name, "it")}' for name, _, it in PAGES]
+    out += [f'- [{en}]({address(name, "en")}): {d(name, "en")}' for name, en, _ in PAGES] + [f'- [{MAP[1]}]({address(MAP[0], "en")}): {map_says("en")}']
+    out += ['', '## Pagine in italiano', ''] + [f'- [{it}]({address(name, "it")}): {d(name, "it")}' for name, _, it in PAGES] + [f'- [{MAP[2]}]({address(MAP[0], "it")}): {map_says("it")}']
     out += ['', '## Downloads and support', '', f'- [Latest release]({RELEASES}): the setups of the current version',
             f'- [Licence portal]({PORTAL}): request a licence, see how a request is going, download a licence again',
             f'- [Support tickets]({PORTAL}support): open a ticket and follow the answer',
@@ -385,14 +389,51 @@ def version_file(home):
     return json.dumps(out, ensure_ascii=False, indent=2) + '\n'
 
 
+def map_says(lang):
+    """The description of the map of the functions, as its page has it."""
+    path = os.path.join(ROOT, 'it' if lang == 'it' else '', MAP[0])
+    if not os.path.exists(path): raise SystemExit(f'{MAP[0]} is not here: python _tools/funzioni/fai_pagina.py --sito --versione X.Y.Z in the folder of the product, then copy _tools/funzioni/sito over this one')
+    return html.unescape(re.search(r'<meta name="description" content="([^"]*)"', read(path)).group(1))
+
+
+def map_is_right(sources):
+    version = re.search(r'"softwareVersion":"([^"]+)"', sources['index.html']).group(1)
+    for lang in ('en', 'it'):
+        has = re.search(r'"versione": ?"([^"]+)"', read(os.path.join(ROOT, 'assets', 'functions', f'data-{lang}.js'))[:4000])
+        if not has or has.group(1) != version: raise SystemExit(f'the map of the functions ({lang}) is of version {has.group(1) if has else "?"} and the site of {version}: make it again with fai_pagina.py --sito --versione {version}')
+        said = re.findall(r'data-count="\w+">([^<]+)<', Split(sources['index.html'], lang).result)
+        if any(n not in map_says(lang) for n in said): raise SystemExit(f'_src/index.html ({lang}) says {said} and the map of the functions: {map_says(lang)}')
+
+
+def told(sources, assets):
+    """The home page tells the numbers of the recording it shows: each one must be the one measured in the recording (tools/make_recording.py)."""
+    d = json.loads(re.search(r'PVR_RECORDING = (\{.*\});', read(os.path.join(ROOT, 'assets', 'js', 'recording.js'))).group(1)); m = d['told']
+    us = (d['start'] // 10 - 62135596800 * 10**6 + 3600 * 10**6) % (86400 * 10**6) + m['stop_us']
+    stop = f'{us // 3600000000:02}:{us // 60000000 % 60:02}:{us // 1000000 % 60:02}.{us // 1000 % 1000:03}'
+    say = {'it': lambda v: str(v).replace('.', ','), 'en': str}
+    want = {l: {'stop': stop, 'good': f"{m['delay'][1]} ms", 'bad': f"{m['delay'][-1]} ms", 'timeout': f"{m['timeout']} ms", 'falling': f"{round(m['falling'])} " + ('secondi' if l == 'it' else 'seconds'),
+                'from': f(m['from']), 'to': f(m['to']) + ' bar', 'seconds': f(m['seconds']) + (' secondi' if l == 'it' else ' seconds'), 'kb': f"{m['kb']} KB"} for l, f in say.items()}
+    wrong = []
+    for lang in say:
+        text = Split(sources['index.html'], lang).result
+        for key, value in re.findall(r'data-told="(\w+)">([^<]*)<', text):
+            if want[lang][key] != value: wrong.append(f'{lang} {key}: the page says "{value}", the recording "{want[lang][key]}"')
+        for a, b in (('good', ''), ('bad', '')):
+            n = want[lang][a].split()[0]
+            if any(n not in x for x in re.findall(r'(?<![\w-])alt="([^"]*(?:328|gripper closes)[^"]*)"', text)): wrong.append(f'{lang}: the description of the picture does not say {n}')
+    if wrong: raise SystemExit('_src/index.html and the recording it shows do not say the same:\n  ' + '\n  '.join(wrong))
+
+
 def build():
     names = [n for n, _, _ in PAGES]
     there = sorted(f for f in os.listdir(SRC) if f.endswith('.html') and f != '404.html' and not f.startswith('_'))
     if sorted(names) != there: raise SystemExit(f'the sources in _src are {there} and PAGES in tools/build_site.py lists {sorted(names)}')
-    assets = {p: hashlib.sha1(read(os.path.join(ROOT, p.replace('/', os.sep))).encode('utf-8')).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js')}
+    assets = {p: hashlib.sha1(read(os.path.join(ROOT, p.replace('/', os.sep))).encode('utf-8')).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js', 'assets/js/trace.js', 'assets/js/recording.js')}
     sources = {n: read(os.path.join(SRC, n)) for n in names + ['404.html']}
     header, footer = read(os.path.join(SRC, '_header.html')), read(os.path.join(SRC, '_footer.html'))
     one_release({**sources, '_header.html': header})
+    told(sources, assets)
+    map_is_right(sources)
     sources.update({n: chrome(n, sources[n], header, footer) for n in names})
     out = {}
     for name, en, it in PAGES:

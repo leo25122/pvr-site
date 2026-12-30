@@ -30,10 +30,9 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Scheda tecnica del server","item":"https://www.processvaluerecorder.com/it/datasheet-scada.html"}]}</script>
 </head>
 <body>
@@ -51,6 +50,7 @@
           <a href="drives.html"><b>Drive elettrici</b><span>ABB, SINAMICS e altri</span></a>
           <a href="network.html"><b>Browser e altri PC</b><span>La registrazione vista da un altro posto</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+          <a href="functions.html"><b>Tutte le funzioni</b><span>Una mappa da esplorare</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -84,6 +84,7 @@
     <a href="drives.html">Drive elettrici</a>
     <a href="network.html">Browser e altri PC</a>
     <a href="connection.html">Collegamento e limiti</a>
+    <a href="functions.html">Tutte le funzioni</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
       <a href="licence.html">Licenza</a>
@@ -123,7 +124,7 @@
     <div class="doc">
 
       <aside class="toc" data-spy>
-        <h4>Indice</h4>
+        <h2>Indice</h2>
         <ol>
           <li><a href="#panoramica">Panoramica</a></li>
           <li><a href="#architettura">Architettura</a></li>
@@ -151,7 +152,7 @@
         <article class="doc-sec" id="panoramica">
           <h2>1. Panoramica</h2>
           <p>
-            PVR SCADA Server è il server sempre acceso della famiglia PVR. Gira come servizio di Windows su un PC della rete di impianto, legge i PLC con un motore proprio (protocollo S7 per nome o per indirizzo, oppure OPC UA), tiene la tabella dei tag, lo storico, gli allarmi, gli utenti e le pagine, e serve tutto ai browser. È un prodotto distinto da PVR, il registratore e analizzatore di segnali: i due si installano dallo stesso setup e si scambiano i dati tramite file (esportazione dello storico come registrazione .drug).
+            PVR SCADA Server è il server sempre acceso della famiglia PVR. Gira come servizio di Windows su un PC della rete di impianto, legge i PLC con un motore proprio (protocollo S7 per nome o per indirizzo, oppure OPC UA), tiene la tabella dei tag, lo storico, gli allarmi, gli utenti e le pagine, e serve tutto ai browser. È un programma distinto da PVR, il registratore e analizzatore di segnali: i due si installano dallo stesso setup e si scambiano i dati tramite file (esportazione dello storico come registrazione .drug).
           </p>
           <h3>Utilizzi previsti</h3>
           <ul>
@@ -232,7 +233,7 @@
             </tr>
             <tr>
               <td>Certificati</td>
-              <td>il certificato del server OPC UA è mostrato e reso fidato a mano, mai da solo (<span class="mono">pki\trusted</span> nella cartella dei dati); il certificato dello SCADA va fidato sul PLC</td>
+              <td>il certificato del server OPC UA è mostrato e va approvato a mano, mai in automatico (<span class="mono">pki\trusted</span> nella cartella dei dati); il certificato dello SCADA va reso attendibile sul PLC</td>
             </tr>
             <tr>
               <td>Tag</td>
@@ -297,7 +298,7 @@
         <!-- 5 ─────────────────────────────────────────────────────────── -->
         <article class="doc-sec" id="pagine">
           <h2>5. Pagine ed editor</h2>
-          <p>Le pagine sono i sinottici disegnati nell'editor del server. Gli operatori vedono la versione pubblicata, scalata alla finestra, viva con i valori del PLC; i progettisti lavorano sulla bozza.</p>
+          <p>Le pagine sono i sinottici disegnati nell'editor del server. Gli operatori vedono la versione pubblicata, scalata alla finestra, aggiornata dal vivo con i valori del PLC; i progettisti lavorano sulla bozza.</p>
           <table class="spec">
             <tr>
               <td>Oggetti (17 tipi)</td>
@@ -317,7 +318,7 @@
             </tr>
             <tr>
               <td>Versioni</td>
-              <td>ogni salvataggio è una versione con ora e autore; un salvataggio su una versione vecchia è rifiutato (409), mai sovrascritto; ogni versione si ripristina come nuova bozza; «Pubblica» rende una versione quella che tutti vedono; una pagina pubblicata compare da sola su ogni browser</td>
+              <td>ogni salvataggio è una versione con ora e autore; un salvataggio partito da una versione vecchia è rifiutato (409) e non sovrascrive nulla; ogni versione si ripristina come nuova bozza; «Pubblica» rende una versione quella che tutti vedono; una pagina pubblicata compare da sola su ogni browser</td>
             </tr>
             <tr>
               <td>Libreria e copie</td>
@@ -345,7 +346,7 @@
             </tr>
             <tr>
               <td>Scrittura</td>
-              <td>journal con record da 24 byte controllati, scritto nella cartella principale e nella seconda copia insieme, forzato su disco ogni secondo; se un disco non risponde (5 s per scrittura) l'altro continua; se nessuno risponde i punti aspettano in memoria, fino a 2 000 000, e la copia rimasta indietro si rimette in pari da sola</td>
+              <td>journal con record da 24 byte controllati, scritto nella cartella principale e, se è impostata, nella seconda copia insieme, forzato su disco ogni secondo; se un disco non risponde (5 s per scrittura) l'altro continua; se nessuno risponde i punti aspettano in memoria, fino a 2 000 000, e la copia rimasta indietro si rimette in pari da sola</td>
             </tr>
             <tr>
               <td>Segmenti</td>
@@ -357,7 +358,7 @@
             </tr>
             <tr>
               <td>Seconda copia</td>
-              <td>una cartella su un altro disco o una condivisione di rete (Salute → Cambia…, dal PC del server; vale dal riavvio); ogni punto e ogni copia della configurazione vanno in entrambe</td>
+              <td>facoltativa: una cartella su un altro disco o una condivisione di rete (Salute → Cambia…, dal PC del server; vale dal riavvio); ogni punto e ogni copia della configurazione vanno in entrambe</td>
             </tr>
             <tr>
               <td>Conservazione</td>
@@ -380,7 +381,7 @@
           <table class="spec">
             <tr>
               <td>Vista Trend</td>
-              <td>fino a 8 tag su un grafico, da 10 minuti a 7 giorni fino ad adesso, «segui dal vivo», cursore che legge ogni traccia, bit su corsie sottili; i periodi lunghi sono ridotti tenendo il minimo e il massimo veri dei punti grezzi</td>
+              <td>fino a 8 tag su un grafico, da 10 minuti a 7 giorni fino ad adesso, «segui il live», cursore che legge ogni traccia, bit su corsie sottili; i periodi lunghi sono ridotti tenendo il minimo e il massimo veri dei punti grezzi</td>
             </tr>
             <tr>
               <td>Esportazione CSV</td>
@@ -407,11 +408,11 @@
             </tr>
             <tr>
               <td>Vita di un allarme</td>
-              <td>in attesa → attivo (dopo il ritardo) → confermato (con commento) → rientrato (oltre l'isteresi); una nuova salita dopo il rientro è un nuovo episodio; un tag senza valore valido non muove nulla, salvo la regola «nessun valore valido»; gli allarmi attivi allo stop sono ripresi all'avvio</td>
+              <td>in attesa → attivo (dopo il ritardo) → confermato (con commento) → rientrato (oltre l'isteresi); una nuova attivazione dopo il rientro è un nuovo episodio; un tag senza valore valido non muove nulla, salvo la regola «nessun valore valido»; gli allarmi attivi allo stop sono ripresi all'avvio</td>
             </tr>
             <tr>
               <td>Tempesta</td>
-              <td>oltre 30 salite al minuto su una linea gli episodi sono contati, non scritti uno per uno, fino alla fine del minuto</td>
+              <td>oltre 30 attivazioni al minuto su una linea gli episodi sono contati, non scritti uno per uno, fino alla fine del minuto</td>
             </tr>
             <tr>
               <td>Storico</td>
@@ -423,7 +424,7 @@
             </tr>
             <tr>
               <td>Webhook</td>
-              <td>ogni evento (salita, rientro, conferma) dalla priorità scelta come POST JSON (nome, testo, priorità, gruppo, tag, valore, ora, chi) a un indirizzo impostato in Salute; al massimo 60 al minuto; un invio fallito è ritentato tre volte e poi contato</td>
+              <td>ogni evento (attivazione, rientro, conferma) dalla priorità scelta come POST JSON (nome, testo, priorità, gruppo, tag, valore, ora, chi) a un indirizzo impostato in Salute; al massimo 60 al minuto; un invio fallito ha in tutto tre tentativi, poi è contato come fallito</td>
             </tr>
             <tr>
               <td>Email</td>
@@ -438,7 +439,7 @@
           <table class="spec">
             <tr>
               <td>Quando è permessa</td>
-              <td>solo per un tag che il progettista ha segnato scrivibile (mai un tag calcolato), entro il suo minimo e massimo, da chi può comandare (il PC del server; gli altri PC con la password dei comandi; con gli utenti, ruolo Operatore o superiore), dopo la conferma del pulsante; il server ricontrolla tutto</td>
+              <td>solo per un tag che il progettista ha segnato scrivibile (mai un tag calcolato), entro il suo minimo e massimo, da chi può comandare (il PC del server; gli altri PC con la password dei comandi; con gli utenti, ruolo Operatore o superiore); il pulsante chiede conferma, salvo che il progettista l'abbia tolta; il server ricontrolla permessi e limiti</td>
             </tr>
             <tr>
               <td>Due passi</td>
@@ -450,7 +451,7 @@
             </tr>
             <tr>
               <td>Registro</td>
-              <td>ogni tentativo, accettato o rifiutato, in un registro in sola aggiunta (utente o PC, ora, tag, valore, esito; vista Registro dell'editor) e nell'audit</td>
+              <td>ogni tentativo, accettato o rifiutato, in un registro in sola aggiunta (utente o PC, ora, tag, valore, esito; vista Registro dell'editor); le scritture mandate al PLC anche nell'audit</td>
             </tr>
           </table>
           <div class="note warn">
@@ -465,7 +466,7 @@
           <table class="spec">
             <tr>
               <td>Senza login</td>
-              <td>un server nuovo si apre subito: <span class="mono">/</span> per guardare, <span class="mono">/editor</span> per modificare. Tre protezioni facoltative, ognuna con una password e nessun nome: visualizzazione, editor, comandi al PLC dagli altri PC. Le impostazioni del server (licenza, certificato, posta, seconda copia) solo dal suo PC</td>
+              <td>un server nuovo si apre subito: <span class="mono">/</span> per guardare, <span class="mono">/editor</span> per modificare. Tre protezioni facoltative, ognuna con una password e nessun nome: visualizzazione, editor, comandi al PLC e conferme degli allarmi dagli altri PC (finché la terza è spenta, solo dal PC del server). Le impostazioni del server (licenza, certificato, posta, seconda copia) solo dal suo PC</td>
             </tr>
             <tr>
               <td>Recupero</td>
@@ -473,7 +474,7 @@
             </tr>
             <tr>
               <td>Utenti (facoltativi)</td>
-              <td>nomi e ruoli, accesi da «PVR SCADA access»; un server che li aveva già li tiene dopo l'aggiornamento · <b>Visualizzatore</b> guarda tutto, non cambia nulla · <b>Operatore</b> usa i pulsanti delle pagine (scrive i tag permessi, conferma gli allarmi) · <b>Manutentore</b> legge anche il log del server e il registro delle scritture · <b>Progettista</b> modifica linee, tag, pagine e allarmi · <b>Amministratore</b> tutto, utenti e impostazioni compresi</td>
+              <td>nomi e ruoli, accesi da «PVR SCADA access»; un server che li aveva già li tiene dopo l'aggiornamento · <b>Visualizzatore</b> guarda tutto, non cambia nulla · <b>Operatore</b> usa i pulsanti delle pagine (scrive i tag permessi, conferma gli allarmi) · <b>Manutentore</b> legge anche il log del server · <b>Progettista</b> modifica linee, tag, pagine e allarmi · <b>Amministratore</b> tutto, utenti e impostazioni compresi</td>
             </tr>
             <tr>
               <td>Account</td>
@@ -504,7 +505,7 @@
             </tr>
             <tr>
               <td>Browser</td>
-              <td>cookie di sessione HttpOnly e stretti al sito; il canale dal vivo controlla l'origine della pagina; gli script delle pagine girano in una sandbox senza accesso alla sessione; nessun componente scaricato da internet</td>
+              <td>cookie di sessione HttpOnly e SameSite=Strict; il canale dal vivo controlla l'origine della pagina; gli script delle pagine girano in una sandbox senza accesso alla sessione; nessun componente scaricato da internet</td>
             </tr>
             <tr>
               <td>Rete</td>
@@ -523,11 +524,11 @@
             </tr>
             <tr>
               <td>Modalità aiuto</td>
-              <td>pulsante ? o F1: puntare un comando mostra cosa fa, cliccarlo mostra invece di eseguire; 364 spiegazioni, controllate dalla prova automatica a ogni versione (un comando senza spiegazione fa fallire la prova)</td>
+              <td>pulsante ? o F1: puntando un comando si vede che cosa fa; cliccandolo compare la spiegazione e il comando non viene eseguito; 379 spiegazioni, controllate dalla prova automatica a ogni versione (un comando senza spiegazione fa fallire la prova)</td>
             </tr>
             <tr>
               <td>Manuale</td>
-              <td>servito dal server (pulsante Manuale, Maiusc+F1, voce del menu Start): 14 capitoli in inglese e italiano, tre scritti dal programma (ogni comando, ogni oggetto con le proprietà, azioni e regole), ricerca in tutto il manuale, stampa, apertura sul capitolo della vista in uso</td>
+              <td>servito dal server (pulsante Manuale, Maiusc+F1, voce del menu Start): 15 capitoli in inglese e italiano, tre scritti dal programma (ogni comando, ogni oggetto con le proprietà, azioni e regole), ricerca in tutto il manuale, stampa, apertura sul capitolo della vista in uso</td>
             </tr>
           </table>
         </article>
@@ -542,7 +543,7 @@
             </tr>
             <tr>
               <td>Licenza</td>
-              <td>un file di licenza .pvrlic della famiglia PVR con edizione SCADA, legato al codice macchina del server (lo stesso della finestra About di PVR) e a un numero di tag, a tempo o senza scadenza; si incolla in Salute → Licenza → Enter a licence… (dal PC del server; con gli utenti, amministratori), controllata su firma, codice macchina, edizione e date, valida subito; i browser collegati non contano</td>
+              <td>un file di licenza .pvrlic della famiglia PVR con edizione SCADA, legato al codice macchina del server (lo stesso della finestra About di PVR) e a un numero di tag, a tempo o senza scadenza; si incolla in Salute → Licenza → Inserisci una licenza… (dal PC del server; con gli utenti, amministratori), controllata su firma, codice macchina, edizione e date, valida subito; i browser collegati non contano</td>
             </tr>
             <tr>
               <td>Numero di tag</td>
@@ -566,7 +567,7 @@
           <table class="spec">
             <tr>
               <td>PC server</td>
-              <td>Windows 10 o 11 a 64 bit (anche una VM); il runtime .NET è incluso nel setup; accesso IP alle CPU; spazio disco per lo storico (dipende dai tag e dai loro cambiamenti; il server si ferma da solo sotto 2 GB liberi togliendo i giorni più vecchi). Nel banco di prova il server usa circa 120 MB di memoria con 1 000 tag a 100 ms e un browser collegato</td>
+              <td>Windows 10 o 11 a 64 bit (anche una VM); il runtime .NET è incluso nel setup; accesso IP alle CPU; spazio disco per lo storico (dipende dai tag e dai loro cambiamenti; sotto 2 GB liberi il server elimina da solo i giorni più vecchi). Nel banco di prova il server usa circa 120 MB di memoria con 1 000 tag a 100 ms e un browser collegato</td>
             </tr>
             <tr>
               <td>PC operatore</td>
@@ -574,7 +575,7 @@
             </tr>
             <tr>
               <td>Setup</td>
-              <td><span class="mono">PVR_Setup_v3.3.0.exe</span> (un solo file per PVR e PVR SCADA Server; si scelgono i componenti): il server si installa per l'utente di Windows, con l'opzione «Installa e avvia il servizio di Windows» (diritti di amministratore chiesti una volta: registra il servizio, lo avvia, apre la porta 8086 nel firewall). Senza l'opzione, Start → PVR SCADA Server → Install the service la fa dopo. Installazione silenziosa per l'IT: <span class="mono">PVR_Setup_v3.3.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
+              <td><span class="mono">PVR_Setup_v3.3.0.exe</span> (un solo file per PVR e PVR SCADA Server; si scelgono i componenti): il server si installa per l'utente di Windows, con l'opzione «Installa e avvia il servizio di Windows» (diritti di amministratore chiesti una volta: registra il servizio, lo avvia, apre la porta 8086 nel firewall). Senza l'opzione, lo si installa dopo con Start → PVR SCADA Server → Install the service. Installazione silenziosa per l'IT: <span class="mono">PVR_Setup_v3.3.0.exe /VERYSILENT /COMPONENTS=scada /TASKS=service</span></td>
             </tr>
             <tr>
               <td>Primo avvio</td>
@@ -619,30 +620,30 @@
             <tr><td>Tipi di tag</td><td>16 (BOOL … TIME)</td></tr>
             <tr><td>Ciclo per tag</td><td>50 ms – 1 h</td></tr>
             <tr><td>Funzioni delle formule</td><td>175</td></tr>
-            <tr><td>Spinta dei valori</td><td>~0.25 s</td></tr>
+            <tr><td>Spinta dei valori</td><td><span>~0,25 s</span></td></tr>
             <tr><td>Tipi di oggetto / proprietà</td><td>17 / 106</td></tr>
-            <tr><td>Oggetti per pagina · livelli</td><td>5 000 · 32</td></tr>
+            <tr><td>Oggetti per pagina · livelli</td><td><span>5 000 · 32</span></td></tr>
             <tr><td>Storico: record · fsync</td><td>24 B · 1 s</td></tr>
             <tr><td>Storico: blocco · parità</td><td>16 KB · 1 / 16</td></tr>
-            <tr><td>Coda in memoria</td><td>2 000 000 pt</td></tr>
+            <tr><td>Coda in memoria</td><td><span>2 000 000 pt</span></td></tr>
             <tr><td>Conservazione · disco minimo</td><td>365 d · 2 GB</td></tr>
             <tr><td>Controllo giornaliero</td><td>40 MB/s</td></tr>
             <tr><td>Trend: tag · periodo</td><td>8 · 10 min – 7 d</td></tr>
-            <tr><td>CSV · .drug per esportazione</td><td>5 M righe · 50 M valori / 500 canali</td></tr>
-            <tr><td>Allarmi: priorità · storico</td><td>4 · 200 000</td></tr>
-            <tr><td>Tempesta</td><td>30 / min / linea</td></tr>
-            <tr><td>Webhook · email</td><td>60 / min · 3 / min + aggregata</td></tr>
+            <tr><td>CSV · .drug per esportazione</td><td><span>5 M righe · 50 M valori / 500 canali</span></td></tr>
+            <tr><td>Allarmi: priorità · storico</td><td><span>4 · 200 000</span></td></tr>
+            <tr><td>Tempesta</td><td><span>30 / min / linea</span></td></tr>
+            <tr><td>Webhook · email</td><td><span>60 / min · 3 / min + aggregata</span></td></tr>
             <tr><td>Due passi · ritiro scrittura</td><td>20 s · 4 s</td></tr>
             <tr><td>Protezioni facoltative · ruoli</td><td>3 · 5</td></tr>
-            <tr><td>Password · PBKDF2</td><td>≥ 8 · 200 000</td></tr>
-            <tr><td>Blocco accessi</td><td>5 / min / nome · 30 / min / IP</td></tr>
+            <tr><td>Password · PBKDF2</td><td><span>≥ 8 · 200 000</span></td></tr>
+            <tr><td>Blocco accessi</td><td><span>5 / min / nome · 30 / min / IP</span></td></tr>
             <tr><td>Sessione</td><td>12 h</td></tr>
-            <tr><td>Audit</td><td>100 000</td></tr>
+            <tr><td>Audit</td><td><span>100 000</span></td></tr>
             <tr><td>Certificato del server</td><td><span>5 anni · rinnovo 30 giorni prima</span></td></tr>
-            <tr><td>Lingue · spiegazioni · capitoli</td><td>2 · 364 · 14</td></tr>
+            <tr><td>Lingue · spiegazioni · capitoli</td><td>2 · 379 · 15</td></tr>
             <tr><td>Valutazione</td><td>30 d</td></tr>
             <tr><td>Dati</td><td>%ProgramData%\PVRScada</td></tr>
-            <tr><td>Setup</td><td>PVR_Setup_v3.3.0.exe · 81.7 MB</td></tr>
+            <tr><td>Setup</td><td><span>PVR_Setup_v3.3.0.exe · 81,7 MB</span></td></tr>
           </table>
           <p style="color:var(--ink-3);font-size:.92rem">I numeri di prova (1 000 tag a 100 ms, 50 browser, 0,25 s, anno simulato) vengono dal banco di prova del prodotto con una CPU simulata e sono riportati come misure di laboratorio; i tempi su un impianto dipendono dal controllore e dalla rete.</p>
         </article>
@@ -661,7 +662,7 @@
         <p>Registratore e analizzatore di segnali per PLC S7 e drive elettrici, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Prodotto</h4>
+        <h2>Prodotto</h2>
         <ul>
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
@@ -669,13 +670,14 @@
           <li><a href="drives.html">Drive elettrici</a></li>
           <li><a href="network.html">Browser e altri PC</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="functions.html">Tutte le funzioni</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
           <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Risorse</h4>
+        <h2>Risorse</h2>
         <ul>
           <li><a href="quickstart.html">Guida rapida</a></li>
           <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
@@ -685,7 +687,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h2>Contatti</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
           <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
@@ -696,7 +698,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
@@ -708,6 +710,7 @@
     <div class="legal">
       <p><span>PVR SCADA Server · scheda tecnica DS-PVRS-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation. ABB e i nomi degli altri costruttori di azionamenti e dei loro prodotti sono marchi dei rispettivi titolari, citati solo per dire quali apparecchi si possono leggere: nessuna affiliazione, sponsorizzazione o approvazione.</p>
+      <p class="none">Questo sito non usa cookie e non raccoglie statistiche sulle visite.</p>
     </div>
   </div>
 </footer>

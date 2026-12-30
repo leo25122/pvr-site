@@ -16,6 +16,7 @@ Rules that must stay:
 3. Only demonstration data: the block "Line_Data" of the simulated CPU, or the bench's own signals. Never a plant's names.
 
 The sources are not in the repository: D:\\App\\PVR\\Screenshot. How they are taken: D:\\App\\PVR\\_tools\\pictures.
+The recording of the home page: tools/make_recording.py, from the files in D:\\App\\PVR\\_tools\\sito_registrazione.
 """
 
 import os, sys
@@ -35,8 +36,23 @@ JOBS = [
     ("app-toolbar",         L("live_list"),        (0, 0, 1424, 112),      1516),
     ("app-io",              L("live_list"),        (300, 112, 1113, 740),  1022),
     ("tip-folder",          L("live_list"),        (452, 40, 768, 68),     316),
+    ("app-tree",            L("live_list"),        (0, 114, 300, 440),     300),      # the browser: blocks and tags of the CPU
+    ("names-buttons",       L("live_list"),        (0, 114, 300, 208),     300),      # Import, TIA project, Open export, Save export, read again
+    ("app-acquisition",     L("live_list"),        (1114, 118, 1424, 364), 310),      # above the LOG panel
     ("app-charts",          L("live_chart"),       (211, 170, 752, 697),   1022),
     ("app-charts-wide",     L("live_chart_wide"),  (0, 0, 1182, 498),      1516),     # cut above the status bar: it named a folder of this PC
+    ("web-page",            L("web_page"),         (0, 0, 1180, 700),      1180),     # the web page of PVR (Edge headless)
+    # -- the home page: a part of a window, at its own size --
+    ("home-recording",      L("live_chart"),       (212, 213, 752, 521),   1120),
+    ("home-connection",     L("live_list"),        (302, 120, 1114, 584),  1120),
+    ("home-analysis",       A("02_step_response"), (262, 215, 1050, 665),  1120),
+    ("home-drives",         L("drive_detail"),     (284, 48, 1264, 608),   1120),
+    # -- the recording of the home page (harness scenario STOP), opened in the program --
+    ("stop-in-pvr",         L("main_line_stop"),   (0, 0, 1484, 1020),     1516),
+    ("analysis",            A("05_line_stop"),     (0, 0, 1384, 820),      1516),
+    ("analysis-summary",    A("05_line_stop"),     (0, 190, 262, 780),     262),
+    ("analysis-2",          A("06_line_stop_delay"), (0, 0, 1384, 820),    1516),
+    ("analysis-markers",    A("06_line_stop_delay"), (284, 48, 1384, 745), 1516),
     # -- dialogs, drawn by the program itself (--uisnap) --
     ("dialog-fastcapture",  L("TraceDb"),     None,                   624),
     ("dialog-s7",           L("S7Settings_3.3"),  None,               544),

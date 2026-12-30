@@ -31,10 +31,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Server datasheet","item":"https://www.processvaluerecorder.com/datasheet-scada.html"}]}</script>
 </head>
 <body>
@@ -52,6 +51,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -63,7 +63,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html" class="here" aria-current="page"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -85,6 +85,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -92,7 +93,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html" class="here" aria-current="page">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -124,7 +125,7 @@
     <div class="doc">
 
       <aside class="toc" data-spy>
-        <h4>Contents</h4>
+        <h2>Contents</h2>
         <ol>
           <li><a href="#panoramica">Overview</a></li>
           <li><a href="#architettura">Architecture</a></li>
@@ -152,7 +153,7 @@
         <article class="doc-sec" id="panoramica">
           <h2>1. Overview</h2>
           <p>
-            PVR SCADA Server is the always-on server of the PVR family. It runs as a Windows service on a PC of the plant network, reads the PLCs with its own engine (S7 protocol by name or by address, or OPC UA), keeps the tag table, the history, the alarms, the users and the pages, and serves everything to the browsers. It is a product distinct from PVR, the signal recorder and analyser: the two install from the same setup and exchange data through files (export of the history as a .drug recording).
+            PVR SCADA Server is the always-on server of the PVR family. It runs as a Windows service on a PC of the plant network, reads the PLCs with its own engine (S7 protocol by name or by address, or OPC UA), keeps the tag table, the history, the alarms, the users and the pages, and serves everything to the browsers. It is a program distinct from PVR, the signal recorder and analyser: the two install from the same setup and exchange data through files (export of the history as a .drug recording).
           </p>
           <h3>Intended use</h3>
           <ul>
@@ -237,7 +238,7 @@
             </tr>
             <tr>
               <td>Tags</td>
-              <td>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s finds out a silent server; writes converted to the node's type and read back</td>
+              <td>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s detects a silent server; writes converted to the node's type and read back</td>
             </tr>
           </table>
           <h3>Lines to electric drives (reading only)</h3>
@@ -298,7 +299,7 @@
         <!-- 5 ─────────────────────────────────────────────────────────── -->
         <article class="doc-sec" id="pagine">
           <h2>5. Pages and editor</h2>
-          <p>Pages are the synoptics drawn in the server's editor. Operators see the published version, scaled to the window, alive with the PLC values; designers work on the draft.</p>
+          <p>Pages are the synoptics drawn in the server's editor. Operators see the published version, scaled to the window, with the PLC values updating live; designers work on the draft.</p>
           <table class="spec">
             <tr>
               <td>Objects (17 types)</td>
@@ -318,7 +319,7 @@
             </tr>
             <tr>
               <td>Versions</td>
-              <td>every save is a version with time and author; a save on a stale version is refused (409), never overwritten; any version is restored as a new draft; "Publish" makes a version the one everybody sees; a published page appears by itself on every browser</td>
+              <td>every save is a version with time and author; a save made from a stale version is refused (409), so it never overwrites newer work; any version is restored as a new draft; "Publish" makes a version the one everybody sees; a published page appears by itself on every browser</td>
             </tr>
             <tr>
               <td>Library and copies</td>
@@ -346,7 +347,7 @@
             </tr>
             <tr>
               <td>Writing</td>
-              <td>a journal of checked 24-byte records, written to the main folder and the second copy together, forced to disk every second; if one disk does not answer (5 s per write) the other goes on; if neither answers the points wait in memory, up to 2,000,000, and the copy left behind catches up by itself</td>
+              <td>a journal of checked 24-byte records, written to the main folder and, if one is set, to the second copy together, forced to disk every second; if one disk does not answer (5 s per write) the other goes on; if neither answers the points wait in memory, up to 2,000,000, and the copy left behind catches up by itself</td>
             </tr>
             <tr>
               <td>Segments</td>
@@ -358,7 +359,7 @@
             </tr>
             <tr>
               <td>Second copy</td>
-              <td>a folder on another disk or a network share (Health → Change…, on the server's PC; applies from the restart); every point and every configuration backup goes to both</td>
+              <td>optional: a folder on another disk or a network share (Health → Change…, on the server's PC; applies from the restart); every point and every configuration backup goes to both</td>
             </tr>
             <tr>
               <td>Retention</td>
@@ -408,7 +409,7 @@
             </tr>
             <tr>
               <td>Life of an alarm</td>
-              <td>pending → active (after the delay) → acknowledged (with a comment) → cleared (past the hysteresis); a new rise after a clear is a new episode; a tag without a valid value moves nothing, except the "no valid value" rule; alarms active at stop are taken back at start</td>
+              <td>pending → active (after the delay) → acknowledged (with a comment) → cleared (past the hysteresis); a new rise after a clear is a new episode; a tag without a valid value moves nothing, except the "no valid value" rule; alarms active at stop are restored at start</td>
             </tr>
             <tr>
               <td>Storm</td>
@@ -420,11 +421,11 @@
             </tr>
             <tr>
               <td>Where they show</td>
-              <td>banner in the top bar (active, to acknowledge, colour of the highest priority), Alarms view (single or all acknowledge, per-browser sound, history, definitions), alarm list object on the pages, automatic opening of a page on an alarm bit</td>
+              <td>banner in the top bar (active, to acknowledge, colour of the highest priority), Alarms view (acknowledge one or all, per-browser sound, history, definitions), alarm list object on the pages, automatic opening of a page on an alarm bit</td>
             </tr>
             <tr>
               <td>Webhook</td>
-              <td>every event (raised, cleared, acknowledged) from the chosen priority as a JSON POST (name, text, priority, group, tag, value, time, who) to an address set in Health; at most 60 a minute; a failed post is retried three times and then counted</td>
+              <td>every event (raised, cleared, acknowledged) from the chosen priority as a JSON POST (name, text, priority, group, tag, value, time, who) to an address set in Health; at most 60 a minute; a failed post gets three attempts in all and is then counted as failed</td>
             </tr>
             <tr>
               <td>Email</td>
@@ -439,7 +440,7 @@
           <table class="spec">
             <tr>
               <td>When it is allowed</td>
-              <td>only for a tag the designer marked writable (never a calculated tag), within its minimum and maximum, by who may command (the server's own PC; the other PCs with the commands password; with users, the Operator role or above), after the button's confirmation; the server checks everything again</td>
+              <td>only for a tag the designer marked writable (never a calculated tag), within its minimum and maximum, by whoever may command (the server's own PC; the other PCs with the commands password; with users, the Operator role or above); the button asks for a confirmation unless the designer switched it off; the server checks permissions and limits again</td>
             </tr>
             <tr>
               <td>Two steps</td>
@@ -447,11 +448,11 @@
             </tr>
             <tr>
               <td>Execution</td>
-              <td>by the line's thread, confirmed by the CPU (S7 "write var"; OPC UA with the node's type), tag read back at once; a write not done within 4 s is withdrawn and said so (if it had already left for the CPU the server waits up to 10 s more and reports "done after the 4 s")</td>
+              <td>by the line's thread, confirmed by the CPU (S7 "write var"; OPC UA with the node's type), tag read back at once; a write not done within 4 s is withdrawn, and the server says so (if it had already left for the CPU the server waits up to 10 s more and reports "done after the 4 s")</td>
             </tr>
             <tr>
               <td>Register</td>
-              <td>every attempt, accepted or refused, in an append-only register (user or PC, time, tag, value, outcome; the editor's Audit view) and in the audit</td>
+              <td>every attempt, accepted or refused, in an append-only register (user or PC, time, tag, value, outcome; the editor's Audit view); writes sent to the PLC in the audit too</td>
             </tr>
           </table>
           <div class="note warn">
@@ -466,7 +467,7 @@
           <table class="spec">
             <tr>
               <td>Without a sign-in</td>
-              <td>a new server opens at once: <span class="mono">/</span> to look, <span class="mono">/editor</span> to change. Three optional protections, each with one password and no name: viewing, editor, commands to the PLC from the other PCs. The server's settings (licence, certificate, mail, second copy) only from its own PC</td>
+              <td>a new server opens at once: <span class="mono">/</span> to look, <span class="mono">/editor</span> to change. Three optional protections, each with one password and no name: viewing, editor, commands to the PLC and alarm acknowledgements from the other PCs (while the third is off, only from the server's own PC). The server's settings (licence, certificate, mail, second copy) only from its own PC</td>
             </tr>
             <tr>
               <td>Recovery</td>
@@ -474,11 +475,11 @@
             </tr>
             <tr>
               <td>Users (optional)</td>
-              <td>names and roles, switched on from "PVR SCADA access"; a server that already had them keeps them after the update · <b>Viewer</b> looks at everything, changes nothing · <b>Operator</b> uses the pages' buttons (writes allowed tags, acknowledges alarms) · <b>Maintainer</b> also reads the server log and the write register · <b>Designer</b> edits lines, tags, pages and alarms · <b>Administrator</b> everything, users and settings included</td>
+              <td>names and roles, switched on from "PVR SCADA access"; a server that already had them keeps them after the update · <b>Viewer</b> looks at everything, changes nothing · <b>Operator</b> uses the pages' buttons (writes allowed tags, acknowledges alarms) · <b>Maintainer</b> also reads the server log · <b>Designer</b> edits lines, tags, pages and alarms · <b>Administrator</b> everything, users and settings included</td>
             </tr>
             <tr>
               <td>Accounts</td>
-              <td>name, a password of at least 8 characters (kept with PBKDF2, 200,000 iterations), role, language; a disabled user or one whose password was changed is signed out at once; the last administrator cannot be taken away</td>
+              <td>name, a password of at least 8 characters (kept with PBKDF2, 200,000 iterations), role, language; a disabled user or one whose password was changed is signed out at once; the last administrator cannot be removed or disabled</td>
             </tr>
             <tr>
               <td>Sign-ins</td>
@@ -505,7 +506,7 @@
             </tr>
             <tr>
               <td>Browsers</td>
-              <td>HttpOnly session cookies strict to the site; the live channel checks the page's origin; page scripts run in a sandbox with no access to the session; no component downloaded from the internet</td>
+              <td>HttpOnly, SameSite=Strict session cookies; the live channel checks the page's origin; page scripts run in a sandbox with no access to the session; no component downloaded from the internet</td>
             </tr>
             <tr>
               <td>Network</td>
@@ -524,11 +525,11 @@
             </tr>
             <tr>
               <td>Help mode</td>
-              <td>? button or F1: pointing at a control shows what it does, clicking it shows instead of acting; 364 explanations, checked by the automatic test at every version (a control without an explanation fails the test)</td>
+              <td>? button or F1: pointing at a control shows what it does; clicking it shows the explanation instead of acting; 379 explanations, checked by the automatic test at every version (a control without an explanation fails the test)</td>
             </tr>
             <tr>
               <td>Manual</td>
-              <td>served by the server (Manual button, Shift+F1, Start menu entry): 14 chapters in English and Italian, three written by the program (every control, every object with its properties, actions and rules), search across the whole manual, print, opens on the chapter of the current view</td>
+              <td>served by the server (Manual button, Shift+F1, Start menu entry): 15 chapters in English and Italian, three written by the program (every control, every object with its properties, actions and rules), search across the whole manual, print, opens on the chapter of the current view</td>
             </tr>
           </table>
         </article>
@@ -620,30 +621,30 @@
             <tr><td>Tag types</td><td>16 (BOOL … TIME)</td></tr>
             <tr><td>Cycle per tag</td><td>50 ms – 1 h</td></tr>
             <tr><td>Formula functions</td><td>175</td></tr>
-            <tr><td>Value push</td><td>~0.25 s</td></tr>
+            <tr><td>Value push</td><td><span>~0.25 s</span></td></tr>
             <tr><td>Object types / properties</td><td>17 / 106</td></tr>
-            <tr><td>Objects per page · layers</td><td>5 000 · 32</td></tr>
+            <tr><td>Objects per page · layers</td><td><span>5,000 · 32</span></td></tr>
             <tr><td>History: record · fsync</td><td>24 B · 1 s</td></tr>
             <tr><td>History: block · parity</td><td>16 KB · 1 / 16</td></tr>
-            <tr><td>In-memory queue</td><td>2 000 000 pt</td></tr>
+            <tr><td>In-memory queue</td><td><span>2,000,000 pt</span></td></tr>
             <tr><td>Retention · minimum disk</td><td>365 d · 2 GB</td></tr>
             <tr><td>Daily check</td><td>40 MB/s</td></tr>
             <tr><td>Trends: tags · span</td><td>8 · 10 min – 7 d</td></tr>
-            <tr><td>CSV · .drug per export</td><td>5 M righe · 50 M valori / 500 canali</td></tr>
-            <tr><td>Alarms: priorities · history</td><td>4 · 200 000</td></tr>
-            <tr><td>Storm</td><td>30 / min / linea</td></tr>
-            <tr><td>Webhook · email</td><td>60 / min · 3 / min + aggregata</td></tr>
+            <tr><td>CSV · .drug per export</td><td><span>5 M rows · 50 M values / 500 channels</span></td></tr>
+            <tr><td>Alarms: priorities · history</td><td><span>4 · 200,000</span></td></tr>
+            <tr><td>Storm</td><td><span>30 / min / line</span></td></tr>
+            <tr><td>Webhook · email</td><td><span>60 / min · 3 / min + one summary</span></td></tr>
             <tr><td>Two steps · write withdrawal</td><td>20 s · 4 s</td></tr>
             <tr><td>Optional protections · roles</td><td>3 · 5</td></tr>
-            <tr><td>Password · PBKDF2</td><td>≥ 8 · 200 000</td></tr>
-            <tr><td>Sign-in lockout</td><td>5 / min / nome · 30 / min / IP</td></tr>
+            <tr><td>Password · PBKDF2</td><td><span>≥ 8 · 200,000</span></td></tr>
+            <tr><td>Sign-in lockout</td><td><span>5 / min / name · 30 / min / IP</span></td></tr>
             <tr><td>Session</td><td>12 h</td></tr>
-            <tr><td>Audit</td><td>100 000</td></tr>
+            <tr><td>Audit</td><td><span>100,000</span></td></tr>
             <tr><td>Server certificate</td><td><span>5 years · renewed 30 days before</span></td></tr>
-            <tr><td>Languages · explanations · chapters</td><td>2 · 364 · 14</td></tr>
+            <tr><td>Languages · explanations · chapters</td><td>2 · 379 · 15</td></tr>
             <tr><td>Evaluation</td><td>30 d</td></tr>
             <tr><td>Data</td><td>%ProgramData%\PVRScada</td></tr>
-            <tr><td>Setup</td><td>PVR_Setup_v3.3.0.exe · 81.7 MB</td></tr>
+            <tr><td>Setup</td><td><span>PVR_Setup_v3.3.0.exe · 81.7 MB</span></td></tr>
           </table>
           <p style="color:var(--ink-3);font-size:.92rem">The test figures (1,000 tags at 100 ms, 50 browsers, 0.25 s, simulated year) come from the product's test bench with a simulated CPU and are reported as laboratory measurements; the times on a plant depend on the controller and the network.</p>
         </article>
@@ -662,7 +663,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -670,23 +671,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -697,7 +699,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -709,6 +711,7 @@
     <div class="legal">
       <p><span>PVR SCADA Server · datasheet DS-PVRS-32</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

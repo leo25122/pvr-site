@@ -13,13 +13,14 @@ Support: <support@processvaluerecorder.com> · information and licences: <info@p
 _src/               the SOURCES of the pages: one file per page, both languages in it. Not served by GitHub Pages
                     (a folder whose name starts with _), and marked noindex in case it ever were
                     _header.html and _footer.html: the menu and the foot of every page, written once
-index.html          the home page: what PVR does, in short, the two setups, and the way to every other page
+index.html          the home page: a recording to touch, what PVR does, in short, the two setups, and the way to every other page
 recording.html      how to record, the Live window, speed, what the file guarantees
 analysis.html       markers and statistics, advanced analysis, computed channels with the 175 functions
 fastcapture.html    PVR FastCapture
 drives.html         electric drives: which ones, the question before connecting, how they are read
 network.html        the recording from a browser and from another PC with PVR
 connection.html     connections and CPUs, signal names, what PVR does not do
+functions.html      the map of every function (3D). NOT made here: see "The map of the functions"
 editions.html       Free and PRO, feature by feature
 licence.html        how to request a licence, for PVR and for the server
 download.html       the setups and the installation: version, file name, size and links of a release are here
@@ -43,13 +44,20 @@ EULA.txt, EULA_SCADA.txt, THIRD-PARTY-NOTICES*.txt   the legal texts of the inst
 assets/css/site.css one stylesheet: design tokens, components, animations
 assets/js/site.js   one script: language links, small-screen menu, lightbox, call-outs, function wall
 assets/js/functions.js   generated — the 175 expression functions the application accepts
+assets/js/trace.js       the recording on the home page: drawing, markers, zoom. No library
+assets/js/recording.js   generated — the samples of that recording, all of them, as PVR wrote them
+assets/recording/        that recording as a .drug file: the visitor opens it with the Free edition
+assets/functions/        generated — the map of the functions
+assets/fonts/            Barlow and Barlow Semi Condensed (SIL Open Font License): served by the site, nothing is asked to other addresses
 assets/img/         generated — every screenshot and campaign image the site uses (scada-*: the server's pages)
 tools/build_site.py      writes the pages from _src (below)
 tools/build-assets.py    regenerates assets/img from the original screenshots
+tools/make_recording.py  writes the recording of the home page from the rows PVR recorded
 ```
 
-No framework and no dependency beyond the Google Fonts stylesheet: the pages are plain HTML5, written by one Python
-script that needs no package.
+No framework and no dependency: the pages are plain HTML5, written by one Python script that needs no package. No page
+asks anything to another address: fonts, scripts and pictures are here (only the map of the functions carries a library, Three.js,
+inside its own file). There are no cookies and no statistics; the language chosen is kept in the browser.
 
 ## One source, one page per language
 
@@ -99,6 +107,20 @@ subject and the message begun, in the language of the page (`MAIL` in `tools/bui
 
 The home page used to hold everything. `MOVED` in `tools/build_site.py` says where each of its places went: old links such
 as `/#download` or `/#fastcapture`, from the program, the portal or a search engine, still arrive. Do not remove entries.
+
+## The recording on the home page
+
+It is a real one: PVR recorded a simulated line at 1 ms (harness scenario `STOP` of the product), and the page draws every sample of
+the file. `python tools/make_recording.py STOP_data.json recording.drug` writes the samples, copies the `.drug` and measures the
+numbers the page tells (delays, instants, pressures); **the build stops when a text of the home page says a number that is not the one
+measured**. The picture for browsers without scripts (`assets/img/rec-stop-*`) is a photograph of the same chart.
+
+## The map of the functions
+
+`functions.html`, `it/functions.html` and `assets/functions/` are made by the product's own tools, from the description of every
+function: `python _tools/funzioni/fai_pagina.py --sito --versione X.Y.Z` in the folder of the product, then `_tools/funzioni/sito`
+is copied over this one. `X.Y.Z` is the version customers can download: what is newer is left out. The build checks that the version is
+the one of the site and that the home page says the same numbers.
 
 ## Images
 

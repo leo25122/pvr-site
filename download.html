@@ -32,10 +32,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://www.processvaluerecorder.com/download.html"}]}</script>
 </head>
 <body>
@@ -53,6 +52,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -64,7 +64,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -86,6 +86,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -93,7 +94,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html" class="here" aria-current="page">Download</a>
@@ -111,6 +112,7 @@
 
 <section class="sec dark" id="download">
   <div class="wrap">
+    <h2 class="vh">The steps and the setups</h2>
     <div class="split wide-l indent">
       <ol class="process on-dark vertical">
         <li>
@@ -121,7 +123,7 @@
         <li>
           <div class="node">2</div>
           <h3>Install</h3>
-          <p>Choose the components: PVR, PVR SCADA Server or both. PVR installs for your Windows user; its web dashboard is optional. The server asks whether to install the Windows service: Windows asks for permission and the service starts on its own.</p>
+          <p>Choose the components: PVR, PVR SCADA Server or both. PVR installs for your Windows user; its web dashboard is optional. For the server, the Options page has a box that installs the Windows service: Windows asks for permission and the service starts on its own.</p>
         </li>
         <li>
           <div class="node">3</div>
@@ -149,7 +151,7 @@
           <a href="quickstart.html">Quick start</a> ·
           <a href="whats-new.html">What's new</a> ·
           <a href="datasheet.html">Datasheet</a> ·
-          <a href="scada.html#download">the server</a> ·
+          <a href="scada.html#download">The server</a> ·
           <span>no account required</span>
         </p>
       </div>
@@ -191,7 +193,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -199,23 +201,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -226,7 +229,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -238,6 +241,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

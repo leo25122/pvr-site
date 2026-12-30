@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/quickstart.html'+location.search+location.hash)})();</script>
-<title>Quick start: connect an S7 PLC and record | PVR – Process Value Recorder</title>
+<title>Quick start: connect an S7 PLC and record | PVR</title>
 <meta name="description" content="From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/quickstart.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/quickstart.html">
@@ -14,7 +14,7 @@
 <meta http-equiv="content-language" content="en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="Quick start: connect an S7 PLC and record | PVR – Process Value Recorder">
+<meta property="og:title" content="Quick start: connect an S7 PLC and record | PVR">
 <meta property="og:description" content="From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/quickstart.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-en.jpg">
@@ -31,10 +31,9 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Quick start","item":"https://www.processvaluerecorder.com/quickstart.html"}]}</script>
 </head>
 <body>
@@ -52,6 +51,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -63,7 +63,7 @@
           <a href="quickstart.html" class="here" aria-current="page"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -85,6 +85,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -92,7 +93,7 @@
     <a href="quickstart.html" class="here" aria-current="page">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -120,7 +121,7 @@
     <div class="doc">
 
       <aside class="toc" data-spy>
-        <h4>Steps</h4>
+        <h2>Steps</h2>
         <ol>
           <li><a href="#installa">Install</a></li>
           <li><a href="#collega">Connect the CPU</a></li>
@@ -141,7 +142,7 @@
         <article class="doc-sec" id="installa">
           <h2>1. Installation</h2>
           <p>
-            Download <span class="mono">PVR_Setup_v3.3.0.exe</span> and run it: it is the single PVR 3.3.0 setup, and on its Options page you choose <b>PVR</b> (3.3.0) and, if you want it, <b>PVR SCADA Server</b>. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
+            Download <span class="mono">PVR_Setup_v3.3.0.exe</span> and run it: it is the single PVR 3.3.0 setup for Windows 10 and 11 (64-bit), and on its Options page you choose <b>PVR</b> and, if you want it, <b>PVR SCADA Server</b>. For Windows 7 SP1 download <span class="mono">PVR_Setup_v3.3.0_Windows7.exe</span> instead. If Windows SmartScreen reports that the publisher is not recognised, choose <em>More info → Run anyway</em>: the installer is not signed with a commercial certificate and is downloaded from the GitHub releases page.
           </p>
           <p>
             The runtime is included in the installer. If you choose to install the web dashboard, its service is registered and started automatically. When updating, close the previous version first.
@@ -162,7 +163,7 @@
           </p>
           <figure class="shot" style="max-width:220px;margin:14px 0">
             <img src="assets/img/tip-new-live.webp" width="165" height="99" loading="lazy" decoding="async"
-                 alt="New Live button in PVR.">
+                 alt="Connection mode list: S7 Native or OPC UA.">
           </figure>
           <p>
             Before pressing <em>Connect</em>, use <b>Test TCP</b> to check that port 102 is reachable. The <b>deep test</b> also sends an ISO-on-TCP connection request: it detects wrong rack and slot settings and tunnels that forward port 102 without an S7 CPU on the other side.
@@ -172,7 +173,7 @@
                  alt="S7 connection settings: port, rack, slot auto, timeouts, attempts, PVR FastCapture and the two connection tests.">
           </figure>
           <figcaption style="max-width:420px">
-            <span>Slot &ldquo;auto&rdquo; (the default): the CPU is recognised by itself, S7-300 or S7-1500. With a number that slot is always used: 1 for S7-1500 and S7-1200, 2 for S7-300, 3 for S7-400. Rack 0 for all.</span>
+            <span>Slot &ldquo;auto&rdquo; (the default): the CPU is recognised by itself: S7-300/400 or S7-1200/1500. With a number that slot is always used: 1 for S7-1500 and S7-1200, 2 for S7-300, 3 for S7-400. Rack 0 for all.</span>
           </figcaption>
           <div class="note" style="margin-top:20px">
             <b>With a VPN or a remote link:</b>
@@ -204,34 +205,27 @@
         <article class="doc-sec" id="nomi">
           <h2>3. Signal names</h2>
           <p>
-            An address such as <span class="mono">DB38.DBD64</span> means nothing to whoever opens the file a few months later. Names can be obtained in four ways, which can also be combined.
+            An address such as <span class="mono">DB38.DBD64</span> means nothing to whoever opens the file a few months later. Names can be obtained in three ways, which can also be combined.
           </p>
 
-          <h3>a) From the TIA project</h3>
-          <figure class="shot" style="max-width:560px;margin-bottom:16px">
-            <img src="assets/img/tip-tia-project.webp" width="668" height="113" loading="lazy" decoding="async"
-                 alt="In-app hint: read data blocks from a TIA Portal project.">
+          <figure class="shot" style="margin:18px 0 6px">
+            <img src="assets/img/names-buttons.webp" width="300" height="94" loading="lazy" decoding="async"
+                 alt="The buttons above the list of the blocks: Import, TIA project, Open export, Save export and read again.">
           </figure>
 
-          <h3>b) From a tag table</h3>
-          <figure class="shot" style="max-width:520px;margin-bottom:16px">
-            <img src="assets/img/tip-import-tags.webp" width="589" height="119" loading="lazy" decoding="async"
-                 alt="In-app hint: import PLC tag tables exported from TIA Portal.">
-          </figure>
+          <h3>a) From the TIA project</h3>
+          <p>
+            With <b>TIA project</b> you choose the project file, from TIA Portal V16 to V21: PVR reads all the data blocks at once, with their name and number, without exporting them one by one. That PC needs TIA Portal with Openness. <b>Save export…</b> keeps the result in a file that opens on another PC with <b>Open export</b>.
+          </p>
+
+          <h3>b) From an exported file</h3>
+          <p>
+            With <b>Import</b> you load a tag table (<span class="mono">.xlsx .csv</span>), the block sources (<span class="mono">.db .scl .udt .awl</span>) or a symbol table (<span class="mono">.sdf .asc .seq</span>). Names and types are the ones written in the file.
+          </p>
 
           <h3>c) From the CPU</h3>
-          <figure class="shot" style="max-width:560px;margin-bottom:16px">
-            <img src="assets/img/tip-reread.webp" width="650" height="96" loading="lazy" decoding="async"
-                 alt="In-app hint: re-read the tags directly from the PLC.">
-          </figure>
-
-          <h3>d) From the DB_Trace block</h3>
-          <figure class="shot" style="max-width:600px;margin-bottom:8px">
-            <img src="assets/img/tip-trace-db.webp" width="711" height="78" loading="lazy" decoding="async"
-                 alt="In-app hint: add the channels of the standard DB_Trace block, no addresses to type.">
-          </figure>
           <p>
-            On S7-1200 and S7-1500 the block list and structure are read from the CPU even without the project. It is the quickest way when you are on site without the project.
+            On S7-1200 and S7-1500 the block list and structure are read from the CPU even without the project. It is the quickest way when you are on site without the project. An S7-300/400 does not hold the names: use the import button to load the .zip archive of the STEP 7 project or the symbol table.
           </p>
         </article>
 
@@ -241,12 +235,12 @@
             The tree on the left holds inputs, outputs, memory bits and all data blocks. Drag a variable into the active-channel list; dragging a whole DB adds all of its variables.
           </p>
           <div class="g2" style="gap:20px;align-items:start;margin-top:16px">
-            <figure class="shot" style="max-height:340px;overflow:hidden" data-zoom="assets/img/app-tree.webp">
-              <img src="assets/img/app-tree.webp" width="336" height="1023" loading="lazy" decoding="async"
-                   alt="Data block browser with the PLC's blocks.">
+            <figure class="shot">
+              <img src="assets/img/app-tree.webp" width="300" height="326" loading="lazy" decoding="async"
+                   alt="The tree of the CPU: PVR FastCapture, inputs, outputs, memory and the data blocks by name.">
             </figure>
-            <figure class="shot" style="max-height:340px;overflow:hidden" data-zoom="assets/img/app-grid.webp">
-              <img src="assets/img/app-grid.webp" width="1184" height="988" loading="lazy" decoding="async"
+            <figure class="shot" style="max-height:340px;overflow:hidden" data-zoom="assets/img/app-io.webp">
+              <img src="assets/img/app-io.webp" width="813" height="628" loading="lazy" decoding="async"
                    alt="Active channels with address, type, live value, quality, measured period and rate.">
             </figure>
           </div>
@@ -258,10 +252,10 @@
         <article class="doc-sec" id="velocita">
           <h2>5. Sampling interval</h2>
           <p>
-            Choose the interval, from 1 ms to 5 s, and the size at which files rotate. The ACQUISITION panel shows the real rate and period, the number of samples acquired and the number of channels that answer.
+            Choose the interval, from 1 ms to 1 s, and the size at which files rotate. The ACQUISITION panel shows the real rate and period, the number of samples acquired and the number of channels that answer.
           </p>
           <figure class="shot" style="max-width:330px;margin:14px 0">
-            <img src="assets/img/app-acquisition.webp" width="397" height="218" loading="lazy" decoding="async"
+            <img src="assets/img/app-acquisition.webp" width="310" height="246" loading="lazy" decoding="async"
                  alt="Acquisition panel: rate, period, samples, duration, files, OK/total, channels and interval.">
           </figure>
           <p>
@@ -310,11 +304,11 @@
         <article class="doc-sec" id="analizza">
           <h2>7. Analysis, also during recording</h2>
           <p>
-            Double-click a channel to open the analysis window, which keeps receiving the signal. Drag other channels into the window to overlay them on the same time axis.
+            Select a channel and press <b>Open in window</b> (in the Chart view a double click on its lane is enough): the detail window opens and keeps receiving the signal. Drag other channels into the window to overlay them on the same time axis.
           </p>
           <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-2.webp">
-            <img src="assets/img/analysis-2.webp" width="1516" height="907" loading="lazy" decoding="async"
-                 alt="Analysis window with vertical markers comparing events in time.">
+            <img src="assets/img/analysis-2.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="The detail window with two markers, one on a command and one on its answer: the table below the chart gives the time between them, 329 ms.">
           </figure>
           <p>
             Place two vertical markers (<b>M</b>) and one or more horizontal markers (<b>H</b>): the table below the chart calculates ΔT, the matching frequency and each signal's difference between the two markers. The table can be copied into a report.
@@ -322,13 +316,10 @@
           <p>
             On a low screen the table folds to its title line (<b>Fold</b>) or goes beside the chart (<b>Beside</b>). Right-click → <b>Display as</b> shows any signal, live or recorded, as another type — a WORD as INT or in hexadecimal, a REAL as its bits — without changing the recording.
           </p>
-          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-markers.webp">
-            <img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async"
-                 alt="Marker analysis table with time difference, frequency and per-signal differences.">
-          </figure>
-          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis-3.webp">
-            <img src="assets/img/analysis-3.webp" width="1516" height="903" loading="lazy" decoding="async"
-                 alt="Detailed signal analysis with statistics and synchronised trends.">
+          
+          <figure class="shot" style="margin:16px 0" data-zoom="assets/img/analysis.webp">
+            <img src="assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="Three signals on one time axis, each with its own scale, with the summary of every signal on the left.">
           </figure>
           <figcaption style="margin:-8px 0 18px">
             <span>Statistics of the selected span and of the whole signal, always next to the chart.</span>
@@ -338,18 +329,18 @@
             From here you export only the channels and the span you need as CSV, or the chart as an image (both PRO features). If a channel should be a <em>formula</em> instead of an address, for example a derivative, a filter or an RMS value, the expression editor shows the curve as you write it.
           </p>
           <p>
-            <b>Advanced analysis</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> on an open file, or the <em>Advanced analysis</em> button in the Live window. Tick the signals on the left and choose the interval (whole recording, what the chart shows, between markers A and B); <em>Add view</em> adds spectra, harmonics, step response, cycles and edges, <em>Measurements → Add</em> the measurements with their units. Everything is computed on the exact instant of every sample; a step-by-step example is in the help (F1 → <em>4a · Advanced analysis</em>).
+            <b>Advanced analysis</b> <span class="docnum">PRO</span>: <em>Tools → Advanced analysis…</em> on an open file, or the <em>Advanced analysis</em> button in the main window, in the Live window or in a detail window. Tick the signals on the left and choose the interval (whole recording, what the chart shows, between markers A and B); <em>Add view</em> adds spectra, harmonics, step response, cycles and edges, <em>Measurements → Add</em> the measurements with their units. Everything is computed on the exact instant of every sample; a step-by-step example is in the help (F1 → <em>4a · Advanced analysis</em>).
           </p>
         </article>
 
         <article class="doc-sec" id="dashboard">
           <h2>8. Web dashboard (PRO)</h2>
-          <figure class="shot" style="max-width:380px;margin-bottom:14px">
-            <img src="assets/img/tip-web.webp" width="440" height="94" loading="lazy" decoding="async"
-                 alt="In-app hint for opening the web dashboard.">
+          <figure class="shot" style="margin-bottom:14px" data-zoom="assets/img/web-page.webp">
+            <img src="assets/img/web-page.webp" width="1180" height="700" loading="lazy" decoding="async"
+                 alt="The web page of PVR: the live curve of every channel with its value, and the state of the recording.">
           </figure>
           <p>
-            The <b>Web</b> button opens the page; the service is already running in the background on port 8085. From any PC on the plant network you see the current values and control the recording <b>of the application</b>, not a copy; a protected recording stops only with its password. The page has no authentication: use it only on a protected plant network.
+            The <b>Web</b> button opens the page; the service, if the setup installed it, is already running in the background on port 8085. From any PC on the plant network you see the current values and control the recording <b>of the application</b>, not a copy; a protected recording stops only with its password. The page has no authentication: use it only on a protected plant network.
           </p>
           <p>
             During a recording on a trigger the page shows the same badge as the Live window (ARMED, CAPTURE n).
@@ -359,7 +350,7 @@
         <article class="doc-sec" id="ring">
           <h2>9. PVR FastCapture: sampling in the PLC</h2>
           <p>
-            To see every scan, or when the CPU does not answer fast enough, sampling moves into the PLC. With <em>Trace DB → Export</em> the program generates three files (<span class="mono">DB_PVR_FastCapture.db</span>, <span class="mono">FC_PVR_FastCapture.scl</span>, <span class="mono">FC_PVR_FastCaptureMap.scl</span>) to import into TIA as external sources. Every sample carries the PLC's clock to the microsecond.
+            To see every scan, or when the CPU does not answer fast enough, sampling moves into the PLC. With <em>Trace DB → Export</em> the program generates one file per block (<span class="mono">DB_PVR_FastCapture.db</span>, for a deep buffer also <span class="mono">DB_PVR_FastCapture_B2.db</span> and so on, <span class="mono">FC_PVR_FastCapture.scl</span>, <span class="mono">FC_PVR_FastCaptureMap.scl</span>) to import into TIA as external sources. Every sample carries the PLC's clock to 0.1 µs.
           </p>
           <figure class="shot" style="max-width:480px;margin:16px 0" data-zoom="assets/img/dialog-fastcapture.webp">
             <img src="assets/img/dialog-fastcapture.webp" width="624" height="910" loading="lazy" decoding="async"
@@ -417,7 +408,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -425,23 +416,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -452,7 +444,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -464,6 +456,7 @@
     <div class="legal">
       <p><span>PVR · quick start</span> · © <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

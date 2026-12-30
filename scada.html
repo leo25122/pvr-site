@@ -5,8 +5,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>(function(){var s=null;try{s=localStorage.getItem('pvr-lang')}catch(e){}if(s!=='it'&&s!=='en')s=/^it/i.test(navigator.language||'')?'it':'en';if(s==='it')location.replace('it/scada.html'+location.search+location.hash)})();</script>
-<title>PVR SCADA Server | Plant pages, history and alarms in the browser</title>
-<meta name="description" content="PVR SCADA Server reads S7 and OPC UA PLCs and drives all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.">
+<title>PVR SCADA Server | Plant, history and alarms in the browser</title>
+<meta name="description" content="PVR SCADA Server reads S7 and OPC UA PLCs and drives all day, keeps a history that repairs itself, handles alarms and shows plant pages in any browser.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/scada.html">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/scada.html">
 <link rel="alternate" hreflang="it" href="https://www.processvaluerecorder.com/it/scada.html">
@@ -14,8 +14,8 @@
 <meta http-equiv="content-language" content="en">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="PVR SCADA Server | Plant pages, history and alarms in the browser">
-<meta property="og:description" content="PVR SCADA Server reads S7 and OPC UA PLCs and drives all day, keeps a history that never loses a point, handles alarms and shows plant pages in any browser.">
+<meta property="og:title" content="PVR SCADA Server | Plant, history and alarms in the browser">
+<meta property="og:description" content="PVR SCADA Server reads S7 and OPC UA PLCs and drives all day, keeps a history that repairs itself, handles alarms and shows plant pages in any browser.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/scada.html">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-scada-en.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -32,10 +32,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -69,6 +68,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
@@ -80,7 +80,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -102,6 +102,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html" class="here" aria-current="page">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -109,7 +110,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -144,7 +145,7 @@
         <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR SCADA Server · Pages</span><span class="c"><i></i><i></i><i></i></span></div>
         <div style="position:relative" data-zoom="assets/img/scada-pages.webp">
           <img src="assets/img/scada-pages.webp" width="1516" height="948" decoding="async"
-               alt="PVR SCADA Server in the browser: a published plant page with a motor symbol, values, a pressure gauge, a temperature bar, a trend, a table and the alarm list, alive with the PLC values.">
+               alt="PVR SCADA Server in the browser: a published plant page with a motor symbol, values, a pressure gauge, a temperature bar, a trend, a table and the alarm list, updating live with the PLC values.">
           <button type="button" class="pin" data-pin="1" style="left:8%;top:22%" aria-label="1">1</button>
           <button type="button" class="pin" data-pin="2" style="left:9%;top:52%" aria-label="2">2</button>
           <button type="button" class="pin" data-pin="3" style="left:60%;top:20%" aria-label="3">3</button>
@@ -163,7 +164,7 @@
       <div><dt>PLC</dt><dd>S7-300 · 400 · 1200 · 1500<small>by name, by address (PUT/GET) or OPC UA</small></dd></div>
       <div><dt>Tags</dt><dd><span>cycle from 50 ms</span><small>to 1 hour, per tag; tested with 1,000 tags at 100 ms</small></dd></div>
       <div><dt>Browsers</dt><dd><span>up to 200 at once</span><small>values pushed in about 0.25 s</small></dd></div>
-      <div><dt>History</dt><dd><span>every change</span><small>one year, checked, with a second copy</small></dd></div>
+      <div><dt>History</dt><dd><span>every change</span><small>one year, checked, second copy optional</small></dd></div>
       <div><dt>Pages</dt><dd><span>17 object types</span><small>106 properties, layers, versions</small></dd></div>
       <div><dt>System and licence</dt><dd>Windows 10 / 11<small>service, HTTPS, licence by tag count</small></dd></div>
     </dl>
@@ -193,12 +194,12 @@
       <div>
         <h2>After commissioning, the plant has to be watched every day</h2>
       </div>
-      <p class="sec-lead">PVR records and analyses signals when there is a problem to understand. PVR SCADA Server is the other side of the same work: a server that never switches off, with the pages the operators look at all day, the year's history and the alarms that call.</p>
+      <p class="sec-lead">PVR records and analyses signals when there is a problem to understand. PVR SCADA Server is the other side of the same work: a server that never switches off, with the pages the operators look at all day, the year's history and the alarms that send notifications.</p>
     </header>
     <div class="rows indent">
       <div>
         <h3>A Windows service</h3>
-        <p>It starts with the PC, restarts by itself after a crash, reads even when nobody is signed in. The pages open from any PC on the plant network, with nothing to install.</p>
+        <p>It starts with the PC, restarts by itself after a crash, reads even when no browser is connected. The pages open from any PC on the plant network, with nothing to install.</p>
       </div>
       <div>
         <h3>A year of history</h3>
@@ -227,7 +228,7 @@
         <h3>The service and the pages</h3>
         <p>In the setup choose the PVR SCADA Server component and tick "Install and start the Windows service" (Windows asks for permission once). Open <span class="mono">https://localhost:8086</span>: the pages are there, with no user to create and no password. The editor has its own address, <span class="mono">/editor</span>.</p>
         <figure class="thumb thumb-fit" data-zoom="assets/img/scada-access.webp">
-          <img src="assets/img/scada-access.webp" width="907" height="448" loading="lazy" decoding="async" alt="The window PVR SCADA access on the server's computer: anyone opens the pages, three optional passwords.">
+          <img src="assets/img/scada-access.webp" width="907" height="448" loading="lazy" decoding="async" alt="The PVR SCADA access window on the server's computer: anyone can open the pages; three passwords are optional.">
         </figure>
       </li>
       <li>
@@ -241,7 +242,7 @@
       <li>
         <div class="node">3</div>
         <h3>The pages</h3>
-        <p>In the editor you drop values, gauges, tanks, lamps, symbols, buttons, trends and alarm lists; bind them to tags; publish. Whoever does not design sees only the published version, alive with the PLC values.</p>
+        <p>In the editor you drop values, gauges, tanks, lamps, symbols, buttons, trends and alarm lists; bind them to tags; publish. Those who do not design see only the published version, with the PLC values updating live.</p>
         <figure class="thumb thumb-fit" data-zoom="assets/img/scada-editor.webp">
           <img src="assets/img/scada-editor.webp" width="1516" height="948" loading="lazy" decoding="async" alt="The page editor of PVR SCADA Server with a gauge selected and its property panel open.">
         </figure>
@@ -254,7 +255,7 @@
         <img src="assets/img/scada-plant.webp" width="1516" height="531" loading="lazy" decoding="async" data-zoom="assets/img/scada-plant.webp" alt="The Plant view of PVR SCADA Server: every line with its tags, values and recent curves on one zoomable surface.">
       </div>
       <figcaption>
-        <span>The Plant view is there by itself, before any page: every line and tag on one surface; the wheel takes you down to the recent curve of each tag.</span>
+        <span>The Plant view is there from the start, before you draw any page: every line and tag on one surface; the wheel takes you down to the recent curve of each tag.</span>
       </figcaption>
     </figure>
   </div>
@@ -267,7 +268,7 @@
       <div>
         <h2>Pages drawn with 17 object types</h2>
       </div>
-      <p class="sec-lead">You drop an object, bind it to a tag and decide its look, behaviour, permissions and help text. Hovering the question mark, every property says what it does.</p>
+      <p class="sec-lead">You drop an object, bind it to a tag and decide its look, behaviour, permissions and help text. Hover over the question mark and each property says what it does.</p>
     </header>
     <details class="more">
       <summary><span>What is in the editor</span></summary>
@@ -282,18 +283,18 @@
       </div>
       <div>
         <dt>Layers and groups</dt>
-        <dd>Up to 32 layers named per language, visible, locked or reserved from a role up: a "maintenance" layer the operators never see. Groups, multi-selection with "mixed" values, style copy.</dd>
+        <dd>Up to 32 layers named per language, visible, locked or restricted to a given role and above: a "maintenance" layer the operators never see. Groups, multi-selection with "mixed" values, style copy.</dd>
       </div>
       <div>
         <dt>Versions that are never lost</dt>
-        <dd>Every save is a version with time and author; a save on a stale version is refused, never overwritten; any version comes back as a new draft. Publish makes one version the one everybody sees.</dd>
+        <dd>Every save is a version with time and author; a save made from a stale version is refused, so it never overwrites newer work; any version comes back as a new draft. Publish makes one version the one everybody sees.</dd>
       </div>
       <div>
         <dt>Library and copies</dt>
         <dd>A selection with all its properties becomes a server symbol, to place on any page. A page is copied for another line with the tags re-bound by name; export and import as JSON.</dd>
       </div>
       <div>
-        <dt>Scripts closed in a sandbox</dt>
+        <dt>Sandboxed scripts</dt>
         <dd>A button can run JavaScript, but only inside a sandbox: it sees <span class="mono">scada.read, write, toggle, page, trend, log</span> and nothing of the browser; what it asks for goes through the same confirmations as a click.</dd>
       </div>
     </dl>
@@ -322,9 +323,9 @@
   <div class="wrap">
     <header class="sec-h">
       <div>
-        <h2>A history in two copies that repairs itself</h2>
+        <h2>A history that repairs itself, in two copies if you want</h2>
       </div>
-      <p class="sec-lead">Every point is written with a check, into the main folder and the second copy together, and forced to disk every second.</p>
+      <p class="sec-lead">Every point is written with a check into the main folder and, if you set one, into the second copy too, and forced to disk every second.</p>
       <details class="more">
       <summary><span>What happens if a disk does not answer</span></summary>
         <p>If one disk does not answer the other goes on; if neither answers the points wait in memory, up to two million, and are written as soon as possible. Every hour becomes a per-tag segment with an index and summaries: a year's trend of a tag comes out in half a second.</p>
@@ -338,11 +339,11 @@
           <div><span>Memory over 8 hours</span><b><span>+0.3</span><small>MB/h</small></b></div>
           <div><span>Simulated year read back</span><b><span>13.1 M</span><small>points, bit-identical</small></b></div>
         </div>
-        <p class="readout-note">Test bench from the outside, with the simulated CPU and browsers coming and going: 8 hours with 1,000 tags at 100 ms, history compacted and checked during the test, line always connected. A simulated year: every point read back identical.</p>
+        <p class="readout-note">Bench test run from the outside, with a simulated CPU and browsers connecting and disconnecting: 8 hours with 1,000 tags at 100 ms, history compacted and checked during the test, line always connected. A simulated year: every point read back identical.</p>
       </div>
       <div>
         <ul class="checks" style="color:#dbe4ee">
-          <li><h3 style="color:#fff">Every block carries its check</h3><p style="color:#b8c7d8">A damaged block is rebuilt from parity (one every 16 blocks) or from the second copy; a missing file is put back from the other copy; once a day the whole history is read back.</p></li>
+          <li><h3 style="color:#fff">Every block carries its check</h3><p style="color:#b8c7d8">A damaged block is rebuilt from parity (one parity block every 16) or from the second copy; a missing file is put back from the other copy; once a day the whole history is read back.</p></li>
           <li><h3 style="color:#fff">Never a wrong value</h3><p style="color:#b8c7d8">What cannot be repaired is never shown as a value and is written plainly on the Health page. Readers open a snapshot: a trend never sees a half-written piece.</p></li>
           <li><h3 style="color:#fff">Open exports</h3><p style="color:#b8c7d8">CSV with every recorded point (local time, UTC, tag, value, quality) and <strong>Export for PVR</strong>: a .drug recording that PVR opens with all its analyses, the Free version too.</p></li>
           <li><h3 style="color:#fff">Retention and disk</h3><p style="color:#b8c7d8">A year of history by default; under 2 GB free the oldest days go, on both copies; the configuration is checked at every start and restored from the newest good backup if damaged.</p></li>
@@ -381,11 +382,11 @@
         <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt>Where you see them</dt>
-            <dd>The banner in the top bar (how many active, how many to acknowledge, the colour of the highest priority), the Alarms view with single or all acknowledge and an optional sound, the alarm list object on the pages, a page that opens by itself on an alarm bit.</dd>
+            <dd>The banner in the top bar (how many active, how many to acknowledge, the colour of the highest priority), the Alarms view, where alarms are acknowledged one at a time or all together, with an optional sound, the alarm list object on the pages, a page that opens by itself on an alarm bit.</dd>
           </div>
           <div>
             <dt>Episode history</dt>
-            <dd>Every episode is one row written by the server: start, end, acknowledgement with who, when and the comment, the value at the start. The newest 200,000 episodes are kept, with filters and CSV export; every acknowledgement is in the audit too.</dd>
+            <dd>Every episode is one row written by the server: start, end, acknowledgement (who, when, comment) and the value at the start. The newest 200,000 episodes are kept, with filters and CSV export; every acknowledgement is in the audit too.</dd>
           </div>
           <div>
             <dt>Notifications outside the room</dt>
@@ -393,7 +394,7 @@
           </div>
           <div>
             <dt>Calculated tags</dt>
-            <dd>A tag can be a formula on the others, with PVR's 175 functions, computed by the server at the tag's cycle and written to the history like any tag: an alarm can sit on a mean, a difference, a filter. A wrong formula is refused with the reason.</dd>
+            <dd>A tag can be a formula on the other tags of the same line, with PVR's 175 functions, computed by the server at the tag's cycle and written to the history like any tag: an alarm can sit on a mean, a difference, a filter. A wrong formula is refused with the reason.</dd>
           </div>
         </dl>
       </div>
@@ -408,7 +409,7 @@
       <div>
         <h2>Commands to the PLC only where the designer allows them</h2>
       </div>
-      <p class="sec-lead">By default no tag is written. The designer marks a tag writable, with a minimum and a maximum; only who may command uses it: the server's own PC, the others with the commands password, or the operators where there are users; the button asks for a confirmation and the server checks the limits again.</p>
+      <p class="sec-lead">By default no tag can be written. The designer marks a tag writable, with a minimum and a maximum; only those allowed to command can use it: the server's own PC, the others with the commands password, or the operators where there are users; the button asks for a confirmation (the designer can switch it off) and the server checks the limits again.</p>
       <details class="more">
       <summary><span>How the write is done</span></summary>
         <p>The write is done by the line's thread, confirmed by the CPU and the tag is read back at once: the page shows what the PLC really has.</p>
@@ -417,8 +418,8 @@
     <ul class="checks indent cols">
       <li><h3>Two-step commands</h3><p>A tag can require arm → confirm within 20 seconds, by the same person or the same PC, with the same value, with a countdown in the window; a late or different confirmation is refused and the PLC stays as it was.</p></li>
       <li><h3>No command through somebody else</h3><p>From a PC that may not command, a tag is not made writable, the line it belongs to is not moved and a page that writes is not published: it stays saved as a draft.</p></li>
-      <li><h3>A register that is never erased</h3><p>Every attempt, accepted or refused, goes to an append-only register (the editor's Audit view) and to the audit: who, when, which tag, which value, the outcome.</p></li>
-      <li><h3>Withdrawn when the PLC does not answer</h3><p>A write the PLC has not taken within 4 seconds is withdrawn and said so, never carried out later behind the back of the person who asked.</p></li>
+      <li><h3>A register that is never erased</h3><p>Every attempt, accepted or refused, goes to an append-only register (the editor's Audit view): who, when, which tag, which value, the outcome. Writes sent to the PLC are in the audit too.</p></li>
+      <li><h3>Withdrawn when the PLC does not answer</h3><p>A write the PLC has not taken within 4 seconds is withdrawn and reported as such, never carried out later behind the back of the person who asked.</p></li>
       <li><h3>Not a safety system</h3><p>The PLC, its safety program and the plant's own protections stay solely responsible for machines and people; the EULA says so plainly.</p></li>
     </ul>
   </div>
@@ -437,7 +438,7 @@
         <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt>Three passwords, all optional</dt>
-            <dd>One to look at the pages, one to change them, one to command the PLC from the other PCs. As long as the third is off, the PLC is commanded only from the server's own PC. A wall monitor remembers its password until you change it.</dd>
+            <dd>One to look at the pages, one to change them, one to command the PLC from the other PCs. As long as the third is off, the PLC is commanded, and alarms are acknowledged, only from the server's own PC. A wall monitor remembers its password until you change it.</dd>
           </div>
           <div>
             <dt>Forgotten password</dt>
@@ -453,7 +454,7 @@
         <dl class="ruled two" style="grid-template-columns:1fr">
           <div>
             <dt>Passwords, kept well</dt>
-            <dd>Passwords of at least 8 characters, kept with PBKDF2; five wrong ones in a minute stop the attempts for a minute, without locking the control room behind one address. Nobody can read the old ones, not even the administrator.</dd>
+            <dd>Passwords of at least 8 characters, kept with PBKDF2; five wrong ones in a minute stop the attempts for a minute, without locking out a whole control room that shares one address. Nobody can read the old ones, not even the administrator.</dd>
           </div>
           <div>
             <dt>Audit</dt>
@@ -461,7 +462,7 @@
           </div>
           <div>
             <dt>HTTPS</dt>
-            <dd>On from the service's first start: the server makes a certificate for the PC (5 years, renewed by itself a month before the end) or uses your own .pfx. "Download the certificate" takes it to the operator PCs, which stop warning. Only requests that come from the SCADA's own pages are accepted: a website open in the same browser cannot command the plant.</dd>
+            <dd>On from the service's first start: the server makes a certificate for the PC (5 years, renewed by itself a month before the end) or uses your own .pfx. "Download the certificate" takes it to the operator PCs: once installed there as trusted, the warnings stop. Only requests that come from the SCADA's own pages are accepted: a website open in the same browser cannot command the plant.</dd>
           </div>
         </dl>
     </details>
@@ -502,14 +503,14 @@
           <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Manual</span><span class="c"><i></i><i></i><i></i></span></div>
           <img src="assets/img/scada-manual.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-manual.webp" alt="The user manual served by the server: chapters, search and the editor chapter open.">
         </div>
-        <figcaption><span>The manual is served by the server (Manual button, Shift+F1): 14 chapters in English and Italian, three written by the program itself — every control, every object with its properties, actions and rules — so always complete.</span></figcaption>
+        <figcaption><span>The manual is served by the server (Manual button, Shift+F1): 15 chapters in English and Italian, three written by the program itself — every control, every object with its properties, actions and rules — so always complete.</span></figcaption>
       </figure>
       <figure>
         <div class="win flat">
           <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>Light theme</span><span class="c"><i></i><i></i><i></i></span></div>
           <img src="assets/img/scada-pages-light.webp" width="1516" height="948" loading="lazy" decoding="async" data-zoom="assets/img/scada-pages-light.webp" alt="The same plant page with the light theme of the browser pages.">
         </div>
-        <figcaption><span>Light or dark theme per browser; with ? or F1 every control, field and card explains what it does: 364 explanations, checked by the automatic test at every version.</span></figcaption>
+        <figcaption><span>Light or dark theme per browser; with ? or F1 every control, field and card explains what it does: 379 explanations, checked by the automatic test at every version.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -551,7 +552,7 @@
     <ul class="checks minus indent cols">
       <li><h3>It is not a safety system</h3><p>It is not certified for safety functions: the PLC, its safety program and the plant's own protections stay solely responsible for machines and people.</p></li>
       <li><h3>It does not read every scan</h3><p>A tag's cycle goes from 50 ms to an hour. To see every scan or sample at 1 ms there is PVR with PVR FastCapture.</p></li>
-      <li><h3>S7 PLCs, OPC UA and drives</h3><p>S7-1200/1500 lines by name, optimised blocks included, S7-300/400/1200/1500 by address (PUT/GET), any OPC UA server and, reading only, ABB, SINAMICS and other drives with Modbus/TCP. A variable read by name cannot be written yet: commands need its address, or OPC UA. Other PLC families will come together with PVR.</p></li>
+      <li><h3>S7 PLCs, OPC UA and drives</h3><p>S7-1200/1500 lines by name, optimised blocks included, S7-300/400/1200/1500 by address (PUT/GET), any OPC UA server and, reading only, ABB, SINAMICS and other drives with Modbus/TCP. A variable read by name cannot be written yet: commands need its address, or OPC UA. </p></li>
       <li><h3>One server per data folder</h3><p>No redundancy between two servers: the protection is the second copy of the history on another disk and the automatic restart of the service.</p></li>
       <li><h3>It is not a relational database</h3><p>The history has its own documented format with hourly per-tag summaries; it exports to CSV and as a PVR recording. It exposes no SQL and prints no reports.</p></li>
       <li><h3>It does not go on the internet</h3><p>It is made for the plant network, with HTTPS; from outside you come in through a VPN. No cloud, no remote access by the supplier.</p></li>
@@ -598,7 +599,7 @@
       <div>
         <h2>One setup for everything</h2>
       </div>
-      <p class="sec-lead">PVR 3.3.0 is one product and one installer with its two programs, Process Value Recorder and PVR SCADA Server: on its Options page you choose which to install. The server asks whether to install and start the Windows service (administrator rights). Each product uninstalls by itself from "Installed apps".</p>
+      <p class="sec-lead">PVR 3.3.0 is one product and one installer with its two programs, Process Value Recorder and PVR SCADA Server: on its Options page you choose which to install. For the server, the setup asks whether to install and start the Windows service (administrator rights). Each of the two programs is uninstalled separately from "Installed apps".</p>
     </header>
     <div class="split wide-l indent">
       <div>
@@ -657,7 +658,7 @@
       <details>
         <summary><span>Does it interfere with a PLC in production?</span></summary>
         <div class="a">
-          <span>It reads cyclically and packs the tags of one data block into one request; you choose each tag's cycle, from 50 ms up. It writes only the tags the designer marked writable, within the limits, after a confirmation. A silent CPU is recognised within seconds: the values lose their quality and the line comes back by itself when the CPU answers.</span>
+          <span>It reads cyclically and packs the tags of one data block into one request; you choose each tag's cycle, from 50 ms up. It writes only the tags the designer marked writable, within the limits; the button asks for a confirmation unless the designer switched it off. A silent CPU is recognised within seconds: the values lose their quality and the line comes back by itself when the CPU answers.</span>
         </div>
       </details>
       <details>
@@ -669,7 +670,7 @@
       <details>
         <summary><span>Can I open the history with PVR?</span></summary>
         <div class="a">
-          <span>Yes: from the Trends view, <em>Export for PVR</em> writes the tags on the chart and the time shown as a .drug recording, on a grid of the smallest cycle, inventing no value where a tag had none. PVR opens it in the Free version too. An export above 50 million values is refused with the grid to ask for.</span>
+          <span>Yes: from the Trends view, <em>Export for PVR</em> writes the tags on the chart and the time shown as a .drug recording, on a grid of the smallest cycle, inventing no value where a tag had none. PVR opens it in the Free version too. An export above 50 million values is refused, and the message says which time step to ask for.</span>
         </div>
       </details>
       <details>
@@ -693,7 +694,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -701,23 +702,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -728,7 +730,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -740,6 +742,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261207a">
 </head>
 <body data-title-it="Collegamento ai PLC S7 e limiti | PVR" data-title-en="Connecting to S7 PLCs, and the limits | PVR"
@@ -30,6 +29,7 @@
 
 <section class="sec" id="collegamento">
   <div class="wrap">
+    <h2 class="vh" data-it>Tipi di collegamento e nomi dei segnali</h2><h2 class="vh" data-en>Connection types and signal names</h2>
     <div class="tbl indent">
       <table>
         <thead>
@@ -49,8 +49,8 @@
     <div class="split wide-l indent" style="margin-top:48px">
       <div>
         <h3 data-it>Nomi dei segnali</h3><h3 data-en>Signal names</h3>
-        <p style="color:var(--ink-2)" data-it>I segnali mantengono i nomi del progetto TIA. I nomi si possono prendere dal progetto (.ap16 → .ap21), dalle sorgenti dei blocchi (.db, .scl, .udt), da una tabella dei tag (.xlsx, .csv, .asc, .sdf, .seq, .dif) oppure leggere direttamente dalla CPU, anche senza il progetto.</p>
-        <p style="color:var(--ink-2)" data-en>Signals keep the names from the TIA project. Names can come from the project (.ap16 → .ap21), from block sources (.db, .scl, .udt), from a tag table (.xlsx, .csv, .asc, .sdf, .seq, .dif), or be read directly from the CPU, even without the project.</p>
+        <p style="color:var(--ink-2)" data-it>I segnali mantengono i nomi del progetto TIA. I nomi si possono prendere dal progetto (.ap16 → .ap21), dalle sorgenti dei blocchi (.db, .scl, .udt), da una tabella dei tag (.xlsx, .csv, .asc, .sdf, .seq, .dif) oppure, sulle S7-1200 e 1500, leggere direttamente dalla CPU, anche senza il progetto.</p>
+        <p style="color:var(--ink-2)" data-en>Signals keep the names from the TIA project. Names can come from the project (.ap16 → .ap21), from block sources (.db, .scl, .udt), from a tag table (.xlsx, .csv, .asc, .sdf, .seq, .dif), or, on S7-1200 and 1500, be read directly from the CPU, even without the project.</p>
         <div class="note">
           <b data-it>Blocchi ottimizzati.</b><b data-en>Optimised blocks.</b>
           <span data-it> Non hanno indirizzi assoluti, quindi si leggono solo con OPC UA o S7comm-Plus. Il programma lo riconosce e lo segnala, invece di restituire zeri.</span>
@@ -62,7 +62,7 @@
           <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span data-it>Collegamento S7</span><span data-en>S7 connection</span><span class="c"><i></i><i></i><i></i></span></div>
           <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async" data-zoom="assets/img/dialog-s7.webp" alt="S7 connection settings: TCP port, rack, slot auto, connect and operation timeouts, attempts, PVR FastCapture, TCP test and deep test." data-alt-it="Impostazioni della connessione S7: porta TCP, rack, slot automatico, timeout di connessione e di operazione, tentativi, PVR FastCapture, test TCP e test approfondito.">
         </div>
-        <figcaption><span data-it>Slot &laquo;auto&raquo;: S7-300 o S7-1500, la CPU si riconosce da sola. Un tempo scaduto non viene mai scambiato per uno slot sbagliato.</span><span data-en>Slot &ldquo;auto&rdquo;: S7-300 or S7-1500, the CPU is recognised by itself. A timeout is never taken for a wrong slot.</span></figcaption>
+        <figcaption><span data-it>Slot &laquo;auto&raquo;: S7-300 o S7-1500, la CPU si riconosce da sola. Un tempo scaduto non viene mai scambiato per uno slot sbagliato.</span><span data-en>Slot &ldquo;auto&rdquo;: S7-300 or S7-1500, the CPU is recognised automatically. A timeout is never taken for a wrong slot.</span></figcaption>
       </figure>
     </div>
   </div>

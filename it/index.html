@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PVR – Process Value Recorder | Registra e analizza i segnali dei PLC S7</title>
+<title>PVR – Process Value Recorder | Registra PLC S7 e drive</title>
 <meta name="description" content="PVR registra e analizza i segnali dei PLC S7 e dei drive ABB, SINAMICS e altri: ora di lettura reale di ogni campione, valori mancanti mai sostituiti con zero.">
 <link rel="canonical" href="https://www.processvaluerecorder.com/it/">
 <link rel="alternate" hreflang="en" href="https://www.processvaluerecorder.com/">
@@ -13,7 +13,7 @@
 <meta http-equiv="content-language" content="it">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PVR">
-<meta property="og:title" content="PVR – Process Value Recorder | Registra e analizza i segnali dei PLC S7">
+<meta property="og:title" content="PVR – Process Value Recorder | Registra PLC S7 e drive">
 <meta property="og:description" content="PVR registra e analizza i segnali dei PLC S7 e dei drive ABB, SINAMICS e altri: ora di lettura reale di ogni campione, valori mancanti mai sostituiti con zero.">
 <meta property="og:url" content="https://www.processvaluerecorder.com/it/">
 <meta property="og:image" content="https://www.processvaluerecorder.com/assets/img/card-pvr-it.jpg">
@@ -31,10 +31,9 @@
 <link rel="manifest" href="../site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -69,6 +68,7 @@
           <a href="drives.html"><b>Drive elettrici</b><span>ABB, SINAMICS e altri</span></a>
           <a href="network.html"><b>Browser e altri PC</b><span>La registrazione vista da un altro posto</span></a>
           <a href="connection.html"><b>Collegamento e limiti</b><span>CPU supportate, cosa PVR non fa</span></a>
+          <a href="functions.html"><b>Tutte le funzioni</b><span>Una mappa da esplorare</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -102,6 +102,7 @@
     <a href="drives.html">Drive elettrici</a>
     <a href="network.html">Browser e altri PC</a>
     <a href="connection.html">Collegamento e limiti</a>
+    <a href="functions.html">Tutte le funzioni</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Edizioni</a>
       <a href="licence.html">Licenza</a>
@@ -118,13 +119,11 @@
 
 <main id="top">
 
-<!-- Opening -->
+<!-- Opening: the recording that answers the question of the title. The chart is assets/js/trace.js, its samples assets/js/recording.js -->
 <section class="hero home">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <h1>Cosa faceva il PLC prima del fermo?</h1>
-      </div>
+      <h1>Cosa faceva il PLC prima del fermo?</h1>
       <div>
         <p class="lead">PVR registra i segnali dei PLC S7 e dei drive con la linea in produzione e salva ogni valore con l'ora in cui è stato letto. Quando la macchina si ferma apri la registrazione e misuri che cosa è cambiato, e quando.</p>
         <div class="actions">
@@ -136,14 +135,52 @@
           <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0_Windows7.exe"><span>Setup per Windows 7 SP1</span></a> · <a href="download.html"><span>Come si installa</span></a></p>
       </div>
     </div>
-    <div class="ruler" aria-hidden="true"></div>
-    <figure class="hero-shot">
-      <div class="win">
-        <div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR Live</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="../assets/img/app-workspace.webp" width="1108" height="781" decoding="async" data-zoom="../assets/img/app-workspace.webp" alt="La finestra Live di PVR mentre registra a 10 ms i 26 canali di una linea dimostrativa.">
+  </div>
+  <figure class="rec" id="rec" aria-label="Una registrazione fatta con PVR: sei segnali di una linea che si ferma. Due marker misurano il tempo fra due istanti.">
+    <div class="wrap">
+      <ol class="rec-steps">
+        <li><button type="button"><b>Il fermo</b><span>Alle <em data-told="stop">05:09:37.122</em>. Quando arrivi la pinza è chiusa e sembra tutto a posto.</span></button></li>
+        <li><button type="button"><b>Un ciclo buono</b><span>Dal comando alla conferma la pinza impiega <em data-told="good">83 ms</em>.</span></button></li>
+        <li><button type="button"><b>L'ultimo ciclo</b><span>Ne impiega <em data-told="bad">329 ms</em>. Il PLC aspetta <em data-told="timeout">250 ms</em>, poi ferma la linea.</span></button></li>
+        <li><button type="button"><b>La causa</b><span>La pressione dell'aria scendeva: da <em data-told="from">6,2</em> a <em data-told="to">3,4 bar</em> in <em data-told="falling">6 secondi</em>. A ogni ciclo la pinza era più lenta.</span></button></li>
+      </ol>
+      <p class="rec-said" aria-hidden="true"></p>
+    </div>
+    <script>(function(r){r.classList.add('wait');setTimeout(function(){r.classList.remove('wait')},6000)})(document.getElementById('rec'))</script>
+    <div class="rec-plot">
+      <div class="rec-top"><span class="rec-led" data-on="false"><i></i>REC</span><span class="rec-clock" aria-hidden="true"></span></div>
+      <picture>
+        <source media="(max-width: 759px)" srcset="../assets/img/rec-stop-narrow-it.webp">
+        <img src="../assets/img/rec-stop-it.webp" width="1600" height="470" fetchpriority="high" alt="Sei segnali di una linea su un solo asse dei tempi. Nell'ultimo ciclo la pinza chiude 329 ms dopo il comando invece di 83, e la linea si ferma.">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+      <button class="mk" type="button" role="slider" aria-label="Marker A" aria-valuemin="0" aria-valuemax="10500" aria-valuenow="0"><i>A</i></button>
+      <button class="mk" type="button" role="slider" aria-label="Marker B" aria-valuemin="0" aria-valuemax="10500" aria-valuenow="0"><i>B</i></button>
+    </div>
+    <div class="wrap">
+      <figcaption><span>Linea dimostrativa, 6 canali letti ogni millisecondo. Trascina A e B per misurare<span class="with-mouse">; Ctrl e rotella ingrandiscono, un doppio clic mostra tutto</span>: come nel programma.</span>
+        <button class="rec-play" type="button" data-play="on"><i></i><span>Pausa</span></button></figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- The same recording, in the program and in the hands of the visitor -->
+<section class="sec same">
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <h2>La stessa registrazione, aperta in PVR</h2>
+        <p class="after-h">L'ha scritta PVR leggendo un PLC simulato ogni millesimo di secondo: <em data-told="seconds">10,5 secondi</em> in un file da <em data-told="kb">77 KB</em>. Scaricala e aprila con la versione Free, senza licenza e senza account.</p>
+        <div class="actions">
+          <a class="btn" href="../assets/recording/PVR_example_line_stop.drug" download><span>Scarica la registrazione</span></a>
+          <a class="btn-2" href="analysis.html"><span>Come si analizza</span></a>
+        </div>
       </div>
-      <figcaption><span>26 canali di una linea dimostrativa, registrati a 10 ms.</span></figcaption>
-    </figure>
+      <figure>
+        <div class="win"><div class="win-bar"><img src="../assets/img/pvr-mark-64.png" alt=""><span>PVR</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="../assets/img/stop-in-pvr.webp" width="1484" height="1000" loading="lazy" decoding="async" data-zoom="../assets/img/stop-in-pvr.webp" alt="La registrazione nella finestra principale di PVR: il comando e la conferma della pinza, la pressione dell'aria e la velocità sullo stesso asse dei tempi."></div>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -182,44 +219,51 @@
     <header class="sec-h">
       <h2>Dalla CPU al grafico</h2>
     </header>
-    <div class="areas">
+    <div class="cards">
       <article>
-        <div>
-          <h3><a href="recording.html"><span>Registrazione</span></a></h3>
-          <p>Trascini i canali nell'elenco e premi REC. Con un trigger PVR scrive solo intorno all'evento, con i secondi prima e dopo. Se un valore non viene letto, nel file resta un vuoto: non diventa zero. La registrazione si segue e si comanda anche <a href="network.html">dal browser o da un altro PC</a>.</p>
-        </div>
-        <img src="../assets/img/app-charts-wide.webp" width="1182" height="498" loading="lazy" decoding="async" alt="Grafici dal vivo di più segnali del PLC su un solo asse dei tempi.">
+        <a class="pic" href="recording.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/home-recording.webp" width="1120" height="640" loading="lazy" decoding="async" alt="Grafici dal vivo di più segnali del PLC su un solo asse dei tempi."></a>
+        <h3><a href="recording.html"><span>Registrazione</span></a></h3>
+        <p>Trascini i canali nell'elenco e premi REC. Con un trigger PVR scrive solo intorno all'evento, con i secondi prima e dopo. Se un valore non viene letto, nel file resta un vuoto: non diventa zero. La registrazione si segue e si comanda anche <a href="network.html">dal browser o da un altro PC</a>.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="analysis.html"><span>Analisi</span></a></h3>
-          <p>Si apre sulla registrazione o dal vivo, mentre il processo è in corso. Metti due marker e leggi il ritardo, la frequenza e la differenza di ogni segnale. La versione PRO aggiunge 36 viste, tra cui spettro, armoniche e risposta al gradino, e i canali calcolati con formule.</p>
-        </div>
-        <img src="../assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" alt="Armoniche della corrente di un motore, con le misure accanto al grafico.">
+        <a class="pic" href="analysis.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/home-analysis.webp" width="1120" height="640" loading="lazy" decoding="async" alt="Risposta al gradino misurata da PVR: tempo di salita, sovraelongazione e assestamento."></a>
+        <h3><a href="analysis.html"><span>Analisi</span></a></h3>
+        <p>Si apre sulla registrazione o dal vivo, mentre il processo è in corso. Metti due marker e leggi il ritardo, la frequenza e la differenza di ogni segnale. La versione PRO aggiunge 36 viste, tra cui spettro, armoniche e risposta al gradino, e i canali calcolati con formule.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="fastcapture.html">FastCapture</a></h3>
-          <p>Un picco di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture è un blocco che gira nel PLC e salva un campione a ogni scan, con l'ora del PLC. PVR genera i blocchi e si caricano con la CPU in RUN.</p>
-        </div>
-        <img class="whole" src="../assets/img/fastcapture-scan-it.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms.">
+        <a class="pic line" href="fastcapture.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/fastcapture-scan-it.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms."></a>
+        <h3><a href="fastcapture.html">FastCapture</a></h3>
+        <p>Un picco di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture è un blocco che gira nel PLC e salva un campione a ogni scan, con l'ora del PLC. PVR genera i blocchi e si caricano con la CPU in RUN.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="drives.html"><span>Drive elettrici</span></a></h3>
-          <p>Scrivi l'indirizzo IP del drive: velocità, corrente, coppia e gli altri parametri diventano canali come quelli del PLC. PVR riconosce ABB e SINAMICS, legge altri costruttori con Modbus/TCP e sul drive non scrive mai.</p>
-        </div>
-        <img src="../assets/img/drive-detail.webp" width="1264" height="681" loading="lazy" decoding="async" alt="Velocità, corrente e coppia di un motore durante un ciclo di lavoro, ciascuna con la sua scala.">
+        <a class="pic" href="drives.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/home-drives.webp" width="980" height="560" loading="lazy" decoding="async" alt="Velocità, corrente e coppia di un motore durante un ciclo di lavoro, ciascuna con la sua scala."></a>
+        <h3><a href="drives.html"><span>Drive elettrici</span></a></h3>
+        <p>Scrivi l'indirizzo IP del drive: velocità, corrente, coppia e gli altri parametri diventano canali come quelli del PLC. PVR riconosce ABB e SINAMICS, legge altri costruttori con Modbus/TCP e sul drive non scrive mai.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="connection.html"><span>Collegamento e limiti</span></a></h3>
-          <p>PUT/GET legge per indirizzo; OPC UA e S7comm-Plus leggono per nome, anche i blocchi ottimizzati di S7-1200 e 1500. PVR non scrive nel PLC. In questa pagina c'è anche tutto il resto che non fa.</p>
-        </div>
-        <img src="../assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async" alt="Impostazioni della connessione S7: porta, rack, slot, tempi massimi e test di connessione.">
+        <a class="pic" href="network.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" alt="La pagina web di PVR con un pulsante per ogni registrazione in corso."></a>
+        <h3><a href="network.html"><span>Dal browser e da un altro PC</span></a></h3>
+        <p>La registrazione resta sul PC accanto alla macchina. Dal browser guardi i valori e la avvii o la fermi; da un altro PC con PVR lavori con la finestra Live come se fossi lì.</p>
+      </article>
+      <article>
+        <a class="pic" href="connection.html" tabindex="-1" aria-hidden="true"><img src="../assets/img/home-connection.webp" width="1120" height="640" loading="lazy" decoding="async" alt="I canali di una CPU per nome, con tipo, valore dal vivo, periodo misurato e frequenza."></a>
+        <h3><a href="connection.html"><span>Collegamento e limiti</span></a></h3>
+        <p>PUT/GET legge per indirizzo; OPC UA e S7comm-Plus leggono per nome, anche i blocchi ottimizzati di S7-1200 e 1500. PVR non scrive nel PLC. Quella pagina elenca anche tutto il resto che il programma non fa.</p>
       </article>
     </div>
   </div>
+</section>
+
+<!-- The map of the functions -->
+<section class="map">
+  <a href="functions.html">
+    <img src="../assets/img/functions-map-it.webp" width="1920" height="820" loading="lazy" decoding="async" alt="Un paesaggio di luci: ogni luce è una funzione di PVR, raccolta per argomento.">
+    <div class="wrap"><div>
+      <h2>Tutto quello che fa PVR, in una mappa</h2>
+      <p><span data-count="functions">113</span> funzioni e <span data-count="entries">2.196</span> singoli comandi. Premi una luce e leggi che cosa fa, dove si trova e con che cosa lavora.</p>
+      <span class="btn"><span>Apri la mappa</span></span>
+    </div></div>
+  </a>
 </section>
 
 <!-- The measured figure -->
@@ -289,7 +333,7 @@
         <p>Registratore e analizzatore di segnali per PLC S7 e drive elettrici, per la messa in servizio e la ricerca guasti. Sviluppato da Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Prodotto</h4>
+        <h2>Prodotto</h2>
         <ul>
           <li><a href="recording.html">Registrazione</a></li>
           <li><a href="analysis.html">Analisi</a></li>
@@ -297,13 +341,14 @@
           <li><a href="drives.html">Drive elettrici</a></li>
           <li><a href="network.html">Browser e altri PC</a></li>
           <li><a href="connection.html">Collegamento e limiti</a></li>
+          <li><a href="functions.html">Tutte le funzioni</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Edizioni</a></li>
           <li><a href="licence.html">Richiedi la licenza</a></li>
         </ul>
       </div>
       <div>
-        <h4>Risorse</h4>
+        <h2>Risorse</h2>
         <ul>
           <li><a href="quickstart.html">Guida rapida</a></li>
           <li><a href="datasheet.html">Scheda tecnica di PVR</a></li>
@@ -313,7 +358,7 @@
         </ul>
       </div>
       <div>
-        <h4>Contatti</h4>
+        <h2>Contatti</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Apri un ticket</a></li>
           <li><span class="what">Assistenza</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Richiesta%20di%20assistenza&amp;body=Buongiorno%2C%0D%0A%0D%0A%0D%0A%0D%0AVersione%20di%20PVR%3A%20%0D%0AModello%20della%20CPU%3A%20%0D%0ATesto%20del%20messaggio%20di%20errore%3A%20">support@processvaluerecorder.com</a></li>
@@ -324,7 +369,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Scarica e installa</a></li>
           <li><a href="../EULA.txt">EULA di PVR</a></li>
@@ -336,6 +381,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. PVR SCADA Server e Process Value Recorder sono prodotti indipendenti e non sono affiliati, sponsorizzati né approvati da Siemens AG. OPC UA è un marchio della OPC Foundation. ABB e i nomi degli altri costruttori di azionamenti e dei loro prodotti sono marchi dei rispettivi titolari, citati solo per dire quali apparecchi si possono leggere: nessuna affiliazione, sponsorizzazione o approvazione.</p>
+      <p class="none">Questo sito non usa cookie e non raccoglie statistiche sulle visite.</p>
     </div>
   </div>
 </footer>
@@ -346,6 +392,8 @@
   <p class="cap"></p>
 </dialog>
 
+<script src="../assets/js/recording.js?v=169198ff" defer></script>
+<script src="../assets/js/trace.js?v=a13b158d" defer></script>
 <script src="../assets/js/site.js?v=549384d6"></script>
 </body>
 </html>

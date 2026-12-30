@@ -32,10 +32,9 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=8b2b6f9e">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Analysis","item":"https://www.processvaluerecorder.com/analysis.html"}]}</script>
 </head>
 <body>
@@ -53,6 +52,7 @@
           <a href="drives.html"><b>Electric drives</b><span>ABB, SINAMICS and others</span></a>
           <a href="network.html"><b>Browser and other PCs</b><span>The recording, seen from another place</span></a>
           <a href="connection.html"><b>Connection and limits</b><span>Supported CPUs, what PVR does not do</span></a>
+          <a href="functions.html"><b>Every function</b><span>A map to explore</span></a>
         </div>
       </details>
       <a href="scada.html">SCADA Server</a>
@@ -64,7 +64,7 @@
           <a href="quickstart.html"><b>Quick start</b></a>
           <a href="datasheet.html"><b>PVR datasheet</b></a>
           <a href="datasheet-scada.html"><b>Server datasheet</b></a>
-          <a href="faq.html"><b>Frequent questions</b></a>
+          <a href="faq.html"><b>Frequently asked questions</b></a>
           <a href="whats-new.html"><b>What's new</b></a>
         </div>
       </details>
@@ -86,6 +86,7 @@
     <a href="drives.html">Electric drives</a>
     <a href="network.html">Browser and other PCs</a>
     <a href="connection.html">Connection and limits</a>
+    <a href="functions.html">Every function</a>
     <a href="scada.html">SCADA Server</a>
     <a href="editions.html">Editions</a>
       <a href="licence.html">Licence</a>
@@ -93,7 +94,7 @@
     <a href="quickstart.html">Quick start</a>
     <a href="datasheet.html">PVR datasheet</a>
     <a href="datasheet-scada.html">Server datasheet</a>
-    <a href="faq.html">Frequent questions</a>
+    <a href="faq.html">Frequently asked questions</a>
     <a href="whats-new.html">What's new</a>
     <a href="support.html">Support</a>
     <a href="download.html">Download</a>
@@ -116,25 +117,29 @@
 
 <section class="sec alt" id="analisi">
   <div class="wrap">
+    <h2 class="vh">Markers and statistics</h2>
     <figure>
         <div class="win callouts">
-          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Analysis</span><span class="c"><i></i><i></i><i></i></span></div>
+          <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR · Detail window</span><span class="c"><i></i><i></i><i></i></span></div>
           <div style="position:relative" data-zoom="assets/img/analysis.webp">
-            <img src="assets/img/analysis.webp" width="1516" height="908" loading="lazy" decoding="async"
-                 alt="PVR analysis window: signal list, global statistics, three signals on one time axis and the marker tools.">
-            <button type="button" class="pin" data-pin="1" style="left:7%;top:11%" aria-label="1">1</button>
-            <button type="button" class="pin" data-pin="2" style="left:7%;top:33%" aria-label="2">2</button>
-            <button type="button" class="pin" data-pin="3" style="left:57%;top:47%" aria-label="3">3</button>
-            <button type="button" class="pin" data-pin="4" style="left:61.5%;top:2.6%" aria-label="4">4</button>
+            <img src="assets/img/analysis.webp" width="1384" height="820" loading="lazy" decoding="async"
+                 alt="The detail window of PVR: three signals on one time axis, the summary of each one, two markers and the table that compares them.">
+            <button type="button" class="pin" data-pin="1" style="left:15.6%;top:14%" aria-label="1">1</button>
+            <button type="button" class="pin" data-pin="2" style="left:15.6%;top:35%" aria-label="2">2</button>
+            <button type="button" class="pin" data-pin="3" style="left:63%;top:27%" aria-label="3">3</button>
+            <button type="button" class="pin" data-pin="4" style="left:49.6%;top:6.6%" aria-label="4">4</button>
+            <button type="button" class="pin" data-pin="5" style="left:86%;top:83%" aria-label="5">5</button>
           </div>
         </div>
     </figure>
     <ol class="legend">
-      <li data-n="1"><b>1</b><span>The signals in the file, switched on one by one.</span></li>
-      <li data-n="2"><b>2</b><span>Statistics per signal: minimum, maximum, mean, RMS, sample count and period.</span></li>
-      <li data-n="3"><b>3</b><span>Three signals on one time axis, one sample every 10 ms.</span></li>
-      <li data-n="4"><b>4</b><span>Vertical and horizontal markers, zoom and chart copy.</span></li>
+      <li data-n="1"><b>1</b><span>The signals, switched on one by one.</span></li>
+      <li data-n="2"><b>2</b><span>The summary of every signal: minimum, maximum, peak-to-peak, mean, RMS, standard deviation, number of samples and period.</span></li>
+      <li data-n="3"><b>3</b><span>Three signals on one time axis, each with its own scale, one sample every millisecond.</span></li>
+      <li data-n="4"><b>4</b><span>Vertical and horizontal markers, drawings, picture and copy of the chart.</span></li>
+      <li data-n="5"><b>5</b><span>Between two markers: the time, the frequency and how much every signal changed.</span></li>
     </ol>
+    <p class="cap-txt"><span>It is the recording of the first page of the site. The detail window is a PRO feature; the markers with the time difference are in the main window too, with the Free edition.</span></p>
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3>Markers and measurements</h3>
@@ -156,21 +161,18 @@
       </figure>
       <div>
         <h3><span>Drawing on the chart</span><span class="pro">PRO</span></h3>
-        <p>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines straighten by themselves, or go to 45°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
+        <p>The <em>Draw</em> button opens lines, arrows, shapes, curves, texts and a laser to point at something while explaining it. Lines snap by themselves to 0°, 30°, 45°, 60° or 90°. An anchored drawing runs with the signal in Live and stays on its instant; a still one stays where it is on the screen.</p>
         <p>Drawings go into the exported picture, never into the recording.</p>
       </div>
     </div>
-    <div class="pair" style="grid-template-columns:3fr 2fr">
+    <div class="pair" style="grid-template-columns:minmax(0,1fr) auto;gap:44px">
       <figure>
-        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1400" height="176" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Marker analysis table: time difference, frequency and per-signal differences between markers."></div>
+        <div class="win flat"><img src="assets/img/analysis-markers.webp" width="1100" height="697" loading="lazy" decoding="async" data-zoom="assets/img/analysis-markers.webp" alt="Two markers, V1 on the command and V2 on the answer of the gripper; below, the marker analysis: 329 ms, the frequency and the change of every signal."></div>
         <figcaption><span>ΔT, frequency and every signal's difference between two markers.</span></figcaption>
       </figure>
       <figure>
-        <div class="g2" style="gap:14px">
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-stats.webp"><img src="assets/img/analysis-stats.webp" width="286" height="715" loading="lazy" decoding="async" alt="Global statistics per signal: min, max, peak-to-peak, average, RMS, standard deviation, sample count and sampling step."></div>
-          <div class="win flat" style="max-height:210px" data-zoom="assets/img/analysis-summary.webp"><img src="assets/img/analysis-summary.webp" width="225" height="725" loading="lazy" decoding="async" alt="Per-signal summary with minimum, maximum, peak-to-peak, average, RMS, sample count and sampling step."></div>
-        </div>
-        <figcaption><span>Overall statistics and the per-signal summary, with the number of samples and the sampling period.</span></figcaption>
+        <div class="win flat" style="width:264px"><img src="assets/img/analysis-summary.webp" width="262" height="590" loading="lazy" decoding="async" alt="The summary of three signals and the data of the file: start, end, duration, number of samples."></div>
+        <figcaption style="max-width:264px"><span>The summary per signal, with the number of samples and the real period.</span></figcaption>
       </figure>
     </div>
   </div>
@@ -194,14 +196,14 @@
     <div class="ruled" style="margin-top:56px">
       <div>
         <h3>36 views</h3>
-        <p>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings, the cursor and the markers of the other windows, and exports as a picture or as CSV data.</p>
+        <p>Amplitude spectrum, spectral density, spectrogram, harmonics with THD, Bode and Nyquist, histogram, control chart, step response, cycles, states and edges. Every view has its own settings and the same cursor and markers as the detail windows, and exports as a picture or as CSV data.</p>
       </div>
       <div>
         <h3>135 measurements and 68 calculations</h3>
         <p>Measurements in the channel's unit, such as THD, SNR, rise time, overshoot, the delay between two signals and pulse widths: a click on a measurement shows where it was taken. The calculations give new signals (16 filters, derivatives, integrals…) that, on a recording, can be added to the signal list of the main window.</p>
       </div>
       <div>
-        <h3>Live as from the file</h3>
+        <h3>Live, the same as from the file</h3>
         <p>The same acquisition analysed in Live and then from the recorded file gives the same results in every view, measurement and calculation. Samples that are not evenly spaced are not treated as if they were, and a view that cannot be computed says why instead of showing a misleading result.</p>
       </div>
     </div>
@@ -264,7 +266,7 @@
         <p>Signal recorder and analyser for S7 PLCs and electric drives, for commissioning and fault finding. Developed by Leonardo Dogariu.</p>
       </div>
       <div>
-        <h4>Product</h4>
+        <h2>Product</h2>
         <ul>
           <li><a href="recording.html">Recording</a></li>
           <li><a href="analysis.html">Analysis</a></li>
@@ -272,23 +274,24 @@
           <li><a href="drives.html">Electric drives</a></li>
           <li><a href="network.html">Browser and other PCs</a></li>
           <li><a href="connection.html">Connection and limits</a></li>
+          <li><a href="functions.html">Every function</a></li>
           <li><a href="scada.html">PVR SCADA Server</a></li>
           <li><a href="editions.html">Editions</a></li>
           <li><a href="licence.html">Request a licence</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h2>Resources</h2>
         <ul>
           <li><a href="quickstart.html">Quick start</a></li>
           <li><a href="datasheet.html">PVR datasheet</a></li>
           <li><a href="datasheet-scada.html">Server datasheet</a></li>
-          <li><a href="faq.html">Frequent questions</a></li>
+          <li><a href="faq.html">Frequently asked questions</a></li>
           <li><a href="whats-new.html">What's new</a></li>
         </ul>
       </div>
       <div>
-        <h4>Contact</h4>
+        <h2>Contact</h2>
         <ul>
           <li><a href="https://license.processvaluerecorder.com/support">Open a ticket</a></li>
           <li><span class="what">Support</span><a href="mailto:support@processvaluerecorder.com?subject=PVR%20%E2%80%93%20Support%20request&amp;body=Hello%2C%0D%0A%0D%0A%0D%0A%0D%0APVR%20version%3A%20%0D%0ACPU%20model%3A%20%0D%0AText%20of%20the%20error%20message%3A%20">support@processvaluerecorder.com</a></li>
@@ -299,7 +302,7 @@
         </ul>
       </div>
       <div>
-        <h4>Download</h4>
+        <h2>Download</h2>
         <ul>
           <li><a href="download.html">Download and install</a></li>
           <li><a href="EULA.txt">PVR EULA</a></li>
@@ -311,6 +314,7 @@
     <div class="legal">
       <p>© <span data-year>2026</span> Leonardo Dogariu</p>
       <p>Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. PVR SCADA Server and Process Value Recorder are independent products and are not affiliated with, sponsored or endorsed by Siemens AG. OPC UA is a trademark of the OPC Foundation. ABB and the names of other makers of drives and of their products are trademarks of their owners, named only to say which devices can be read: no affiliation, sponsorship or endorsement.</p>
+      <p class="none">This site uses no cookies and collects no visitor statistics.</p>
     </div>
   </div>
 </footer>

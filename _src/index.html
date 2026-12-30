@@ -6,9 +6,8 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#071f3c">
 <meta name="author" content="Leonardo Dogariu">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=20261207a">
 <script type="application/ld+json" data-en>
 {
@@ -45,7 +44,7 @@
 }
 </script>
 </head>
-<body data-title-it="PVR – Process Value Recorder | Registra e analizza i segnali dei PLC S7" data-title-en="PVR – Process Value Recorder | Record and analyse S7 PLC signals"
+<body data-title-it="PVR – Process Value Recorder | Registra PLC S7 e drive" data-title-en="PVR – Process Value Recorder | Record S7 PLCs and drives"
       data-desc-it="PVR registra e analizza i segnali dei PLC S7 e dei drive ABB, SINAMICS e altri: ora di lettura reale di ogni campione, valori mancanti mai sostituiti con zero."
       data-desc-en="PVR records and analyses the signals of S7 PLCs and of ABB, SINAMICS and other drives: the real read time of every sample, missing values never replaced.">
 
@@ -53,14 +52,12 @@
 
 <main id="top">
 
-<!-- Opening -->
+<!-- Opening: the recording that answers the question of the title. The chart is assets/js/trace.js, its samples assets/js/recording.js -->
 <section class="hero home">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
-        <h1 data-it>Cosa faceva il PLC prima del fermo?</h1>
-        <h1 data-en>What was the PLC doing before the stop?</h1>
-      </div>
+      <h1 data-it>Cosa faceva il PLC prima del fermo?</h1>
+      <h1 data-en>What was the PLC doing before the stop?</h1>
       <div>
         <p class="lead" data-it>PVR registra i segnali dei PLC S7 e dei drive con la linea in produzione e salva ogni valore con l'ora in cui è stato letto. Quando la macchina si ferma apri la registrazione e misuri che cosa è cambiato, e quando.</p>
         <p class="lead" data-en>PVR records the signals of S7 PLCs and drives while the line is in production and saves every value with the time it was read. When the machine stops, you open the recording and measure what changed, and when.</p>
@@ -73,14 +70,54 @@
           <a href="https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0_Windows7.exe"><span data-it>Setup per Windows 7 SP1</span><span data-en>Setup for Windows 7 SP1</span></a> · <a href="download.html"><span data-it>Come si installa</span><span data-en>How to install</span></a></p>
       </div>
     </div>
-    <div class="ruler" aria-hidden="true"></div>
-    <figure class="hero-shot">
-      <div class="win">
-        <div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR Live</span><span class="c"><i></i><i></i><i></i></span></div>
-        <img src="assets/img/app-workspace.webp" width="1108" height="781" decoding="async" data-zoom="assets/img/app-workspace.webp" alt="The Live window of PVR recording the 26 channels of a demonstration line at 10 ms." data-alt-it="La finestra Live di PVR mentre registra a 10 ms i 26 canali di una linea dimostrativa.">
+  </div>
+  <figure class="rec" id="rec" aria-label="A recording made with PVR: six signals of a line that stops. Two markers measure the time between two instants." data-aria-label-it="Una registrazione fatta con PVR: sei segnali di una linea che si ferma. Due marker misurano il tempo fra due istanti.">
+    <div class="wrap">
+      <ol class="rec-steps">
+        <li><button type="button"><b data-it>Il fermo</b><b data-en>The stop</b><span data-it>Alle <em data-told="stop">05:09:37.122</em>. Quando arrivi la pinza è chiusa e sembra tutto a posto.</span><span data-en>At <em data-told="stop">05:09:37.122</em>. When you get there the gripper is closed and everything looks fine.</span></button></li>
+        <li><button type="button"><b data-it>Un ciclo buono</b><b data-en>A good cycle</b><span data-it>Dal comando alla conferma la pinza impiega <em data-told="good">83 ms</em>.</span><span data-en>From the command to the answer the gripper takes <em data-told="good">83 ms</em>.</span></button></li>
+        <li><button type="button"><b data-it>L'ultimo ciclo</b><b data-en>The last cycle</b><span data-it>Ne impiega <em data-told="bad">329 ms</em>. Il PLC aspetta <em data-told="timeout">250 ms</em>, poi ferma la linea.</span><span data-en>It takes <em data-told="bad">329 ms</em>. The PLC waits <em data-told="timeout">250 ms</em>, then it stops the line.</span></button></li>
+        <li><button type="button"><b data-it>La causa</b><b data-en>The cause</b><span data-it>La pressione dell'aria scendeva: da <em data-told="from">6,2</em> a <em data-told="to">3,4 bar</em> in <em data-told="falling">6 secondi</em>. A ogni ciclo la pinza era più lenta.</span><span data-en>The air pressure was falling: from <em data-told="from">6.2</em> to <em data-told="to">3.4 bar</em> in <em data-told="falling">6 seconds</em>. At every cycle the gripper was slower.</span></button></li>
+      </ol>
+      <p class="rec-said" aria-hidden="true"></p>
+    </div>
+    <script>(function(r){r.classList.add('wait');setTimeout(function(){r.classList.remove('wait')},6000)})(document.getElementById('rec'))</script>
+    <div class="rec-plot">
+      <div class="rec-top"><span class="rec-led" data-on="false"><i></i>REC</span><span class="rec-clock" aria-hidden="true"></span></div>
+      <picture>
+        <source media="(max-width: 759px)" srcset="assets/img/rec-stop-narrow-en.webp" data-en><source media="(max-width: 759px)" srcset="assets/img/rec-stop-narrow-it.webp" data-it>
+        <img src="assets/img/rec-stop-en.webp" width="1600" height="470" data-en fetchpriority="high" alt="Six signals of a line on one time axis. In the last cycle the gripper closes 329 ms after the command instead of 83, and the line stops." data-alt-it="Sei segnali di una linea su un solo asse dei tempi. Nell'ultimo ciclo la pinza chiude 329 ms dopo il comando invece di 83, e la linea si ferma."><img src="assets/img/rec-stop-it.webp" width="1600" height="470" data-it fetchpriority="high" alt="Six signals of a line on one time axis. In the last cycle the gripper closes 329 ms after the command instead of 83, and the line stops." data-alt-it="Sei segnali di una linea su un solo asse dei tempi. Nell'ultimo ciclo la pinza chiude 329 ms dopo il comando invece di 83, e la linea si ferma.">
+      </picture>
+      <canvas aria-hidden="true"></canvas>
+      <button class="mk" type="button" role="slider" aria-label="Marker A" data-aria-label-it="Marker A" aria-valuemin="0" aria-valuemax="10500" aria-valuenow="0"><i>A</i></button>
+      <button class="mk" type="button" role="slider" aria-label="Marker B" data-aria-label-it="Marker B" aria-valuemin="0" aria-valuemax="10500" aria-valuenow="0"><i>B</i></button>
+    </div>
+    <div class="wrap">
+      <figcaption><span data-it>Linea dimostrativa, 6 canali letti ogni millisecondo. Trascina A e B per misurare<span class="with-mouse">; Ctrl e rotella ingrandiscono, un doppio clic mostra tutto</span>: come nel programma.</span><span data-en>Demonstration line, 6 channels read every millisecond. Drag A and B to measure<span class="with-mouse">; Ctrl and the wheel zoom, a double click shows it all</span>: as in the program.</span>
+        <button class="rec-play" type="button" data-play="on"><i></i><span data-it>Pausa</span><span data-en>Pause</span></button></figcaption>
+    </div>
+  </figure>
+</section>
+
+<!-- The same recording, in the program and in the hands of the visitor -->
+<section class="sec same">
+  <div class="wrap">
+    <div class="split wide-r mid">
+      <div>
+        <h2 data-it>La stessa registrazione, aperta in PVR</h2>
+        <h2 data-en>The same recording, opened in PVR</h2>
+        <p class="after-h" data-it>L'ha scritta PVR leggendo un PLC simulato ogni millesimo di secondo: <em data-told="seconds">10,5 secondi</em> in un file da <em data-told="kb">77 KB</em>. Scaricala e aprila con la versione Free, senza licenza e senza account.</p>
+        <p class="after-h" data-en>PVR wrote it while reading a simulated PLC every millisecond: <em data-told="seconds">10.5 seconds</em> in a <em data-told="kb">77 KB</em> file. Download it and open it with the Free edition, with no licence and no account.</p>
+        <div class="actions">
+          <a class="btn" href="assets/recording/PVR_example_line_stop.drug" download><span data-it>Scarica la registrazione</span><span data-en>Download the recording</span></a>
+          <a class="btn-2" href="analysis.html"><span data-it>Come si analizza</span><span data-en>How to analyse it</span></a>
+        </div>
       </div>
-      <figcaption><span data-it>26 canali di una linea dimostrativa, registrati a 10 ms.</span><span data-en>26 channels of a demonstration line, recorded at 10 ms.</span></figcaption>
-    </figure>
+      <figure>
+        <div class="win"><div class="win-bar"><img src="assets/img/pvr-mark-64.png" alt=""><span>PVR</span><span class="c"><i></i><i></i><i></i></span></div>
+        <img src="assets/img/stop-in-pvr.webp" width="1484" height="1000" loading="lazy" decoding="async" data-zoom="assets/img/stop-in-pvr.webp" alt="The recording in PVR's main window: the command and the answer of the gripper, the air pressure and the speed on the same time axis." data-alt-it="La registrazione nella finestra principale di PVR: il comando e la conferma della pinza, la pressione dell'aria e la velocità sullo stesso asse dei tempi."></div>
+      </figure>
+    </div>
   </div>
 </section>
 
@@ -124,50 +161,59 @@
       <h2 data-it>Dalla CPU al grafico</h2>
       <h2 data-en>From the CPU to the chart</h2>
     </header>
-    <div class="areas">
+    <div class="cards">
       <article>
-        <div>
-          <h3><a href="recording.html"><span data-it>Registrazione</span><span data-en>Recording</span></a></h3>
-          <p data-it>Trascini i canali nell'elenco e premi REC. Con un trigger PVR scrive solo intorno all'evento, con i secondi prima e dopo. Se un valore non viene letto, nel file resta un vuoto: non diventa zero. La registrazione si segue e si comanda anche <a href="network.html">dal browser o da un altro PC</a>.</p>
-          <p data-en>Drag the channels into the list and press REC. With a trigger, PVR writes only around the event, with the seconds before and after it. If a value is not read, the file keeps a gap: it never becomes zero. You can also follow and control the recording <a href="network.html">from a browser or from another PC</a>.</p>
-        </div>
-        <img src="assets/img/app-charts-wide.webp" width="1182" height="498" loading="lazy" decoding="async" alt="Live charts of several PLC signals on one time axis." data-alt-it="Grafici dal vivo di più segnali del PLC su un solo asse dei tempi.">
+        <a class="pic" href="recording.html" tabindex="-1" aria-hidden="true"><img src="assets/img/home-recording.webp" width="1120" height="640" loading="lazy" decoding="async" alt="Live charts of several PLC signals on one time axis." data-alt-it="Grafici dal vivo di più segnali del PLC su un solo asse dei tempi."></a>
+        <h3><a href="recording.html"><span data-it>Registrazione</span><span data-en>Recording</span></a></h3>
+        <p data-it>Trascini i canali nell'elenco e premi REC. Con un trigger PVR scrive solo intorno all'evento, con i secondi prima e dopo. Se un valore non viene letto, nel file resta un vuoto: non diventa zero. La registrazione si segue e si comanda anche <a href="network.html">dal browser o da un altro PC</a>.</p>
+        <p data-en>Drag the channels into the list and press REC. With a trigger, PVR writes only around the event, with the seconds before and after it. If a value is not read, the file keeps a gap: it never becomes zero. You can also follow and control the recording <a href="network.html">from a browser or from another PC</a>.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="analysis.html"><span data-it>Analisi</span><span data-en>Analysis</span></a></h3>
-          <p data-it>Si apre sulla registrazione o dal vivo, mentre il processo è in corso. Metti due marker e leggi il ritardo, la frequenza e la differenza di ogni segnale. La versione PRO aggiunge 36 viste, tra cui spettro, armoniche e risposta al gradino, e i canali calcolati con formule.</p>
-          <p data-en>It opens on the recording or live, while the process is running. Place two markers and read the delay, the frequency and the difference of every signal. The PRO version adds 36 views, including spectrum, harmonics and step response, and channels computed from formulas.</p>
-        </div>
-        <img src="assets/img/analysis-adv.webp" width="1464" height="861" loading="lazy" decoding="async" alt="Harmonics of a motor current, with the measurements beside the chart." data-alt-it="Armoniche della corrente di un motore, con le misure accanto al grafico.">
+        <a class="pic" href="analysis.html" tabindex="-1" aria-hidden="true"><img src="assets/img/home-analysis.webp" width="1120" height="640" loading="lazy" decoding="async" alt="Step response measured by PVR: rise time, overshoot and settling." data-alt-it="Risposta al gradino misurata da PVR: tempo di salita, sovraelongazione e assestamento."></a>
+        <h3><a href="analysis.html"><span data-it>Analisi</span><span data-en>Analysis</span></a></h3>
+        <p data-it>Si apre sulla registrazione o dal vivo, mentre il processo è in corso. Metti due marker e leggi il ritardo, la frequenza e la differenza di ogni segnale. La versione PRO aggiunge 36 viste, tra cui spettro, armoniche e risposta al gradino, e i canali calcolati con formule.</p>
+        <p data-en>It opens on the recording or live, while the process is running. Place two markers and read the delay, the frequency and the difference of every signal. The PRO version adds 36 views, including spectrum, harmonics and step response, and channels computed from formulas.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="fastcapture.html">FastCapture</a></h3>
-          <p data-it>Un picco di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture è un blocco che gira nel PLC e salva un campione a ogni scan, con l'ora del PLC. PVR genera i blocchi e si caricano con la CPU in RUN.</p>
-          <p data-en>A 4 ms peak slips past a network read every 50 ms. FastCapture is a block that runs in the PLC and stores one sample at every scan, with the PLC's own time. PVR generates the blocks and they load with the CPU in RUN.</p>
-        </div>
-        <img data-it class="whole" src="assets/img/fastcapture-scan-it.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms." data-alt-it="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms.">
-        <img data-en class="whole" src="assets/img/fastcapture-scan-en.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms." data-alt-it="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms.">
+        <a class="pic line" href="fastcapture.html" tabindex="-1" aria-hidden="true"><img data-it src="assets/img/fastcapture-scan-it.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms." data-alt-it="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms."><img data-en src="assets/img/fastcapture-scan-en.svg" width="720" height="330" loading="lazy" decoding="async" alt="Schematic: OB1 scans of different lengths, one FastCapture sample per scan and a network read every 40 ms." data-alt-it="Schema: scan di OB1 di durata diversa, un campione FastCapture a ogni scan e una lettura di rete ogni 40 ms."></a>
+        <h3><a href="fastcapture.html">FastCapture</a></h3>
+        <p data-it>Un picco di 4 ms sfugge a una lettura di rete ogni 50 ms. FastCapture è un blocco che gira nel PLC e salva un campione a ogni scan, con l'ora del PLC. PVR genera i blocchi e si caricano con la CPU in RUN.</p>
+        <p data-en>A 4 ms peak slips past a network read every 50 ms. FastCapture is a block that runs in the PLC and stores one sample at every scan, with the PLC's own time. PVR generates the blocks and they load with the CPU in RUN.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="drives.html"><span data-it>Drive elettrici</span><span data-en>Electric drives</span></a></h3>
-          <p data-it>Scrivi l'indirizzo IP del drive: velocità, corrente, coppia e gli altri parametri diventano canali come quelli del PLC. PVR riconosce ABB e SINAMICS, legge altri costruttori con Modbus/TCP e sul drive non scrive mai.</p>
-          <p data-en>Type the IP address of the drive: speed, current, torque and its other parameters become channels like those of the PLC. PVR recognises ABB and SINAMICS, reads other makers over Modbus/TCP and never writes to the drive.</p>
-        </div>
-        <img src="assets/img/drive-detail.webp" width="1264" height="681" loading="lazy" decoding="async" alt="Speed, current and torque of a motor during a working cycle, each with its own scale." data-alt-it="Velocità, corrente e coppia di un motore durante un ciclo di lavoro, ciascuna con la sua scala.">
+        <a class="pic" href="drives.html" tabindex="-1" aria-hidden="true"><img src="assets/img/home-drives.webp" width="980" height="560" loading="lazy" decoding="async" alt="Speed, current and torque of a motor during a working cycle, each with its own scale." data-alt-it="Velocità, corrente e coppia di un motore durante un ciclo di lavoro, ciascuna con la sua scala."></a>
+        <h3><a href="drives.html"><span data-it>Drive elettrici</span><span data-en>Electric drives</span></a></h3>
+        <p data-it>Scrivi l'indirizzo IP del drive: velocità, corrente, coppia e gli altri parametri diventano canali come quelli del PLC. PVR riconosce ABB e SINAMICS, legge altri costruttori con Modbus/TCP e sul drive non scrive mai.</p>
+        <p data-en>Type the IP address of the drive: speed, current, torque and its other parameters become channels like those of the PLC. PVR recognises ABB and SINAMICS, reads other makers over Modbus/TCP and never writes to the drive.</p>
       </article>
       <article>
-        <div>
-          <h3><a href="connection.html"><span data-it>Collegamento e limiti</span><span data-en>Connection and limits</span></a></h3>
-          <p data-it>PUT/GET legge per indirizzo; OPC UA e S7comm-Plus leggono per nome, anche i blocchi ottimizzati di S7-1200 e 1500. PVR non scrive nel PLC. In questa pagina c'è anche tutto il resto che non fa.</p>
-          <p data-en>PUT/GET reads by address; OPC UA and S7comm-Plus read by name, including the optimised blocks of S7-1200 and 1500. PVR does not write to the PLC. This page also lists everything else it does not do.</p>
-        </div>
-        <img src="assets/img/dialog-s7.webp" width="544" height="860" loading="lazy" decoding="async" alt="S7 connection settings: port, rack, slot, timeouts and connection tests." data-alt-it="Impostazioni della connessione S7: porta, rack, slot, tempi massimi e test di connessione.">
+        <a class="pic" href="network.html" tabindex="-1" aria-hidden="true"><img src="assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" alt="The web page of PVR with one button for every recording in progress." data-alt-it="La pagina web di PVR con un pulsante per ogni registrazione in corso."></a>
+        <h3><a href="network.html"><span data-it>Dal browser e da un altro PC</span><span data-en>From a browser and from another PC</span></a></h3>
+        <p data-it>La registrazione resta sul PC accanto alla macchina. Dal browser guardi i valori e la avvii o la fermi; da un altro PC con PVR lavori con la finestra Live come se fossi lì.</p>
+        <p data-en>The recording stays on the PC beside the machine. From a browser you watch the values and start or stop it; from another PC with PVR you work with the Live window as if you were there.</p>
+      </article>
+      <article>
+        <a class="pic" href="connection.html" tabindex="-1" aria-hidden="true"><img src="assets/img/home-connection.webp" width="1120" height="640" loading="lazy" decoding="async" alt="The channels of a CPU by name, with type, live value, measured period and rate." data-alt-it="I canali di una CPU per nome, con tipo, valore dal vivo, periodo misurato e frequenza."></a>
+        <h3><a href="connection.html"><span data-it>Collegamento e limiti</span><span data-en>Connection and limits</span></a></h3>
+        <p data-it>PUT/GET legge per indirizzo; OPC UA e S7comm-Plus leggono per nome, anche i blocchi ottimizzati di S7-1200 e 1500. PVR non scrive nel PLC. Quella pagina elenca anche tutto il resto che il programma non fa.</p>
+        <p data-en>PUT/GET reads by address; OPC UA and S7comm-Plus read by name, including the optimised blocks of S7-1200 and 1500. PVR does not write to the PLC. That page also lists everything else it does not do.</p>
       </article>
     </div>
   </div>
+</section>
+
+<!-- The map of the functions -->
+<section class="map">
+  <a href="functions.html">
+    <img src="assets/img/functions-map-it.webp" width="1920" height="820" loading="lazy" decoding="async" data-it alt="A landscape of lights: every light is a function of PVR, grouped by subject." data-alt-it="Un paesaggio di luci: ogni luce è una funzione di PVR, raccolta per argomento."><img src="assets/img/functions-map-en.webp" width="1920" height="820" loading="lazy" decoding="async" data-en alt="A landscape of lights: every light is a function of PVR, grouped by subject." data-alt-it="Un paesaggio di luci: ogni luce è una funzione di PVR, raccolta per argomento.">
+    <div class="wrap"><div>
+      <h2 data-it>Tutto quello che fa PVR, in una mappa</h2>
+      <h2 data-en>Everything PVR does, on one map</h2>
+      <p data-it><span data-count="functions">113</span> funzioni e <span data-count="entries">2.196</span> singoli comandi. Premi una luce e leggi che cosa fa, dove si trova e con che cosa lavora.</p>
+      <p data-en><span data-count="functions">113</span> functions and <span data-count="entries">2,196</span> single controls. Press a light and read what it does, where it is and what it works with.</p>
+      <span class="btn"><span data-it>Apri la mappa</span><span data-en>Open the map</span></span>
+    </div></div>
+  </a>
 </section>
 
 <!-- The measured figure -->
@@ -200,7 +246,7 @@
         <p class="after-h" data-it>Per lo storico di tutto l'anno, gli allarmi e le pagine di impianto c'è il server, nello stesso setup. È un servizio di Windows che legge i PLC S7, OPC UA e i drive; gli operatori lo usano dal browser, senza installare nulla.</p>
         <p class="after-h" data-en>For the whole year's history, the alarms and the plant pages there is the server, in the same setup. It is a Windows service that reads S7 and OPC UA PLCs and drives; operators use it from the browser, with nothing to install.</p>
         <p data-it>Si prova per 30 giorni con tutte le funzioni.</p>
-        <p data-en>It runs for 30 days with every function as an evaluation.</p>
+        <p data-en>You can try it for 30 days with every function.</p>
         <p><a class="btn-2" href="scada.html"><span data-it>Vedi il server</span><span data-en>See the server</span></a></p>
       </div>
       <figure>
@@ -226,7 +272,7 @@
       </div>
       <div>
         <h2 data-it>Hai un caso da capire?</h2>
-        <h2 data-en>Have a fault to understand?</h2>
+        <h2 data-en>Trying to understand a fault?</h2>
         <p class="after-h" data-it>Scrivi a <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a>, in italiano o in inglese, oppure <a href="https://license.processvaluerecorder.com/support">apri un ticket</a> con un'immagine o il log.</p>
         <p class="after-h" data-en>Write to <a href="mailto:support@processvaluerecorder.com">support@processvaluerecorder.com</a>, in English or in Italian, or <a href="https://license.processvaluerecorder.com/support">open a ticket</a> with a picture or the log.</p>
         <p><a href="support.html"><span data-it>Tutti i contatti</span><span data-en>All contacts</span></a></p>
@@ -245,6 +291,8 @@
   <p class="cap"></p>
 </dialog>
 
+<script src="assets/js/recording.js" defer></script>
+<script src="assets/js/trace.js" defer></script>
 <script src="assets/js/site.js"></script>
 </body>
 </html>
