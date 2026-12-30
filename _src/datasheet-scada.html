@@ -34,7 +34,7 @@
       <tr><th data-it>Versione del programma</th><th data-en>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)" data-it>(PVR 3.3.0, un solo setup)</span><span style="font-weight:400;color:var(--ink-3)" data-en>(PVR 3.3.0, one setup)</span></td></tr>
       <tr><th data-it>Piattaforma</th><th data-en>Platform</th><td><span data-it>Windows 10 / 11, 64 bit, servizio di Windows · pagine in qualsiasi browser recente</span><span data-en>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
       <tr><th data-it>Controllori</th><th data-en>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
-      <tr><th data-it>Azionamenti</th><th data-en>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span data-it>(sola lettura)</span><span data-en>(reading only)</span></td></tr>
+      <tr><th data-it>Azionamenti</th><th data-en>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span data-it>(sola lettura)</span><span data-en>(read-only)</span></td></tr>
     </table>
   </div>
 </section>
@@ -182,17 +182,17 @@
               <td data-en>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s detects a silent server; writes converted to the node's type and read back</td>
             </tr>
           </table>
-          <h3 data-it>Linee di azionamenti (sola lettura)</h3><h3 data-en>Lines to electric drives (reading only)</h3>
+          <h3 data-it>Linee di azionamenti (sola lettura)</h3><h3 data-en>Lines to electric drives (read-only)</h3>
           <table class="spec">
             <tr>
               <td data-it>Drive</td><td data-en>Drives</td>
-              <td data-it>gli stessi del programma (<a href="datasheet.html#azionamenti">elenco</a>): ABB con Modbus/TCP o dietro un gateway, SINAMICS via S7, altri con Modbus/TCP. La serie ABB si riconosce da sola, le scale si provano con il drive</td>
-              <td data-en>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are proved with the drive</td>
+              <td data-it>gli stessi del programma (<a href="datasheet.html#azionamenti">elenco</a>): ABB con Modbus/TCP o dietro un gateway, SINAMICS via S7, altri con Modbus/TCP. La serie ABB si riconosce da sola, le scale si verificano sul drive</td>
+              <td data-en>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are checked against the drive</td>
             </tr>
             <tr>
               <td data-it>Consenso</td><td data-en>Consent</td>
               <td data-it>niente parte verso il drive finché una persona non ha letto l'avviso e acconsentito; nome e ora restano nella linea e nel registro delle azioni. Se risponde un altro apparecchio, o il drive prende ogni messaggio come segno di vita del suo PLC, la lettura si ferma finché qualcuno non decide</td>
-              <td data-en>nothing is sent to the drive until a person has read the warning and agreed; name and time stay in the line and in the audit. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
+              <td data-en>nothing is sent to the drive until a person has read the warning and agreed; name and time are kept in the line and in the audit log. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
             </tr>
             <tr>
               <td data-it>Scritture</td><td data-en>Writes</td>

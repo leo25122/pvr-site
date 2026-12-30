@@ -34,7 +34,7 @@
 <meta name="author" content="Leonardo Dogariu">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Connection and limits","item":"https://www.processvaluerecorder.com/connection.html"}]}</script>
 </head>
 <body>
@@ -155,7 +155,7 @@
     </header>
     <ul class="checks minus indent cols">
       <li><h3>It does not write to the PLC</h3><p>It only reads: it does not force variables, change the program or change the CPU state. Commands to the PLC, with their protections, belong to <a href="scada.html#comandi">PVR SCADA Server</a>.</p></li>
-      <li><h3>It does not command a drive</h3><p>The parameters of a drive are read and recorded. Changing them, starting it or stopping it is for its panel, its own program and the PLC.</p></li>
+      <li><h3>It does not control a drive</h3><p>The parameters of a drive are read and recorded. Changing them, or starting and stopping the drive, is done from its panel, its own program or the PLC.</p></li>
       <li><h3>It does not guarantee a fixed interval</h3><p>The interval that can be reached depends on the CPU, the channels and the network: it is measured on site and shown.</p></li>
       <li><h3>It does not read optimised blocks by address</h3><p>These blocks have no absolute addresses; OPC UA or S7comm-Plus is needed.</p></li>
       <li><h3>It is not a programming environment</h3><p>It does not edit or compile PLC projects and does no hardware diagnostics.</p></li>

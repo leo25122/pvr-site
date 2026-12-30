@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Datasheet","item":"https://www.processvaluerecorder.com/datasheet.html"}]}</script>
 </head>
 <body>
@@ -211,22 +211,24 @@
 
         <!-- 2a drives ─────────────────────────────────────────────────── -->
         <article class="doc-sec" id="azionamenti">
-          <h3>Electric drives (reading only)</h3>
+          <h3>Electric drives (read-only)</h3>
           <table class="spec">
             <tr><td>ABB</td>
-              <td>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP on the Ethernet module, or the serial port with a Modbus gateway. The range is recognised by the parameters of the drive; whole list of the range with name, unit and texts</td></tr>
+              <td>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180; ACS850, ACQ810, ACSM1; ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. Modbus/TCP on the Ethernet module, or the serial port with a Modbus gateway. The range is recognised by the parameters of the drive; full list for the range with name, unit and value texts</td></tr>
             <tr><td>Siemens SINAMICS</td>
               <td>G120 (firmware 4.7 or later), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, on the drive's Ethernet port, over S7</td></tr>
-            <tr><td>Others</td>
-              <td>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; any other with the register numbers of its manual</td></tr>
+            <tr><td>Others, on the network port</td>
+              <td>Modbus/TCP, port 502: <!-- drives:net -->Bonfiglioli Active Cube; Danfoss VLT FC 102, FC 280, FC 301, FC 302, VACON 100, 100 Flow, 100 X, VACON NXS, NXP, NXL, 20; Delta MS300; Eaton DG1; Fuji FRENIC-Mini, Eco, Multi, MEGA, ACE; Invertek Optidrive P2; Lenze i510; Mitsubishi FR-A800-E, FR-F800-E; Nidec Unidrive SP, Unidrive M; Schneider Electric Altivar ATV320, Altivar Process ATV600 (ATV630, ATV650), ATV900 (ATV930, ATV950), Altivar ATV71; Toshiba VF-AS3; WEG CFW500, CFW300, CFW701<!-- /drives:net -->. Any other with Modbus/TCP: type the register numbers of its manual</td></tr>
+            <tr><td>Others, on the serial port</td>
+              <td>through a Modbus gateway: <!-- drives:gateway -->Bosch Rexroth EFC 3610, EFC 5610; Delta VFD-E; Eaton DA1, DC1; Fuji FRENIC-HVAC, AQUA; Hitachi WJ200; Inovance MD200; Invertek Optidrive E3, Optidrive Eco, Optidrive P2; INVT Goodrive GD20; LS Electric G100; Mitsubishi FR-D700; Nord SK 540E, SK 545E; Omron MX2; Parker AC10; Rockwell Automation PowerFlex 4, PowerFlex 523, 525; Toshiba VF-S15; WEG CFW700; Yaskawa A1000, V1000, J1000, GA700, GA500<!-- /drives:gateway --></td></tr>
             <tr><td>Connection</td>
-              <td>one connection to the drive at a time, one question at a time; an explicit consent before the first question; the drive's watch on its PLC is checked</td></tr>
+              <td>one connection to the drive at a time, one request at a time; explicit consent before the first request; on ABB drives PVR also checks whether the drive takes a reading as a sign that its PLC is alive, and asks again when it is not sure</td></tr>
             <tr><td>Scale of the values</td>
-              <td>on the present ABB ranges proved by comparing the 32-bit and the 16-bit reading; a scale changed in the drive is followed and noted in the file</td></tr>
+              <td>on the present ABB ranges checked by comparing the 32-bit and the 16-bit reading; a scale changed in the drive is followed and noted in the file</td></tr>
             <tr><td>Drive report</td>
-              <td>every parameter of the range read once and saved as CSV</td></tr>
+              <td>the parameters of PVR's list, read once and saved as CSV</td></tr>
             <tr><td>Limits</td>
-              <td>PROFINET and EtherNet/IP are not read directly; a drive renews its values every 2 to 10 ms, temperatures more slowly. The function was proved with simulated drives: on the first real one compare the values with the panel</td></tr>
+              <td>PROFINET and EtherNet/IP are not read directly; a drive updates its values every 2 to 10 ms, temperatures more slowly. The function was tested with simulated drives: on the first real one compare the values with the panel</td></tr>
           </table>
         </article>
 
@@ -479,11 +481,11 @@
             <tr><td>Access</td>
               <td>HTTP on port 8085 (configurable)</td></tr>
             <tr><td>Functions</td>
-              <td>one button for each Live window and for each recording left without its window; the choice of recording and of signals is of each page, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+              <td>one button for each Live window and for each recording whose window has been closed; each page has its own choice of recording and signals, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
             <tr><td>Authentication</td>
               <td>none: for protected plant networks only</td></tr>
             <tr id="another-pc"><td>From another PC with PVR</td>
-              <td>Live window, Mode "Another PC": the list of the recordings in progress on that PC and work on the one chosen (signals, charts, analysis, trigger, STOP); new recordings started there, read and written by that PC; copy of its files, checked with SHA-256; for PLCs and drives; one window at a time has the command; with one tick that PC answers with PVR closed too, from the moment the Windows user who switched it on signs in there; who looks at the list, takes the command, starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>; off until that PC sets a password; TLS, password proved without sending it (SRP-6a), port 8087; same version and PRO licence on both PCs; recordings from OPC UA excluded; proved on one PC with simulated devices</td></tr>
+              <td>Live window, Mode "Another PC": the list of the recordings in progress on that PC and work on the one chosen (signals, charts, analysis, trigger, STOP); new recordings started there, read and written by that PC; copy of its files, checked with SHA-256; for PLCs and drives; one window at a time is in command; with one tick that PC also answers when PVR is closed, from the moment the Windows user who ticked the box signs in; who looks at the list, takes command, starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>; off until that PC sets a password; TLS, password proved without sending it (SRP-6a), port 8087; same version and PRO licence on both PCs; recordings from OPC UA excluded; tested on one PC with simulated devices</td></tr>
             <tr><td>Availability</td>
               <td>PRO feature</td></tr>
           </table>
@@ -504,13 +506,13 @@
             <tr><td>Activation</td>
               <td>does not need internet; if a connection is available, the licence status is checked on the portal without sending plant data</td></tr>
             <tr id="new-versions"><td>New versions</td>
-              <td>PVR asks the site for the number of the latest version when it opens and once a day, without sending data; a line says so, Update downloads the setup, checks its SHA-256 and starts it after asking to close PVR; optional notice at the opening</td></tr>
+              <td>PVR asks the site for the number of the latest version when it opens and once a day, without sending data; if there is a newer one a line says so; Update downloads the setup, checks its SHA-256 and runs it after asking to close PVR; optional notice when PVR opens</td></tr>
             <tr><td>Reports</td>
-              <td>an error or a message is sent from the program, only when you press Send. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the internet address it comes from is kept for 30 days, against abuse.</td></tr>
+              <td>an error or a message is sent from the program, only when you press Send. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the IP address it comes from is kept for 30 days, against abuse.</td></tr>
             <tr><td>Usage data</td>
-              <td>only with your consent, asked at the first opening with the internet: once a day errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; otherwise after 24 months. The administrator can switch it off for every PC</td></tr>
+              <td>only with your consent, asked the first time PVR opens with an internet connection: once a day errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; in any case after 24 months. The administrator can switch it off for every PC</td></tr>
             <tr><td>Outgoing ports (optional)</td>
-              <td>443 towards www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com</td></tr>
+              <td>443 to www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com</td></tr>
             <tr><td>Binding to the PC</td>
               <td>licence (.pvrlic file) bound to a single PC and digitally signed</td></tr>
             <tr><td>Duration</td>
@@ -717,7 +719,7 @@
           <table class="spec">
             <tr>
               <td>Ports</td>
-              <td>S7 Classic (PUT/GET) 102 (default, configurable) · S7comm-Plus 102 (fixed) · OPC UA 4840 (default, configurable) · web service 8085 (default, configurable)</td>
+              <td>S7 Classic (PUT/GET) 102 (default, configurable) · S7comm-Plus 102 (fixed) · OPC UA 4840 (default, configurable) · web service 8085 (default, configurable) · drives 502 (Modbus/TCP), 102 for a SINAMICS · recordings of another PC 8087</td>
             </tr>
             <tr>
               <td>PUT/GET</td>

@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Server datasheet","item":"https://www.processvaluerecorder.com/datasheet-scada.html"}]}</script>
 </head>
 <body>
@@ -115,7 +115,7 @@
       <tr><th>Program version</th><td>3.3.0 <span style="font-weight:400;color:var(--ink-3)">(PVR 3.3.0, one setup)</span></td></tr>
       <tr><th>Platform</th><td><span>Windows 10 / 11, 64-bit, Windows service · pages in any recent browser</span></td></tr>
       <tr><th>Controllers</th><td>S7-300 / 400 / 1200 / 1500 · OPC UA</td></tr>
-      <tr><th>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span>(reading only)</span></td></tr>
+      <tr><th>Drives</th><td>ABB · SINAMICS · Modbus/TCP <span>(read-only)</span></td></tr>
     </table>
   </div>
 </section>
@@ -241,15 +241,15 @@
               <td>node ids (<span class="mono">ns=3;s="DB1"."Speed"</span>, <span class="mono">ns=2;i=1001</span>); "Browse the server…" shows the tree and adds the ticked variables with the right type; subscription at the tag's cycle; a keep-alive read every 5 s detects a silent server; writes converted to the node's type and read back</td>
             </tr>
           </table>
-          <h3>Lines to electric drives (reading only)</h3>
+          <h3>Lines to electric drives (read-only)</h3>
           <table class="spec">
             <tr>
               <td>Drives</td>
-              <td>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are proved with the drive</td>
+              <td>the same as the program (<a href="datasheet.html#azionamenti">list</a>): ABB over Modbus/TCP or behind a gateway, SINAMICS over S7, others with Modbus/TCP. The ABB range is recognised by itself, the scales are checked against the drive</td>
             </tr>
             <tr>
               <td>Consent</td>
-              <td>nothing is sent to the drive until a person has read the warning and agreed; name and time stay in the line and in the audit. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
+              <td>nothing is sent to the drive until a person has read the warning and agreed; name and time are kept in the line and in the audit log. If another device answers, or the drive takes any message as a sign that its PLC is alive, the reading stops until somebody decides</td>
             </tr>
             <tr>
               <td>Writes</td>

@@ -34,7 +34,7 @@
 <meta name="author" content="Leonardo Dogariu">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"Browser and other PCs","item":"https://www.processvaluerecorder.com/network.html"}]}</script>
 </head>
 <body>
@@ -115,6 +115,14 @@
     </div>
   </section>
 
+<section class="sec net-sec" id="net-sec">
+  <div class="wrap">
+    <h2 class="vh">What happens if the network drops</h2>
+    <div class="net" id="net" hidden></div>
+    <p class="cap-txt">An animated drawing, not a picture of the program. The recording belongs to the PC of the line: the other places follow it.</p>
+  </div>
+</section>
+
 <section class="sec" id="web">
   <div class="wrap">
     <div class="split wide-r">
@@ -131,7 +139,7 @@
         <p style="color:var(--ink-2);margin-top:22px"><strong>Several PLCs, drives and recordings at once.</strong> Under the header there is one button for each Live window, and for each recording that goes on after its window was closed. Every page keeps its own choice and its own signals: open one on the PLC and one on the drive, and save their addresses.</p>
         <figure>
           <div class="win flat"><img src="assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" data-zoom="assets/img/web-choice.webp" alt="The web page of PVR with three buttons under the header: a PLC being recorded, a drive, and a recording whose window is closed."></div>
-          <figcaption><span>A PLC being recorded, a drive, and a recording left without its window: choose which to see.</span></figcaption>
+          <figcaption><span>A PLC being recorded, a drive, and a recording whose window has been closed: choose which one to see.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -140,13 +148,13 @@
 
 <section class="sec alt" id="another-pc">
   <div class="wrap">
-    <header class="sec-h"><div><h2>Every PC a server</h2></div></header>
+    <header class="sec-h"><div><h2>Any PC can be a server</h2></div></header>
     <div class="split mid">
       <div>
-        <p style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which, and on the one you choose your Live window works as if you were there. Signals added and taken out, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
+        <p style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
       </div>
         <figure>
-          <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who has the command."></div>
+          <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who is in command."></div>
           <figcaption><span>The list of a PC that is making three recordings (example data).</span></figcaption>
         </figure>
     </div>
@@ -158,8 +166,8 @@
     </div>
     <div class="split" style="margin-top:56px">
       <div>
-        <p style="color:var(--ink-2)"><strong>You also start a new recording from there.</strong> You choose the PLC or the drive: that PC reads it and writes the file, with its own licence and in its own folder. Then you copy its files to your PC. With one tick that PC becomes the server of the line. It answers with PVR closed too, from the moment the Windows user who switched it on signs in there.</p>
-        <p style="color:var(--ink-2)"><strong>The recording stays on that PC and never stops</strong> because somebody comes, goes, or loses the network. One window at a time has the command: whoever had it is told, and can take it back.</p>
+        <p style="color:var(--ink-2)"><strong>You can also start a new recording from there.</strong> You choose the PLC or the drive: that PC reads it and writes the file, with its own licence and in its own folder. Then you copy its files to your PC. With one tick that PC also answers when PVR is closed, from the moment the Windows user who ticked the box signs in.</p>
+        <p style="color:var(--ink-2)"><strong>The recording stays on that PC and never stops</strong> because somebody comes, goes, or loses the network. One window at a time is in command: whoever was in command is told, and can take it back.</p>
       </div>
       <div>
         <figure>
@@ -182,9 +190,9 @@
       <div>
         <div class="note" style="margin-top:0">
           <b>Off until that PC sets a password.</b>
-          <span> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here.</span>
+          <span> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here. Whoever knows the password can also start recordings on that PC and copy its files, unless that PC shows only the list.</span>
         </div>
-        <p style="color:var(--ink-2);margin-top:22px">Who looks at the list, who takes the command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
+        <p style="color:var(--ink-2);margin-top:22px">Who looks at the list, who takes command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
       </div>
     </div>
   </div>
@@ -260,5 +268,6 @@
 </dialog>
 
 <script src="assets/js/site.js?v=549384d6"></script>
+<script src="assets/js/network.js?v=28896e55"></script>
 </body>
 </html>

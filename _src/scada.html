@@ -556,7 +556,7 @@
     <ul class="checks minus indent cols" data-en>
       <li><h3>It is not a safety system</h3><p>It is not certified for safety functions: the PLC, its safety program and the plant's own protections stay solely responsible for machines and people.</p></li>
       <li><h3>It does not read every scan</h3><p>A tag's cycle goes from 50 ms to an hour. To see every scan or sample at 1 ms there is PVR with PVR FastCapture.</p></li>
-      <li><h3>S7 PLCs, OPC UA and drives</h3><p>S7-1200/1500 lines by name, optimised blocks included, S7-300/400/1200/1500 by address (PUT/GET), any OPC UA server and, reading only, ABB, SINAMICS and other drives with Modbus/TCP. A variable read by name cannot be written yet: commands need its address, or OPC UA. </p></li>
+      <li><h3>S7 PLCs, OPC UA and drives</h3><p>S7-1200/1500 lines by name, optimised blocks included, S7-300/400/1200/1500 by address (PUT/GET), any OPC UA server and, read-only, ABB, SINAMICS and other drives over Modbus/TCP. A variable read by name cannot be written yet: commands need its address, or OPC UA. </p></li>
       <li><h3>One server per data folder</h3><p>No redundancy between two servers: the protection is the second copy of the history on another disk and the automatic restart of the service.</p></li>
       <li><h3>It is not a relational database</h3><p>The history has its own documented format with hourly per-tag summaries; it exports to CSV and as a PVR recording. It exposes no SQL and prints no reports.</p></li>
       <li><h3>It does not go on the internet</h3><p>It is made for the plant network, with HTTPS; from outside you come in through a VPN. No cloud, no remote access by the supplier.</p></li>

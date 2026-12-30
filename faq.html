@@ -33,7 +33,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.processvaluerecorder.com/faq.html"}]}</script>
 </head>
 <body>
@@ -218,19 +218,19 @@
               <details id="a-azionamenti">
                 <summary><span>Which drives can I read, and what does the drive need?</span></summary>
                 <div class="a">
-                  <span>ABB, Siemens SINAMICS and the others with Modbus/TCP: the list is in the <a href="datasheet.html#azionamenti">datasheet</a>. An ABB drive needs its network module on Modbus/TCP, or its serial port behind a Modbus gateway. A SINAMICS only needs its own Ethernet port. The kind of drive can stay on Automatic: PVR recognises it.</span>
+                  <span>ABB, Siemens SINAMICS and the others with Modbus/TCP: the list is in the <a href="datasheet.html#azionamenti">datasheet</a>. An ABB drive needs its network module on Modbus/TCP, or its serial port behind a Modbus gateway. A SINAMICS is read on its own Ethernet port: a G120 needs firmware 4.7 or later, and on a G220 S7 access has to be enabled. Of the other makers, many models are read on their serial port through a Modbus gateway. The drive type can be left on Automatic; if PVR does not recognise the drive, choose its family.</span>
                 </div>
               </details>
               <details id="a-drive-sicuro">
                 <summary><span>Can reading a drive stop the motor?</span></summary>
                 <div class="a">
-                  <span>PVR writes nothing to the drive. Some drives, however, watch their network and stop when the messages stop, and for some of them a reading counts as a message too. So PVR checks how the drive is set, says it before it begins and reads only after a yes. Try it with the machine standing still, together with the person responsible for the plant.</span>
+                  <span>PVR writes nothing to the drive. Some drives, however, watch their network and stop when the messages stop, and for some of them a reading counts as a message too. So PVR asks before it sends anything; then, if a reading could count as a message or if it cannot check this, it stops and asks again. Try it with the machine standing still, together with the person responsible for the plant.</span>
                 </div>
               </details>
               <details id="a-drive-profinet">
                 <summary><span>My ABB drive is on PROFINET: can PVR read it?</span></summary>
                 <div class="a">
-                  <span>Not directly: a network module speaks one language at a time. The values can be read through the PLC or, on an ACS880, with a second module set to Modbus/TCP. The module the PLC uses to command the drive must not be changed.</span>
+                  <span>Not directly: a network module speaks one language at a time. The values can be read through the PLC or, on an ACS880, with a second module set to Modbus/TCP. The module the PLC uses to control the drive must not be changed.</span>
                 </div>
               </details>
               <details id="a-connessioni">
@@ -257,11 +257,11 @@
               </details>
               <details id="a-aggiornare">
                 <summary><span>How is PVR updated?</span></summary>
-                <div class="a"><span>A line at the bottom of the analysis window says when there is a new version. Update downloads the setup, checks that it is the one published, asks to close PVR and starts it; with Not now the setup stays in your Downloads folder and, if PVR was closed in the meantime, press Update again: it finds the setup already downloaded. In Settings → General → New versions you add a notice at the opening, and ask at once. Without internet, install the setup downloaded from another PC over it. Recordings, settings and licence stay.</span></div>
+                <div class="a"><span>A line at the bottom of the analysis window says when there is a new version. Update downloads the setup, checks that it is the one published, asks you to close PVR and then runs the setup. With Not now the setup stays in your Downloads folder; if PVR has been closed in the meantime, just press Update again and it finds the setup already downloaded. In Settings → General → New versions you can add a notice that appears when PVR opens, or check straight away with Check now. Without internet, download the setup on another PC and install it over the version you have. Recordings, settings and licence stay.</span></div>
               </details>
               <details id="a-firewall">
                 <summary><span>What does the company firewall have to open?</span></summary>
-                <div class="a"><span>Nothing, to work: PVR runs without internet. For the updates, the licence status and the reports, port 443 outgoing towards www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com is enough (the last ones deliver the files of the setup). On the plant network: 102 to S7 CPUs and SINAMICS, 502 to the other drives, 4840 for OPC UA, 8085 for the web page, 8087 to work from another PC, 8086 for PVR SCADA Server.</span></div>
+                <div class="a"><span>Nothing for normal use: PVR works without internet. For the updates, the licence status and the reports, port 443 outgoing to www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com is enough (the last ones deliver the files of the setup). On the plant network: 102 to S7 CPUs and SINAMICS, 502 to the other drives, 4840 for OPC UA, 8085 for the web page, 8087 to work from another PC, 8086 for PVR SCADA Server.</span></div>
               </details>
               <details id="a-dati">
                 <summary><span>What data leaves the PC?</span></summary>
@@ -269,13 +269,13 @@
               </details>
               <details id="a-segnalazioni">
                 <summary><span>What is in a report sent from the program?</span></summary>
-                <div class="a"><span>What happened, the versions of PVR and Windows, FREE or PRO, what you write and, if you would like an answer, your e-mail. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the internet address it comes from is kept for 30 days, against abuse.</span></div>
+                <div class="a"><span>What happened, the versions of PVR and Windows, FREE or PRO, what you write and, if you would like an answer, your e-mail address. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the IP address it comes from is kept for 30 days, against abuse.</span></div>
               </details>
               <details id="a-uso">
                 <summary><span>Does PVR send data about me?</span></summary>
-                <div class="a"><span>Only if you agree. At the first opening with the internet PVR asks whether it may tell us once a day how it is doing: errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, your name or your company: the data of the plant do not leave the PC. No and yes are worth the same and the program is the same. Change your mind at any time in Settings, General: what was sent is then deleted, otherwise after 24 months. The administrator can switch it off for every PC of the company.</span>
+                <div class="a"><span>Only if you agree. The first time it opens with an internet connection, PVR asks whether it may tell us once a day how it is doing: errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, your name or your company: the data of the plant do not leave the PC. Yes and no are equally welcome, and the program is the same either way. You can change your mind at any time in Settings, General: what was sent is then deleted. In any case the data is deleted after 24 months. The administrator can switch it off for every PC of the company.</span>
                   <figure class="shot" style="max-width:544px;margin-top:14px" data-zoom="assets/img/usage-window.webp">
-                    <img src="assets/img/usage-window.webp" width="544" height="479" loading="lazy" decoding="async" alt="The question PVR asks at the first opening: what is sent once a day, what is never sent, and the two answers No, thanks and Yes, I agree.">
+                    <img src="assets/img/usage-window.webp" width="544" height="479" loading="lazy" decoding="async" alt="The question PVR asks the first time it opens: what is sent once a day, what is never sent, and the two answers No, thanks and Yes, I agree.">
                   </figure>
                 </div>
               </details>

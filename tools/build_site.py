@@ -181,7 +181,7 @@ def addresses(t, lang):
 
 def stamp(t, assets):
     """Styles and scripts are asked again by the browsers only when they change: their address carries their content."""
-    return re.sub(r'(assets/(?:css/site\.css|js/(?:site|functions|trace|recording)\.js))(?:\?v=[^"]*)?(?=")', lambda m: m.group(1) + '?v=' + assets[m.group(1)], t)
+    return re.sub(r'(assets/(?:css/site\.css|js/(?:site|functions|trace|recording|drives|network)\.js))(?:\?v=[^"]*)?(?=")', lambda m: m.group(1) + '?v=' + assets[m.group(1)], t)
 
 
 def body_tag(src, name):
@@ -428,7 +428,7 @@ def build():
     names = [n for n, _, _ in PAGES]
     there = sorted(f for f in os.listdir(SRC) if f.endswith('.html') and f != '404.html' and not f.startswith('_'))
     if sorted(names) != there: raise SystemExit(f'the sources in _src are {there} and PAGES in tools/build_site.py lists {sorted(names)}')
-    assets = {p: hashlib.sha1(read(os.path.join(ROOT, p.replace('/', os.sep))).encode('utf-8')).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js', 'assets/js/trace.js', 'assets/js/recording.js')}
+    assets = {p: hashlib.sha1(read(os.path.join(ROOT, p.replace('/', os.sep))).encode('utf-8')).hexdigest()[:8] for p in ('assets/css/site.css', 'assets/js/site.js', 'assets/js/functions.js', 'assets/js/trace.js', 'assets/js/recording.js', 'assets/js/drives.js', 'assets/js/network.js')}
     sources = {n: read(os.path.join(SRC, n)) for n in names + ['404.html']}
     header, footer = read(os.path.join(SRC, '_header.html')), read(os.path.join(SRC, '_footer.html'))
     one_release({**sources, '_header.html': header})

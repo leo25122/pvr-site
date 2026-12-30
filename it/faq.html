@@ -32,7 +32,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="../assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"FAQ","item":"https://www.processvaluerecorder.com/it/faq.html"}]}</script>
 </head>
 <body>
@@ -217,13 +217,13 @@
               <details id="a-azionamenti">
                 <summary><span>Quali drive posso leggere, e che cosa serve nel drive?</span></summary>
                 <div class="a">
-                  <span>ABB, Siemens SINAMICS e gli altri con Modbus/TCP: l'elenco è nella <a href="datasheet.html#azionamenti">scheda tecnica</a>. Un ABB deve avere il modulo di rete su Modbus/TCP, oppure la porta seriale dietro un gateway Modbus. Su un SINAMICS basta la sua porta Ethernet. Il tipo di drive si può lasciare su Automatic: PVR lo riconosce.</span>
+                  <span>ABB, Siemens SINAMICS e gli altri con Modbus/TCP: l'elenco è nella <a href="datasheet.html#azionamenti">scheda tecnica</a>. Un ABB deve avere il modulo di rete su Modbus/TCP, oppure la porta seriale dietro un gateway Modbus. Un SINAMICS si legge dalla sua porta Ethernet: un G120 deve avere il firmware 4.7 o successivo, su un G220 l'accesso S7 va abilitato. Degli altri costruttori, molti modelli si leggono dalla porta seriale con un gateway Modbus. Il tipo di drive si può lasciare su Automatic; se PVR non lo riconosce, scegli la famiglia.</span>
                 </div>
               </details>
               <details id="a-drive-sicuro">
                 <summary><span>Leggere un drive può fermare il motore?</span></summary>
                 <div class="a">
-                  <span>PVR non scrive niente nel drive. Alcuni drive però sorvegliano la rete e si fermano quando i messaggi cessano, e per alcuni anche una lettura vale come messaggio. Per questo PVR controlla come è impostato il drive, lo dice prima di cominciare e legge solo dopo un sì. La prova si fa a macchina ferma, con chi è responsabile dell'impianto.</span>
+                  <span>PVR non scrive niente nel drive. Alcuni drive però sorvegliano la rete e si fermano quando i messaggi cessano, e per alcuni anche una lettura vale come messaggio. Per questo PVR chiede prima di mandare qualsiasi cosa; poi, se una lettura può valere come messaggio o se non riesce a verificarlo, si ferma e chiede di nuovo. La prova si fa a macchina ferma, con chi è responsabile dell'impianto.</span>
                 </div>
               </details>
               <details id="a-drive-profinet">
@@ -256,7 +256,7 @@
               </details>
               <details id="a-aggiornare">
                 <summary><span>Come si aggiorna PVR?</span></summary>
-                <div class="a"><span>Una riga in fondo alla finestra di analisi dice quando c'è una versione nuova. Update scarica il setup, controlla che sia quello pubblicato, chiede di chiudere PVR e lo avvia; con Not now il setup resta nella cartella Download e, se nel frattempo PVR è stato chiuso, basta premere di nuovo Update: lo trova già scaricato. Da Settings → General → New versions si aggiunge un avviso all'apertura e si chiede subito. Senza internet si installa sopra il setup scaricato da un altro PC. Registrazioni, impostazioni e licenza restano.</span></div>
+                <div class="a"><span>Una riga in fondo alla finestra di analisi dice quando c'è una versione nuova. Update scarica il setup, controlla che sia quello pubblicato, chiede di chiudere PVR e avvia il setup; con Not now il setup resta nella cartella Download e, se nel frattempo PVR è stato chiuso, basta premere di nuovo Update: lo trova già scaricato. Da Settings → General → New versions puoi aggiungere un avviso all'apertura, o controllare subito con Check now. Senza internet si scarica il setup da un altro PC e si installa sopra la versione che hai. Registrazioni, impostazioni e licenza restano.</span></div>
               </details>
               <details id="a-firewall">
                 <summary><span>Che cosa deve aprire il firewall dell'azienda?</span></summary>
@@ -268,11 +268,11 @@
               </details>
               <details id="a-segnalazioni">
                 <summary><span>Che cosa contiene una segnalazione inviata dal programma?</span></summary>
-                <div class="a"><span>Che cosa è successo, le versioni di PVR e di Windows, FREE o PRO, ciò che scrivi e, se vuoi una risposta, la tua e-mail. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo internet da cui arriva si tiene 30 giorni, contro gli abusi.</span></div>
+                <div class="a"><span>Che cosa è successo, le versioni di PVR e di Windows, FREE o PRO, ciò che scrivi e, se vuoi una risposta, il tuo indirizzo e-mail. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo IP da cui arriva si tiene 30 giorni, contro gli abusi.</span></div>
               </details>
               <details id="a-uso">
                 <summary><span>PVR invia dati su di me?</span></summary>
-                <div class="a"><span>Solo se accetti. Alla prima apertura con internet PVR chiede se può dirci una volta al giorno come sta andando: errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, il tuo nome o la tua azienda: i dati dell'impianto non escono dal PC. No e sì valgono uguale e il programma è lo stesso. Cambi idea quando vuoi in Settings, General: quello che è stato inviato viene cancellato, altrimenti dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC dell'azienda.</span>
+                <div class="a"><span>Solo se accetti. Alla prima apertura con internet PVR chiede se può dirci una volta al giorno come sta andando: errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, il tuo nome o la tua azienda: i dati dell'impianto non escono dal PC. No e sì valgono uguale e il programma è lo stesso. Cambi idea quando vuoi in Settings, General: quello che è stato inviato viene cancellato. In ogni caso i dati si cancellano dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC dell'azienda.</span>
                   <figure class="shot" style="max-width:544px;margin-top:14px" data-zoom="../assets/img/usage-window.webp">
                     <img src="../assets/img/usage-window.webp" width="544" height="479" loading="lazy" decoding="async" alt="La domanda che PVR fa alla prima apertura: che cosa si invia una volta al giorno, che cosa mai, e le due risposte No, thanks e Yes, I agree.">
                   </figure>

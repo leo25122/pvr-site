@@ -32,7 +32,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="../assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Scheda tecnica","item":"https://www.processvaluerecorder.com/it/datasheet.html"}]}</script>
 </head>
 <body>
@@ -218,17 +218,20 @@
             <tr><td>Siemens SINAMICS</td>
               <td>G120 (firmware da 4.7), S120, S150, G130, G150, S110, S210, V90 PN, G220, DCM, dalla porta Ethernet del drive, via S7</td>
               </tr>
-            <tr><td>Altri</td>
-              <td>Modbus/TCP: Bonfiglioli, Bosch Rexroth, Danfoss, Delta, Eaton, Fuji, Hitachi, Inovance, Invertek, INVT, Lenze, LS, Mitsubishi, Nidec, Nord, Omron, Parker, Rockwell, Schneider, Toshiba, WEG, Yaskawa; qualunque altro con i numeri di registro del suo manuale</td>
+            <tr><td>Altri, dalla porta di rete</td>
+              <td>Modbus/TCP, porta 502: <!-- drives:net -->Bonfiglioli Active Cube; Danfoss VLT FC 102, FC 280, FC 301, FC 302, VACON 100, 100 Flow, 100 X, VACON NXS, NXP, NXL, 20; Delta MS300; Eaton DG1; Fuji FRENIC-Mini, Eco, Multi, MEGA, ACE; Invertek Optidrive P2; Lenze i510; Mitsubishi FR-A800-E, FR-F800-E; Nidec Unidrive SP, Unidrive M; Schneider Electric Altivar ATV320, Altivar Process ATV600 (ATV630, ATV650), ATV900 (ATV930, ATV950), Altivar ATV71; Toshiba VF-AS3; WEG CFW500, CFW300, CFW701<!-- /drives:net -->. Qualunque altro con Modbus/TCP: si scrivono i numeri di registro del suo manuale</td>
+              </tr>
+            <tr><td>Altri, dalla porta seriale</td>
+              <td>con un gateway Modbus: <!-- drives:gateway -->Bosch Rexroth EFC 3610, EFC 5610; Delta VFD-E; Eaton DA1, DC1; Fuji FRENIC-HVAC, AQUA; Hitachi WJ200; Inovance MD200; Invertek Optidrive E3, Optidrive Eco, Optidrive P2; INVT Goodrive GD20; LS Electric G100; Mitsubishi FR-D700; Nord SK 540E, SK 545E; Omron MX2; Parker AC10; Rockwell Automation PowerFlex 4, PowerFlex 523, 525; Toshiba VF-S15; WEG CFW700; Yaskawa A1000, V1000, J1000, GA700, GA500<!-- /drives:gateway --></td>
               </tr>
             <tr><td>Collegamento</td>
-              <td>un solo collegamento per volta verso il drive, una domanda alla volta; consenso esplicito prima della prima domanda; controllo della sorveglianza del drive sul suo PLC</td>
+              <td>un solo collegamento per volta verso il drive, una domanda alla volta; consenso esplicito prima della prima domanda; sugli ABB PVR controlla anche se il drive prende una lettura per un segno di vita del suo PLC, e se non è sicuro chiede di nuovo</td>
               </tr>
             <tr><td>Scala dei valori</td>
-              <td>sulle serie ABB attuali provata confrontando la lettura a 32 e a 16 bit; una scala cambiata nel drive viene seguita e annotata nel file</td>
+              <td>sulle serie ABB attuali verificata confrontando la lettura a 32 e a 16 bit; una scala cambiata nel drive viene seguita e annotata nel file</td>
               </tr>
             <tr><td>Rapporto del drive</td>
-              <td>tutti i parametri della serie letti una volta e salvati in CSV</td>
+              <td>i parametri dell'elenco di PVR letti una volta e salvati in CSV</td>
               </tr>
             <tr><td>Limiti</td>
               <td>PROFINET ed EtherNet/IP non sono letti direttamente; un drive rinnova i suoi valori ogni 2-10 ms, le temperature più lentamente. Funzione provata con drive simulati: sul primo drive vero confrontare i valori con il pannello</td>
@@ -524,13 +527,13 @@
               <td>HTTP sulla porta 8085 (configurabile)</td>
               </tr>
             <tr><td>Funzioni</td>
-              <td>un pulsante per ogni finestra Live e per ogni registrazione rimasta senza finestra; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; valori in tempo reale, andamento recente, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
+              <td>un pulsante per ogni finestra Live e per ogni registrazione con la finestra chiusa; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; valori in tempo reale, andamento recente, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
               </tr>
             <tr><td>Autenticazione</td>
               <td>nessuna: solo per reti di impianto protette</td>
               </tr>
             <tr id="another-pc"><td>Da un altro PC con PVR</td>
-              <td>finestra Live, Mode «Another PC»: elenco delle registrazioni in corso su quel PC e lavoro su quella scelta (segnali, grafici, analisi, trigger, STOP); avvio di registrazioni nuove, lette e scritte da quel PC; copia dei suoi file, controllata con SHA-256; per PLC e drive; una finestra alla volta ha il comando; con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso; chi guarda l'elenco, prende il comando, avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>; spento finché quel PC non imposta una password; TLS, password provata senza inviarla (SRP-6a), porta 8087; stessa versione e licenza PRO su entrambi i PC; escluse le registrazioni da OPC UA; provato su un solo PC con apparecchi simulati</td>
+              <td>finestra Live, Mode «Another PC»: elenco delle registrazioni in corso su quel PC e lavoro su quella scelta (segnali, grafici, analisi, trigger, STOP); avvio di registrazioni nuove, lette e scritte da quel PC; copia dei suoi file, controllata con SHA-256; per PLC e drive; una finestra alla volta ha il comando; con una spunta quel PC risponde anche con PVR chiuso, da quando entra in Windows l'utente che ha messo la spunta; chi guarda l'elenco, prende il comando, avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>; spento finché quel PC non imposta una password; TLS, password provata senza inviarla (SRP-6a), porta 8087; stessa versione e licenza PRO su entrambi i PC; escluse le registrazioni da OPC UA; provato su un solo PC con apparecchi simulati</td>
               </tr>
             <tr><td>Disponibilità</td>
               <td>funzione PRO</td></tr>
@@ -555,13 +558,13 @@
               <td>non richiede internet; se una connessione è disponibile, lo stato della licenza viene verificato sul portale senza inviare dati d'impianto</td>
               </tr>
             <tr id="new-versions"><td>Versioni nuove</td>
-              <td>PVR chiede al sito il numero dell'ultima versione all'apertura e una volta al giorno, senza inviare dati; una riga lo dice, Update scarica il setup, ne controlla l'impronta SHA-256 e lo avvia dopo aver chiesto di chiudere PVR; avviso all'apertura facoltativo</td>
+              <td>PVR chiede al sito il numero dell'ultima versione all'apertura e una volta al giorno, senza inviare dati; se ce n'è una nuova una riga lo dice; Update scarica il setup, ne controlla l'impronta SHA-256 e lo avvia dopo aver chiesto di chiudere PVR; avviso all'apertura facoltativo</td>
               </tr>
             <tr><td>Segnalazioni</td>
-              <td>un errore o un messaggio si inviano dal programma, solo quando premi Send. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo internet da cui arriva si tiene 30 giorni, contro gli abusi.</td>
+              <td>un errore o un messaggio si inviano dal programma, solo quando premi Send. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo IP da cui arriva si tiene 30 giorni, contro gli abusi.</td>
               </tr>
             <tr><td>Dati sull'uso</td>
-              <td>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; altrimenti dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
+              <td>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; in ogni caso dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
               </tr>
             <tr><td>Porte in uscita (facoltative)</td>
               <td>443 verso www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com e *.githubusercontent.com</td>
@@ -785,7 +788,7 @@
           <table class="spec">
             <tr>
               <td>Porte</td>
-              <td>S7 Classic (PUT/GET) 102 (predefinita, configurabile) · S7comm-Plus 102 (fissa) · OPC UA 4840 (predefinita, configurabile) · servizio web 8085 (predefinita, configurabile)</td>
+              <td>S7 Classic (PUT/GET) 102 (predefinita, configurabile) · S7comm-Plus 102 (fissa) · OPC UA 4840 (predefinita, configurabile) · servizio web 8085 (predefinita, configurabile) · drive 502 (Modbus/TCP), 102 per un SINAMICS · registrazioni di un altro PC 8087</td>
             </tr>
             <tr>
               <td>PUT/GET</td>

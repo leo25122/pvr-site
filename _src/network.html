@@ -31,6 +31,15 @@
     </div>
   </section>
 
+<section class="sec net-sec" id="net-sec">
+  <div class="wrap">
+    <h2 class="vh" data-it>Che cosa succede se la rete cade</h2><h2 class="vh" data-en>What happens if the network drops</h2>
+    <div class="net" id="net" hidden></div>
+    <p class="cap-txt" data-it>Schema animato, non una schermata del programma. La registrazione è quella del PC della linea: le altre postazioni la seguono.</p>
+    <p class="cap-txt" data-en>An animated drawing, not a picture of the program. The recording belongs to the PC of the line: the other places follow it.</p>
+  </div>
+</section>
+
 <section class="sec" id="web">
   <div class="wrap">
     <div class="split wide-r">
@@ -51,7 +60,7 @@
         <p style="color:var(--ink-2);margin-top:22px" data-en><strong>Several PLCs, drives and recordings at once.</strong> Under the header there is one button for each Live window, and for each recording that goes on after its window was closed. Every page keeps its own choice and its own signals: open one on the PLC and one on the drive, and save their addresses.</p>
         <figure>
           <div class="win flat"><img src="assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" data-zoom="assets/img/web-choice.webp" alt="The web page of PVR with three buttons under the header: a PLC being recorded, a drive, and a recording whose window is closed." data-alt-it="La pagina web di PVR con tre pulsanti sotto l&#39;intestazione: un PLC in registrazione, un drive e una registrazione con la finestra chiusa."></div>
-          <figcaption><span data-it>Un PLC in registrazione, un drive e una registrazione rimasta senza finestra: si sceglie quale vedere.</span><span data-en>A PLC being recorded, a drive, and a recording left without its window: choose which to see.</span></figcaption>
+          <figcaption><span data-it>Un PLC in registrazione, un drive e una registrazione con la finestra chiusa: si sceglie quale vedere.</span><span data-en>A PLC being recorded, a drive, and a recording whose window has been closed: choose which one to see.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -60,14 +69,14 @@
 
 <section class="sec alt" id="another-pc">
   <div class="wrap">
-    <header class="sec-h"><div><h2 data-it>Ogni PC fa da server</h2><h2 data-en>Every PC a server</h2></div></header>
+    <header class="sec-h"><div><h2 data-it>Ogni PC fa da server</h2><h2 data-en>Any PC can be a server</h2></div></header>
     <div class="split mid">
       <div>
-        <p data-it style="color:var(--ink-2)">Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali, e su quella scelta la tua finestra Live lavora come se fossi lì. Segnali aggiunti e tolti, grafici, analisi, trigger, STOP; per un PLC e per un drive, anche se il PLC è su una rete che il tuo PC non raggiunge.</p>
-        <p data-en style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which, and on the one you choose your Live window works as if you were there. Signals added and taken out, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
+        <p data-it style="color:var(--ink-2)">Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali. Ne scegli una e la tua finestra Live ci lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP; per un PLC e per un drive, anche se il PLC è su una rete che il tuo PC non raggiunge.</p>
+        <p data-en style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
       </div>
         <figure>
-          <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who has the command." data-alt-it="Le registrazioni che un altro PC sta facendo: che cosa registra ognuna, da quando, quanti segnali e chi ha il comando."></div>
+          <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who is in command." data-alt-it="Le registrazioni che un altro PC sta facendo: che cosa registra ognuna, da quando, quanti segnali e chi ha il comando."></div>
           <figcaption><span data-it>L'elenco di un PC che sta facendo tre registrazioni (dati di esempio).</span><span data-en>The list of a PC that is making three recordings (example data).</span></figcaption>
         </figure>
     </div>
@@ -79,15 +88,15 @@
     </div>
     <div class="split" style="margin-top:56px">
       <div>
-        <p data-it style="color:var(--ink-2)"><strong>Da lì avvii anche una registrazione nuova.</strong> Scegli il PLC o il drive: quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella. Poi copi i suoi file sul tuo PC. Con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso.</p>
-        <p data-en style="color:var(--ink-2)"><strong>You also start a new recording from there.</strong> You choose the PLC or the drive: that PC reads it and writes the file, with its own licence and in its own folder. Then you copy its files to your PC. With one tick that PC becomes the server of the line. It answers with PVR closed too, from the moment the Windows user who switched it on signs in there.</p>
+        <p data-it style="color:var(--ink-2)"><strong>Da lì avvii anche una registrazione nuova.</strong> Scegli il PLC o il drive: quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella. Poi copi i suoi file sul tuo PC. Con una spunta quel PC risponde anche con PVR chiuso, da quando entra in Windows l'utente che ha messo la spunta.</p>
+        <p data-en style="color:var(--ink-2)"><strong>You can also start a new recording from there.</strong> You choose the PLC or the drive: that PC reads it and writes the file, with its own licence and in its own folder. Then you copy its files to your PC. With one tick that PC also answers when PVR is closed, from the moment the Windows user who ticked the box signs in.</p>
         <p data-it style="color:var(--ink-2)"><strong>La registrazione resta su quel PC e non si ferma mai</strong> perché qualcuno arriva, se ne va o perde la rete. Comanda una finestra alla volta: chi aveva il comando viene avvisato e può riprenderlo.</p>
-        <p data-en style="color:var(--ink-2)"><strong>The recording stays on that PC and never stops</strong> because somebody comes, goes, or loses the network. One window at a time has the command: whoever had it is told, and can take it back.</p>
+        <p data-en style="color:var(--ink-2)"><strong>The recording stays on that PC and never stops</strong> because somebody comes, goes, or loses the network. One window at a time is in command: whoever was in command is told, and can take it back.</p>
       </div>
       <div>
         <figure>
           <div class="win flat"><img src="assets/img/link-new.webp" width="1274" height="330" loading="lazy" decoding="async" data-zoom="assets/img/link-new.webp" alt="A Live window of PVR that works through another PC: the bar says which one, and the address typed is the one that PC sees." data-alt-it="Una finestra Live di PVR che lavora attraverso un altro PC: la barra dice quale, e l&#39;indirizzo scritto è quello che vede quel PC."></div>
-          <figcaption><span data-it>Dopo «New recording»: da qui in poi legge e registra quell'altro PC.</span><span data-en>After "New recording": from here on the other PC reads and records.</span></figcaption>
+          <figcaption><span data-it>Dopo «New recording»: da qui in poi è quell'altro PC che legge e registra.</span><span data-en>After "New recording": from here on the other PC reads and records.</span></figcaption>
         </figure>
         <figure>
           <div class="win flat"><img src="assets/img/link-files.webp" width="744" height="269" loading="lazy" decoding="async" data-zoom="assets/img/link-files.webp" alt="The recording files of another PC, with date and size: the chosen ones are copied to this PC." data-alt-it="I file di registrazione di un altro PC, con data e dimensione: quelli scelti si copiano su questo PC."></div>
@@ -106,11 +115,11 @@
       <div>
         <div class="note" style="margin-top:0">
           <b data-it>Spento finché quel PC non imposta una password.</b><b data-en>Off until that PC sets a password.</b>
-          <span data-it> Il collegamento è cifrato e la password non viaggia mai. Servono la stessa versione di PVR e la licenza PRO su tutti e due i PC, e la porta 8087. Le registrazioni da un server OPC UA si vedono dalla pagina web, non da qui.</span>
-          <span data-en> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here.</span>
+          <span data-it> Il collegamento è cifrato e la password non viaggia mai. Servono la stessa versione di PVR e la licenza PRO su tutti e due i PC, e la porta 8087. Le registrazioni da un server OPC UA si vedono dalla pagina web, non da qui. Chi conosce la password può anche avviare registrazioni su quel PC e copiarne i file, a meno che quel PC mostri solo l'elenco.</span>
+          <span data-en> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here. Whoever knows the password can also start recordings on that PC and copy its files, unless that PC shows only the list.</span>
         </div>
         <p style="color:var(--ink-2);margin-top:22px" data-it>Chi guarda l'elenco, chi prende il comando, chi avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>.</p>
-        <p style="color:var(--ink-2);margin-top:22px" data-en>Who looks at the list, who takes the command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
+        <p style="color:var(--ink-2);margin-top:22px" data-en>Who looks at the list, who takes command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
       </div>
     </div>
   </div>
@@ -127,5 +136,6 @@
 </dialog>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/network.js"></script>
 </body>
 </html>

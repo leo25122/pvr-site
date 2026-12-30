@@ -33,7 +33,7 @@
 <meta name="author" content="Leonardo Dogariu">
 <link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="../assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Browser e altri PC","item":"https://www.processvaluerecorder.com/it/network.html"}]}</script>
 </head>
 <body>
@@ -114,6 +114,14 @@
     </div>
   </section>
 
+<section class="sec net-sec" id="net-sec">
+  <div class="wrap">
+    <h2 class="vh">Che cosa succede se la rete cade</h2>
+    <div class="net" id="net" hidden></div>
+    <p class="cap-txt">Schema animato, non una schermata del programma. La registrazione è quella del PC della linea: le altre postazioni la seguono.</p>
+  </div>
+</section>
+
 <section class="sec" id="web">
   <div class="wrap">
     <div class="split wide-r">
@@ -130,7 +138,7 @@
         <p style="color:var(--ink-2);margin-top:22px"><strong>Più PLC, drive e registrazioni insieme.</strong> Sotto l'intestazione c'è un pulsante per ogni finestra Live e per ogni registrazione che continua con la finestra chiusa. Ogni pagina tiene la sua scelta e i suoi segnali: aprine una sul PLC e una sul drive, e salva il loro indirizzo.</p>
         <figure>
           <div class="win flat"><img src="../assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" data-zoom="../assets/img/web-choice.webp" alt="La pagina web di PVR con tre pulsanti sotto l&#39;intestazione: un PLC in registrazione, un drive e una registrazione con la finestra chiusa."></div>
-          <figcaption><span>Un PLC in registrazione, un drive e una registrazione rimasta senza finestra: si sceglie quale vedere.</span></figcaption>
+          <figcaption><span>Un PLC in registrazione, un drive e una registrazione con la finestra chiusa: si sceglie quale vedere.</span></figcaption>
         </figure>
       </div>
     </div>
@@ -142,7 +150,7 @@
     <header class="sec-h"><div><h2>Ogni PC fa da server</h2></div></header>
     <div class="split mid">
       <div>
-        <p style="color:var(--ink-2)">Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali, e su quella scelta la tua finestra Live lavora come se fossi lì. Segnali aggiunti e tolti, grafici, analisi, trigger, STOP; per un PLC e per un drive, anche se il PLC è su una rete che il tuo PC non raggiunge.</p>
+        <p style="color:var(--ink-2)">Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali. Ne scegli una e la tua finestra Live ci lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP; per un PLC e per un drive, anche se il PLC è su una rete che il tuo PC non raggiunge.</p>
       </div>
         <figure>
           <div class="win flat"><img src="../assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="../assets/img/link-list.webp" alt="Le registrazioni che un altro PC sta facendo: che cosa registra ognuna, da quando, quanti segnali e chi ha il comando."></div>
@@ -157,13 +165,13 @@
     </div>
     <div class="split" style="margin-top:56px">
       <div>
-        <p style="color:var(--ink-2)"><strong>Da lì avvii anche una registrazione nuova.</strong> Scegli il PLC o il drive: quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella. Poi copi i suoi file sul tuo PC. Con una spunta quel PC risponde anche con PVR chiuso, da quando su quel PC entra in Windows l'utente che l'ha acceso.</p>
+        <p style="color:var(--ink-2)"><strong>Da lì avvii anche una registrazione nuova.</strong> Scegli il PLC o il drive: quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella. Poi copi i suoi file sul tuo PC. Con una spunta quel PC risponde anche con PVR chiuso, da quando entra in Windows l'utente che ha messo la spunta.</p>
         <p style="color:var(--ink-2)"><strong>La registrazione resta su quel PC e non si ferma mai</strong> perché qualcuno arriva, se ne va o perde la rete. Comanda una finestra alla volta: chi aveva il comando viene avvisato e può riprenderlo.</p>
       </div>
       <div>
         <figure>
           <div class="win flat"><img src="../assets/img/link-new.webp" width="1274" height="330" loading="lazy" decoding="async" data-zoom="../assets/img/link-new.webp" alt="Una finestra Live di PVR che lavora attraverso un altro PC: la barra dice quale, e l&#39;indirizzo scritto è quello che vede quel PC."></div>
-          <figcaption><span>Dopo «New recording»: da qui in poi legge e registra quell'altro PC.</span></figcaption>
+          <figcaption><span>Dopo «New recording»: da qui in poi è quell'altro PC che legge e registra.</span></figcaption>
         </figure>
         <figure>
           <div class="win flat"><img src="../assets/img/link-files.webp" width="744" height="269" loading="lazy" decoding="async" data-zoom="../assets/img/link-files.webp" alt="I file di registrazione di un altro PC, con data e dimensione: quelli scelti si copiano su questo PC."></div>
@@ -181,7 +189,7 @@
       <div>
         <div class="note" style="margin-top:0">
           <b>Spento finché quel PC non imposta una password.</b>
-          <span> Il collegamento è cifrato e la password non viaggia mai. Servono la stessa versione di PVR e la licenza PRO su tutti e due i PC, e la porta 8087. Le registrazioni da un server OPC UA si vedono dalla pagina web, non da qui.</span>
+          <span> Il collegamento è cifrato e la password non viaggia mai. Servono la stessa versione di PVR e la licenza PRO su tutti e due i PC, e la porta 8087. Le registrazioni da un server OPC UA si vedono dalla pagina web, non da qui. Chi conosce la password può anche avviare registrazioni su quel PC e copiarne i file, a meno che quel PC mostri solo l'elenco.</span>
         </div>
         <p style="color:var(--ink-2);margin-top:22px">Chi guarda l'elenco, chi prende il comando, chi avvia o copia, da dove, e ogni password sbagliata sono scritti in <span class="mono">link.log</span>.</p>
       </div>
@@ -259,5 +267,6 @@
 </dialog>
 
 <script src="../assets/js/site.js?v=549384d6"></script>
+<script src="../assets/js/network.js?v=28896e55"></script>
 </body>
 </html>

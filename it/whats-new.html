@@ -32,7 +32,7 @@
 <meta name="theme-color" content="#071f3c">
 <link rel="preload" href="../assets/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/barlow-semi-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/site.css?v=d23bc339">
+<link rel="stylesheet" href="../assets/css/site.css?v=cb6bc698">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PVR","item":"https://www.processvaluerecorder.com/it/"},{"@type":"ListItem","position":2,"name":"Novità","item":"https://www.processvaluerecorder.com/it/whats-new.html"}]}</script>
 </head>
 <body>
@@ -117,7 +117,7 @@
           <ol>
             <li><a href="#n1"><span>3.3.0 · Drive elettrici (PRO)</span></a></li>
             <li><a href="#n2"><span>3.3.0 · Un altro PC, e più registrazioni insieme</span></a></li>
-            <li><a href="#n3"><span>3.3.0 · Versioni nuove, e una parola a noi</span></a></li>
+            <li><a href="#n3"><span>3.3.0 · Versioni nuove, e come scriverci</span></a></li>
             <li><a href="#n4"><span>3.3.0 · PVR SCADA Server</span></a></li>
             <li><a href="#n5"><span>3.3.0 · Corretto</span></a></li>
             <li><a href="#n6"><span>3.2.1 · Analisi avanzata (PRO)</span></a></li>
@@ -135,42 +135,42 @@
             <ul>
               <li><b>PVR legge i drive, senza passare dal PLC.</b> Si scrive l'indirizzo IP: velocità, corrente, coppia, temperature, parole di stato e ogni altro parametro diventano canali come quelli di un PLC, con grafici, trigger, formule, registrazione e analisi. PVR legge soltanto: non ha nessuna funzione che scriva un parametro, un comando o una velocità.</li>
               <li><b>Basta l'indirizzo.</b> Con Mode su Automatic PVR capisce se risponde un PLC o un drive, e quale. In S7 setup si può comunque impostare tutto a mano: scegliendo PLC si vedono solo le voci del PLC, scegliendo Drive solo quelle del drive.</li>
-              <li><b>ABB, tutte le serie più diffuse.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, e le precedenti ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR riconosce la serie dai parametri del drive e mostra l'elenco intero di quella serie, con nome, unità e testi. Il modulo di rete del drive deve essere su Modbus/TCP, oppure serve un gateway sulla porta seriale.</li>
+              <li><b>ABB, tutte le serie più diffuse.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, e le precedenti ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR riconosce la serie dai parametri del drive e mostra l'elenco intero di quella serie, con nome, unità e significato. Il modulo di rete del drive deve essere su Modbus/TCP, oppure serve un gateway sulla porta seriale.</li>
               <li><b>SINAMICS.</b> Dalla loro porta di rete, con l'elenco dei parametri che quel drive ha davvero. Di un S120 si vedono insieme l'unità di controllo, l'alimentatore e tutti gli assi.</li>
-              <li><b>Altri costruttori.</b> Danfoss, Schneider, Yaskawa, Rockwell e molti altri con Modbus/TCP; per dodici serie (tra cui Danfoss VLT e VACON 100, WEG, Hitachi, Inovance, LS) l'elenco ha da 150 a 1800 parametri. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</li>
-              <li><b>La scala la prende dal drive.</b> Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit: PVR le confronta, e se il drive conta in modo diverso dal manuale lo corregge da solo.</li>
+              <li><b>Altri costruttori.</b> Danfoss, Schneider, Yaskawa, Rockwell e molti altri con Modbus/TCP, dalla porta di rete del drive o, per molti modelli, dalla porta seriale con un gateway Modbus. Per dodici serie (tra cui Danfoss VLT e VACON 100, WEG, Hitachi, Inovance, LS) l'elenco ha da circa 150 a 1800 parametri. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</li>
+              <li><b>La scala la prende dal drive.</b> Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit: PVR le confronta, e se il drive usa una scala diversa dal manuale la trova da solo; se non può deciderlo, dice di guardare il pannello.</li>
               <li><b>Le parole di stato, un bit alla volta.</b> Quando un trigger guarda un solo bit di una parola di stato, PVR elenca i bit con il loro significato, per esempio «bit 3 - Fault».</li>
-              <li><b>Prima chiede.</b> Su alcuni drive una lettura vale come un messaggio del PLC. PVR controlla come è impostato il drive, lo dice, e non manda niente finché non si è risposto di sì.</li>
+              <li><b>Prima chiede.</b> Su alcuni drive una lettura vale come un messaggio del PLC. PVR non manda niente finché non hai risposto di sì; poi controlla come è impostato il drive e, se una lettura può contare, si ferma e chiede di nuovo.</li>
               <li><b>Si rimette a posto da solo.</b> Cavo staccato, drive spento e riacceso, un parametro che non risponde, una scala cambiata nel drive: PVR riprende da solo e scrive nel file che cosa è successo e quando. Un valore che manca resta un vuoto, mai l'ultimo valore ripetuto.</li>
-              <li><b>Rapporto del drive.</b> «Drive report…» salva in una tabella CSV tutti i parametri di un drive, com'erano quel giorno.</li>
+              <li><b>Rapporto del drive.</b> «Drive report…» salva in una tabella CSV i parametri dell'elenco di PVR per quel drive, com'erano quel giorno.</li>
               <li><b>Da sapere.</b> La lettura dei drive è stata provata con drive simulati: sul primo drive vero confronta i valori con il suo pannello. Un drive che parla solo PROFINET o EtherNet/IP non si legge direttamente: si leggono i suoi valori attraverso il PLC.</li>
             </ul>
           </article>
           <article class="doc-sec" id="n2">
             <h2><span>3.3.0 · Un altro PC, e più registrazioni insieme</span></h2>
             <ul>
-              <li><b>Ogni PC fa da server.</b> Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali, e su quella scelta la tua finestra Live lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP. La registrazione resta su quel PC e non si ferma mai perché qualcuno arriva, se ne va o perde la rete. È spento finché quel PC non imposta una password; il collegamento è cifrato e la password non viaggia mai.</li>
+              <li><b>Ogni PC fa da server.</b> Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali. Ne scegli una e la tua finestra Live ci lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP. La registrazione resta su quel PC e non si ferma mai perché qualcuno arriva, se ne va o perde la rete. È spento finché quel PC non imposta una password; il collegamento è cifrato e la password non viaggia mai.</li>
               <li><b>La pagina web fa scegliere.</b> Con più PLC, drive o registrazioni c'è un pulsante per ognuno. Ogni pagina tiene la sua scelta e i suoi segnali: aprine una per il PLC e una per il drive, e salva i loro indirizzi.</li>
               <li><b>Una registrazione rimasta senza finestra</b> è anche lei sulla pagina web, e si può fermare da lì.</li>
-              <li><b>Registrazioni nuove da lì.</b> Dalla tua finestra avvii anche una registrazione nuova su quel PC: scegli il PLC o il drive, quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella.</li>
+              <li><b>Registrazioni nuove su quel PC.</b> Dalla tua finestra avvii anche una registrazione nuova su quel PC: scegli il PLC o il drive, quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella.</li>
               <li><b>I suoi file, copiati qui.</b> L'elenco delle registrazioni di quel PC, e la copia di quelle che scegli, controllata byte per byte.</li>
-              <li><b>Un PC che fa da server.</b> Una spunta nelle sue impostazioni, e risponde anche quando PVR è chiuso: parte quando entra in Windows quell'utente.</li>
+              <li><b>Un PC che fa da server.</b> Una spunta nelle sue impostazioni, e risponde anche con PVR chiuso: parte quando entra in Windows l'utente che ha messo la spunta.</li>
             </ul>
           </article>
           <article class="doc-sec" id="n3">
-            <h2><span>3.3.0 · Versioni nuove, e una parola a noi</span></h2>
+            <h2><span>3.3.0 · Versioni nuove, e come scriverci</span></h2>
             <ul>
-              <li><b>PVR dice quando c'è una versione nuova.</b> Una riga in fondo alla finestra di analisi, con il suo numero; resta lì anche quando internet non c'è più. Una finestra all'apertura si aggiunge con una spunta nelle impostazioni, spenta all'inizio.</li>
-              <li><b>Aggiornare con un tasto.</b> PVR scarica il setup, controlla che sia quello pubblicato, avvisa che deve chiudersi, si chiude e lo avvia. Se preferisci aspettare, il setup resta nella cartella Download.</li>
+              <li><b>PVR dice quando c'è una versione nuova.</b> Una riga in fondo alla finestra di analisi, con il suo numero; resta lì anche quando internet non c'è più. Se vuoi anche una finestra all'apertura c'è una spunta nelle impostazioni, all'inizio spenta.</li>
+              <li><b>Un pulsante per aggiornare.</b> PVR scarica il setup, controlla che sia quello pubblicato, avvisa che deve chiudersi, si chiude e avvia il setup. Se preferisci aspettare, il setup resta nella cartella Download.</li>
               <li><b>Aiutarci a migliorare PVR, solo se accetti.</b> Alla prima apertura PVR chiede se può dirci una volta al giorno come sta andando: errori, funzioni usate, versioni. Mai nomi o valori di segnali, indirizzi, file o registrazioni. Le due risposte valgono uguale, e nelle impostazioni puoi cambiare idea: quello che è stato inviato viene cancellato.</li>
-              <li><b>Inviare una segnalazione.</b> Accanto a un errore c'è un tasto che ce lo dice, senza e-mail: vedi ogni parola prima che parta. Le registrazioni non partono mai; indirizzi, cartelle e nomi di file, segnali e PC vengono tolti dove PVR li riconosce. Se il firewall dell'azienda lo ferma, PVR lo dice. Il tasto c'è solo quando il PC ha internet.</li>
+              <li><b>Inviare una segnalazione.</b> Accanto a un errore c'è un pulsante per segnalarcelo, senza e-mail: vedi ogni parola prima che parta. Le registrazioni non partono mai; indirizzi, cartelle e nomi di file, segnali e PC vengono tolti dove PVR li riconosce. Se il firewall dell'azienda lo ferma, PVR lo dice. Il pulsante c'è solo quando il PC ha internet.</li>
               <li><b>Inviare un messaggio.</b> Nel menu ?, per una domanda o un'idea.</li>
             </ul>
           </article>
           <article class="doc-sec" id="n4">
             <h2><span>3.3.0 · PVR SCADA Server</span></h2>
             <ul>
-              <li><b>Una linea può essere un drive.</b> I suoi tag usano la stessa tabella, lo storico, le pagine, gli allarmi e le esportazioni dei tag di un PLC. Su un drive non si scrive mai, e niente parte finché una persona non ha letto l'avviso e acconsentito.</li>
+              <li><b>Una linea può essere un drive.</b> I suoi tag stanno nella stessa tabella dei tag di un PLC e hanno lo stesso storico, le stesse pagine, gli stessi allarmi e le stesse esportazioni. Su un drive non si scrive mai, e niente parte finché una persona non ha letto l'avviso e acconsentito.</li>
             </ul>
           </article>
           <article class="doc-sec" id="n5">
@@ -181,7 +181,15 @@
               <li><b>La riga di stato della finestra Live si legge sempre intera:</b> quando non ci sta finisce con «…» e il testo completo compare passandoci sopra con il mouse.</li>
               <li><b>OPC UA: il collegamento perso si vede, e torna da solo.</b> Un server OPC UA manda un valore solo quando cambia: con il cavo staccato l'ultimo valore restava sullo schermo e nella registrazione come se fosse buono, e la lettura non riprendeva nemmeno al ritorno del server. Ora entro pochi secondi i canali restano senza valore, la registrazione segna il momento, e PVR si ricollega e rilegge tutto da solo.</li>
               <li><b>Trigger con FastCapture e segnali di rete insieme:</b> due catture molto vicine finiscono ognuna al momento giusto. Prima la seconda poteva durare troppo.</li>
+              <li><b>Un trigger che non può funzionare lo dice.</b> L'etichetta diceva «ready» anche quando il canale del trigger non aveva avuto un valore da START, quando FastCapture si era fermato o quando il canale non era nella registrazione. Ora diventa ambra e dice che cosa manca, anche sulla pagina web, e START REC non parte con un trigger che non potrebbe mai scattare. Quando PVR comincia a leggere un canale in un altro modo (per nome, per indirizzo), il trigger lo segue. Se carichi un preset il cui trigger non si può usare, il trigger di prima non resta più al suo posto.</li>
+              <li><b>Due registrazioni legate da un trigger si parlano sempre.</b> Mentre un altro programma, per esempio un antivirus, guardava il piccolo file con cui si parlano, l'inizio o la fine di una cattura potevano andare persi: la registrazione collegata non partiva, o non finiva. Ora l'avviso aspetta e arriva, e la cattura è la stessa.</li>
+              <li><b>Una cattura tiene tutti i suoi secondi.</b> In momenti rari ne mancava qualcuno: quelli prima del trigger, con FastCapture e la memoria piena; quelli dopo il trigger, quando la cartella di registrazione rispondeva tardi, allo STOP su un PC molto occupato e alla fine di una cattura manuale più lunga della durata massima.</li>
+              <li><b>Correzioni più piccole del trigger.</b> Il self-test non conta fra le catture; uno stato ancora vero quando finisce la pausa fra le catture fa partire la successiva; la cattura manuale è di nuovo accesa quando un altro processo continua la registrazione; dopo una correzione dell'orologio di Windows i nomi delle catture la seguono, come gli orari dentro i file; la finestra Trigger mostra di nuovo la soglia con tutte le sue cifre.</li>
+              <li><b>Un file di registrazione cancellato, o troncato, mentre la sua cartella non accettava scritture</b> non trattiene più i file che vengono dopo.</li>
+              <li><b>Un PC con la memoria quasi piena non lascia più indietro PVR.</b> Con un altro programma pesante in funzione la finestra rispondeva, ma per secondi, a volte per minuti, i canali nuovi non venivano letti, i valori sullo schermo stavano fermi e un nome appena cambiato poteva mancare nel file. Ora questo lavoro ha sempre il suo turno entro un terzo di secondo, e PVR aspetta anche un processo lento a partire.</li>
               <li><b>Il riquadro ACQUISITION</b> nel primo secondo dopo un nuovo collegamento poteva mostrare una frequenza negativa. Valeva anche per i PLC.</li>
+              <li><b>La finestra «?» dell'editor delle formule</b> mostrava ancora le funzioni di una versione precedente: finestre in campioni invece che in secondi, e qualche parola in italiano. Una formula copiata da lì dava altri numeri. Ora l'elenco viene dal motore stesso, con tutte le 175 funzioni, e ogni esempio è provato.</li>
+              <li><b>Le lettere dei marker A, B e C</b> nella finestra principale si vedono intere. Un marker appena messo aveva la lettera tagliata a metà dal bordo superiore del grafico.</li>
             </ul>
           </article>
           <article class="doc-sec" id="n6">

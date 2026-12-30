@@ -21,8 +21,8 @@
     <div class="wrap">
       <p class="crumb"><a href="index.html">PVR</a> / <b data-it>Drive elettrici</b><b data-en>Electric drives</b></p>
       <h1><span data-it>Anche i drive, senza passare dal PLC</span><span data-en>Drives too, without going through the PLC</span> <span class="pro">PRO</span></h1>
-      <p class="lead" data-it>Si scrive l'indirizzo IP dell'azionamento e PVR capisce da solo chi risponde. I suoi parametri diventano canali come quelli di un PLC: grafici, trigger, formule, registrazione, analisi.</p>
-      <p class="lead" data-en>Type the IP address of the drive and PVR finds out by itself who answers. Its parameters become channels like those of a PLC: charts, trigger, formulas, recording, analysis.</p>
+      <p class="lead" data-it>Si scrive l'indirizzo IP dell'azionamento e PVR capisce da solo che cosa risponde. I suoi parametri diventano canali come quelli di un PLC: grafici, trigger, formule, registrazione, analisi.</p>
+      <p class="lead" data-en>Type the IP address of the drive and PVR finds out by itself what is answering. Its parameters become channels like those of a PLC: charts, trigger, formulas, recording, analysis.</p>
       <ul class="onpage">
         <li><a href="#serie"><span data-it>Drive che legge</span><span data-en>Drives it reads</span></a></li>
         <li><a href="#prima"><span data-it>Prima di collegarsi</span><span data-en>Before connecting</span></a></li>
@@ -45,22 +45,349 @@
 
 <section class="sec alt" id="serie">
   <div class="wrap">
-    <header class="sec-h"><div><h2 data-it>Quali drive legge</h2><h2 data-en>Which drives it reads</h2></div></header>
-    <div class="ruled">
+    <header class="sec-h"><div>
+      <h2 data-it>Il tuo drive c'è?</h2><h2 data-en>Is your drive there?</h2>
+      <p class="sec-lead" data-it>Scrivi la sigla della targhetta: vedi come ci si collega, che cosa serve nel drive e quali parametri PVR conosce per nome.</p>
+      <p class="sec-lead" data-en>Type the model on its plate: you see how it is connected, what the drive needs and which parameters PVR knows by name.</p>
+    </div></header>
+    <div class="dr" id="dr" hidden></div>
+    <details class="dr-all" id="dr-all" open>
+      <summary><span data-it>Tutti i <!-- drives:count -->99<!-- /drives:count --> modelli in una tabella</span><span data-en>All the <!-- drives:count -->99<!-- /drives:count --> models in a table</span></summary>
+      <div class="dr-scroll">
+      <table class="spec dr-table">
+        <thead><tr><th scope="col" data-it>Drive</th><th scope="col" data-en>Drive</th><th scope="col" data-it>Collegamento</th><th scope="col" data-en>Connection</th><th scope="col" data-it>Parametri</th><th scope="col" data-en>Parameters</th><th scope="col" data-it>Da guardare nel drive</th><th scope="col" data-en>To look at in the drive</th></tr></thead>
+        <tbody>
+          <!-- drives:table -->
+          <tr data-drive="ACS880" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS880</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1987 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1987 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS580" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS580</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1265 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1265 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS480" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS480</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1204 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1204 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS380" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS380</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1284 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1284 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS180" data-maker="ABB" data-also="" data-via="gw" data-auto>
+            <th scope="row">ABB ACS180</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>933 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, da 58.14 a 58.16.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>933 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACH580" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACH580</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1500 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1500 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACQ580" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACQ580</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1452 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1452 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS530" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS530</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>1030 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>1030 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="ACS850" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS850</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>869 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.07 a 58.09.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>869 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.07 to 58.09.</em></td>
+          </tr>
+          <tr data-drive="ACQ810" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACQ810</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>970 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.07 a 58.09.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>970 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.07 to 58.09.</em></td>
+          </tr>
+          <tr data-drive="ACSM1" data-maker="ABB" data-also="" data-via="mod" data-auto>
+            <th scope="row">ABB ACSM1</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502</td><td data-it>652 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502</td><td data-en>652 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21.</em></td>
+          </tr>
+          <tr data-drive="ACS355" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS355</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>608 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.18 e 30.19.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>608 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.18 and 30.19.</em></td>
+          </tr>
+          <tr data-drive="ACS310" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS310</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>565 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.18 e 30.19.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>565 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.18 and 30.19.</em></td>
+          </tr>
+          <tr data-drive="ACS550" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS550</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>534 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.18 e 30.19.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>534 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.18 and 30.19.</em></td>
+          </tr>
+          <tr data-drive="ACS800" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACS800</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>633 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.18, 30.19 e 51.17.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>633 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.18, 30.19 and 51.17.</em></td>
+          </tr>
+          <tr data-drive="DCS800" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB DCS800</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>909 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.28, 30.35 e 51.17.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>909 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.28, 30.35 and 51.17.</em></td>
+          </tr>
+          <tr data-drive="ACH550" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB ACH550</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>533 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.18 e 30.19.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>533 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.18 and 30.19.</em></td>
+          </tr>
+          <tr data-drive="DCS550" data-maker="ABB" data-also="" data-via="abb" data-auto>
+            <th scope="row">ABB DCS550</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>690 nell&#x27;elenco, con nome e unità</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 30.28, 30.35 e 51.17.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>690 in the list, with name and unit</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 30.28, 30.35 and 51.17.</em></td>
+          </tr>
+          <tr data-drive="DCS880" data-maker="ABB" data-also="" data-via="abb">
+            <th scope="row">ABB DCS880</th>
+            <td data-it>modulo di rete su Modbus/TCP, porta 502; oppure porta seriale con un gateway Modbus</td><td data-it>con il loro numero, come lo scrive il manuale</td><td data-it><span>Un modulo impostato su PROFINET o EtherNet/IP non risponde.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 50.02, 51.20 e 51.21; sulla porta seriale da 58.14 a 58.16.</em></td>
+            <td data-en>network module on Modbus/TCP, port 502; or the serial port through a Modbus gateway</td><td data-en>by their number, as the manual writes it</td><td data-en><span>A module set to PROFINET or EtherNet/IP does not answer.</span> <em>It may stop when the messages on its network stop: check its time-out, 50.02, 51.20 and 51.21; on the serial port 58.14 to 58.16.</em></td>
+          </tr>
+          <tr data-drive="SINAMICS G120|SINAMICS G120C|SINAMICS G120D|SINAMICS G120P|SINAMICS G120X|SINAMICS G110M|SINAMICS G115D|SINAMICS V90 PN|SINAMICS S210" data-maker="Siemens" data-also="inverter" data-via="s7" data-auto>
+            <th scope="row">Siemens SINAMICS G120, SINAMICS G120C, SINAMICS G120D, SINAMICS G120P, SINAMICS G120X, SINAMICS G110M, SINAMICS G115D, SINAMICS V90 PN, SINAMICS S210</th>
+            <td data-it>porta Ethernet del drive, protocollo S7, porta 102</td><td data-it>quelli che il drive dichiara, con nome e unità</td><td data-it><span>Un G120 deve avere il firmware 4.7 o successivo.</span> <em>La lettura dei parametri non vale come messaggio del PLC: la sorveglianza del drive resta com&#x27;è.</em></td>
+            <td data-en>the drive&#x27;s Ethernet port, S7 protocol, port 102</td><td data-en>those the drive itself declares, with name and unit</td><td data-en><span>A G120 needs firmware 4.7 or later.</span> <em>Reading parameters does not count as a message from the PLC: the drive&#x27;s own watch stays as it is.</em></td>
+          </tr>
+          <tr data-drive="SINAMICS G220" data-maker="Siemens" data-also="inverter" data-via="s7" data-auto>
+            <th scope="row">Siemens SINAMICS G220</th>
+            <td data-it>porta Ethernet del drive, protocollo S7, porta 102</td><td data-it>quelli che il drive dichiara, con nome e unità</td><td data-it><span>Di fabbrica questo drive non risponde: il protocollo S7 si accende con c8995[2] o c8997[2].</span> <em>La lettura dei parametri non vale come messaggio del PLC: la sorveglianza del drive resta com&#x27;è.</em></td>
+            <td data-en>the drive&#x27;s Ethernet port, S7 protocol, port 102</td><td data-en>those the drive itself declares, with name and unit</td><td data-en><span>As delivered this drive does not answer: the S7 protocol is switched on with c8995[2] or c8997[2].</span> <em>Reading parameters does not count as a message from the PLC: the drive&#x27;s own watch stays as it is.</em></td>
+          </tr>
+          <tr data-drive="SINAMICS S120|SINAMICS S150|SINAMICS G130|SINAMICS G150|SINAMICS S110" data-maker="Siemens" data-also="inverter" data-via="s7" data-auto>
+            <th scope="row">Siemens SINAMICS S120, SINAMICS S150, SINAMICS G130, SINAMICS G150, SINAMICS S110</th>
+            <td data-it>porta Ethernet del drive, protocollo S7, porta 102</td><td data-it>quelli che il drive dichiara, con nome e unità</td><td data-it><span>Non c&#x27;è niente da caricare.</span> <em>La lettura dei parametri non vale come messaggio del PLC: la sorveglianza del drive resta com&#x27;è.</em></td>
+            <td data-en>the drive&#x27;s Ethernet port, S7 protocol, port 102</td><td data-en>those the drive itself declares, with name and unit</td><td data-en><span>Nothing has to be loaded into it.</span> <em>Reading parameters does not count as a message from the PLC: the drive&#x27;s own watch stays as it is.</em></td>
+          </tr>
+          <tr data-drive="SINAMICS DCM" data-maker="Siemens" data-also="inverter" data-via="s7" data-auto>
+            <th scope="row">Siemens SINAMICS DCM</th>
+            <td data-it>porta Ethernet del drive, protocollo S7, porta 102</td><td data-it>quelli che il drive dichiara, con nome e unità</td><td data-it><span>Non c&#x27;è niente da caricare.</span> <em>La lettura dei parametri non vale come messaggio del PLC: la sorveglianza del drive resta com&#x27;è.</em></td>
+            <td data-en>the drive&#x27;s Ethernet port, S7 protocol, port 102</td><td data-en>those the drive itself declares, with name and unit</td><td data-en><span>Nothing has to be loaded into it.</span> <em>Reading parameters does not count as a message from the PLC: the drive&#x27;s own watch stays as it is.</em></td>
+          </tr>
+          <tr data-drive="Active Cube" data-maker="Bonfiglioli" data-also="" data-via="net">
+            <th scope="row">Bonfiglioli Active Cube</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 15 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Serve il modulo Modbus/TCP.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 388 e 1439.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 15 most used, with name and unit; the others by their number</td><td data-en><span>It needs the Modbus/TCP module.</span> <em>It may stop when the messages on its network stop: check its time-out, 388 and 1439.</em></td>
+          </tr>
+          <tr data-drive="EFC 3610|EFC 5610" data-maker="Bosch Rexroth" data-also="Indramat" data-via="gw">
+            <th scope="row">Bosch Rexroth EFC 3610, EFC 5610</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 23 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 23 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="VLT FC 102|VLT FC 280|VLT FC 301|VLT FC 302" data-maker="Danfoss" data-also="" data-via="net">
+            <th scope="row">Danfoss VLT FC 102, VLT FC 280, VLT FC 301, VLT FC 302</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>1768 nell&#x27;elenco, con nome e unità</td><td data-it><span>Con l&#x27;opzione Modbus/TCP MCA 122 il manuale del costruttore conta i registri in due modi: confronta un valore con il display del drive (per esempio 1-23, frequenza del motore) prima di fidarti degli altri.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, 8-03 e 8-04.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>1768 in the list, with name and unit</td><td data-en><span>With the Modbus/TCP option MCA 122 the maker&#x27;s manual counts the registers in two ways: compare one value with the drive&#x27;s display (for example 1-23, motor frequency) before you trust the others.</span> <em>It may stop when the messages on its network stop: check its time-out, 8-03 and 8-04.</em></td>
+          </tr>
+          <tr data-drive="VACON 100|VACON 100 Flow|VACON 100 X" data-maker="Danfoss" data-also="" data-via="net">
+            <th scope="row">Danfoss VACON 100, VACON 100 Flow, VACON 100 X</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>583 nell&#x27;elenco, con nome e unità</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, ID 2448, 10 s di fabbrica.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>583 in the list, with name and unit</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, ID 2448, 10 s as delivered.</em></td>
+          </tr>
+          <tr data-drive="VACON NXS|VACON NXP|VACON NXL|VACON 20" data-maker="Danfoss" data-also="" data-via="net">
+            <th scope="row">Danfoss VACON NXS, VACON NXP, VACON NXL, VACON 20</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 26 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 26 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="MS300" data-maker="Delta" data-also="" data-via="net">
+            <th scope="row">Delta MS300</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 32 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 32 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="VFD-E" data-maker="Delta" data-also="" data-via="gw">
+            <th scope="row">Delta VFD-E</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 6 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 6 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="DA1" data-maker="Eaton" data-also="" data-via="gw">
+            <th scope="row">Eaton DA1</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 27 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P5-05.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 27 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, P5-05.</em></td>
+          </tr>
+          <tr data-drive="DC1" data-maker="Eaton" data-also="" data-via="gw">
+            <th scope="row">Eaton DC1</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 16 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P-36.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 16 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, P-36.</em></td>
+          </tr>
+          <tr data-drive="DG1" data-maker="Eaton" data-also="" data-via="net">
+            <th scope="row">Eaton DG1</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 17 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 17 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="FRENIC-Mini|FRENIC-Eco|FRENIC-Multi|FRENIC-MEGA|FRENIC-ACE" data-maker="Fuji" data-also="" data-via="net">
+            <th scope="row">Fuji FRENIC-Mini, FRENIC-Eco, FRENIC-Multi, FRENIC-MEGA, FRENIC-ACE</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 38 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Sul drive va scelto Modbus: y10 o y20 = 0.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, y08 e y18.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 38 most used, with name and unit; the others by their number</td><td data-en><span>Modbus must be chosen on the drive: y10 or y20 = 0.</span> <em>It may stop when the messages on its network stop: check its time-out, y08 and y18.</em></td>
+          </tr>
+          <tr data-drive="FRENIC-HVAC|FRENIC-AQUA" data-maker="Fuji" data-also="" data-via="gw">
+            <th scope="row">Fuji FRENIC-HVAC, FRENIC-AQUA</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 26 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Sul drive va scelto Modbus: y10 o y20 = 0.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, y08 e y18.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 26 most used, with name and unit; the others by their number</td><td data-en><span>Modbus must be chosen on the drive: y10 or y20 = 0.</span> <em>It may stop when the messages on its network stop: check its time-out, y08 and y18.</em></td>
+          </tr>
+          <tr data-drive="WJ200" data-maker="Hitachi" data-also="" data-via="gw">
+            <th scope="row">Hitachi WJ200</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>457 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, C077.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>457 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, C077.</em></td>
+          </tr>
+          <tr data-drive="MD200" data-maker="Inovance" data-also="" data-via="gw">
+            <th scope="row">Inovance MD200</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>407 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, FD-04.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>407 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, FD-04.</em></td>
+          </tr>
+          <tr data-drive="Optidrive E3" data-maker="Invertek" data-also="" data-via="gw">
+            <th scope="row">Invertek Optidrive E3</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 37 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 37 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="Optidrive Eco" data-maker="Invertek" data-also="" data-via="gw">
+            <th scope="row">Invertek Optidrive Eco</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 34 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 34 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="Optidrive P2" data-maker="Invertek" data-also="" data-via="gw">
+            <th scope="row">Invertek Optidrive P2</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>153 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>153 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="Optidrive P2" data-maker="Invertek" data-also="" data-via="net">
+            <th scope="row">Invertek Optidrive P2</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>155 nell&#x27;elenco, con nome e unità</td><td data-it><span>Serve il modulo Modbus/TCP.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>155 in the list, with name and unit</td><td data-en><span>It needs the Modbus/TCP module.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="Goodrive GD20" data-maker="INVT" data-also="" data-via="gw">
+            <th scope="row">INVT Goodrive GD20</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>234 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P14.04.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>234 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, P14.04.</em></td>
+          </tr>
+          <tr data-drive="i510" data-maker="Lenze" data-also="" data-via="net">
+            <th scope="row">Lenze i510</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 12 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P515.01 e P515.02.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 12 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, P515.01 and P515.02.</em></td>
+          </tr>
+          <tr data-drive="G100" data-maker="LS Electric" data-also="LSIS LG" data-via="gw">
+            <th scope="row">LS Electric G100</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>359 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>359 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="FR-A800-E|FR-F800-E" data-maker="Mitsubishi" data-also="" data-via="net">
+            <th scope="row">Mitsubishi FR-A800-E, FR-F800-E</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 37 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Sul drive va scelto Modbus/TCP: 502 in uno dei parametri da Pr.1427 a Pr.1429.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 37 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be chosen on the drive: 502 in one of Pr.1427 to Pr.1429.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="FR-D700" data-maker="Mitsubishi" data-also="" data-via="gw">
+            <th scope="row">Mitsubishi FR-D700</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 33 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 33 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="Unidrive SP" data-maker="Nidec" data-also="Control Techniques" data-via="net">
+            <th scope="row">Nidec Unidrive SP</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>295 nell&#x27;elenco, con nome e unità</td><td data-it><span>Serve il modulo SI-Ethernet.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, S.15.009 e S.15.010.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>295 in the list, with name and unit</td><td data-en><span>It needs the SI-Ethernet module.</span> <em>It may stop when the messages on its network stop: check its time-out, S.15.009 and S.15.010.</em></td>
+          </tr>
+          <tr data-drive="Unidrive M" data-maker="Nidec" data-also="Control Techniques" data-via="net">
+            <th scope="row">Nidec Unidrive M</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>con il loro numero, come lo scrive il manuale</td><td data-it><span>Serve il modulo SI-Ethernet.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, S.15.009 e S.15.010.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>by their number, as the manual writes it</td><td data-en><span>It needs the SI-Ethernet module.</span> <em>It may stop when the messages on its network stop: check its time-out, S.15.009 and S.15.010.</em></td>
+          </tr>
+          <tr data-drive="SK 540E|SK 545E" data-maker="Nord" data-also="" data-via="gw">
+            <th scope="row">Nord SK 540E, SK 545E</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>211 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P513.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>211 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, P513.</em></td>
+          </tr>
+          <tr data-drive="MX2" data-maker="Omron" data-also="" data-via="gw">
+            <th scope="row">Omron MX2</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 18 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out nel suo manuale.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 18 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out in its manual.</em></td>
+          </tr>
+          <tr data-drive="AC10" data-maker="Parker" data-also="" data-via="gw">
+            <th scope="row">Parker AC10</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>145 nell&#x27;elenco, con nome e unità</td><td data-it><span>Sul drive va scelto Modbus RTU: F901 = 2.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, F905.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>145 in the list, with name and unit</td><td data-en><span>Modbus RTU must be chosen on the drive: F901 = 2.</span> <em>It may stop when the messages on its network stop: check its time-out, F905.</em></td>
+          </tr>
+          <tr data-drive="PowerFlex 4" data-maker="Rockwell Automation" data-also="Allen-Bradley Allen Bradley" data-via="gw">
+            <th scope="row">Rockwell Automation PowerFlex 4</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 35 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, A105 e A106, 5 s di fabbrica.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 35 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, A105 and A106, 5 s as delivered.</em></td>
+          </tr>
+          <tr data-drive="PowerFlex 523|PowerFlex 525" data-maker="Rockwell Automation" data-also="Allen-Bradley Allen Bradley" data-via="gw">
+            <th scope="row">Rockwell Automation PowerFlex 523, PowerFlex 525</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 40 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, C125 e C126, 5 s di fabbrica.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 40 most used, with name and unit; the others by their number</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, C125 and C126, 5 s as delivered.</em></td>
+          </tr>
+          <tr data-drive="Altivar ATV320" data-maker="Schneider Electric" data-also="Telemecanique" data-via="net">
+            <th scope="row">Schneider Electric Altivar ATV320</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 54 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, registri 6005 e 7010, 10 s di fabbrica.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 54 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, registers 6005 and 7010, 10 s as delivered.</em></td>
+          </tr>
+          <tr data-drive="Altivar Process ATV630|Altivar Process ATV650|Altivar Process ATV930|Altivar Process ATV950" data-maker="Schneider Electric" data-also="Telemecanique" data-via="net">
+            <th scope="row">Schneider Electric Altivar Process ATV630, Altivar Process ATV650, Altivar Process ATV930, Altivar Process ATV950</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 61 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Correnti, potenze e coppie di questo drive non hanno una scala fissa: la dicono i registri 9801, 9802 e 9805, e PVR mostra il numero grezzo.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, registri 64415 e 7021, 10 s di fabbrica; sulla linea seriale 6005 e 7010.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 61 most used, with name and unit; the others by their number</td><td data-en><span>Currents, powers and torques of this drive have no fixed scale: registers 9801, 9802 and 9805 say it, and PVR shows the raw number.</span> <em>It may stop when the messages on its network stop: check its time-out, registers 64415 and 7021, 10 s as delivered; on the serial line 6005 and 7010.</em></td>
+          </tr>
+          <tr data-drive="Altivar ATV71" data-maker="Schneider Electric" data-also="Telemecanique" data-via="net">
+            <th scope="row">Schneider Electric Altivar ATV71</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 33 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, registri 6005 e 7010.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 33 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, registers 6005 and 7010.</em></td>
+          </tr>
+          <tr data-drive="VF-AS3" data-maker="Toshiba" data-also="" data-via="net">
+            <th scope="row">Toshiba VF-AS3</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>i 39 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, C671.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>the 39 most used, with name and unit; the others by their number</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, C671.</em></td>
+          </tr>
+          <tr data-drive="VF-S15" data-maker="Toshiba" data-also="" data-via="gw">
+            <th scope="row">Toshiba VF-S15</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 38 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>Sul drive va scelto Modbus: F829 = 1.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, F803 e F804.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 38 most used, with name and unit; the others by their number</td><td data-en><span>Modbus must be chosen on the drive: F829 = 1.</span> <em>It may stop when the messages on its network stop: check its time-out, F803 and F804.</em></td>
+          </tr>
+          <tr data-drive="CFW500|CFW300|CFW701" data-maker="WEG" data-also="" data-via="net">
+            <th scope="row">WEG CFW500, CFW300, CFW701</th>
+            <td data-it>porta di rete o modulo Ethernet del drive, Modbus/TCP, porta 502</td><td data-it>247 nell&#x27;elenco, con nome e unità</td><td data-it><span>Modbus/TCP deve essere acceso.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P0314 e P0806.</em></td>
+            <td data-en>the drive&#x27;s network port or Ethernet module, Modbus/TCP, port 502</td><td data-en>247 in the list, with name and unit</td><td data-en><span>Modbus/TCP must be switched on.</span> <em>It may stop when the messages on its network stop: check its time-out, P0314 and P0806.</em></td>
+          </tr>
+          <tr data-drive="CFW700" data-maker="WEG" data-also="" data-via="gw">
+            <th scope="row">WEG CFW700</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>275 nell&#x27;elenco, con nome e unità</td><td data-it><span>La sua porta seriale deve parlare Modbus RTU, alla stessa velocità del gateway.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, P0314.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>275 in the list, with name and unit</td><td data-en><span>Its serial port must speak Modbus RTU, at the same speed as the gateway.</span> <em>It may stop when the messages on its network stop: check its time-out, P0314.</em></td>
+          </tr>
+          <tr data-drive="A1000|V1000|J1000" data-maker="Yaskawa" data-also="" data-via="gw">
+            <th scope="row">Yaskawa A1000, V1000, J1000</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 46 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La scala della corrente dipende dalla taglia del drive: PVR mostra il numero grezzo.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, H5-04, H5-05 e H5-09, 2 s di fabbrica.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 46 most used, with name and unit; the others by their number</td><td data-en><span>The scale of the output current follows the size of the drive: PVR shows the raw number.</span> <em>It may stop when the messages on its network stop: check its time-out, H5-04, H5-05 and H5-09, 2 s as delivered.</em></td>
+          </tr>
+          <tr data-drive="GA700|GA500" data-maker="Yaskawa" data-also="" data-via="gw">
+            <th scope="row">Yaskawa GA700, GA500</th>
+            <td data-it>porta seriale, con un gateway Modbus</td><td data-it>i 42 più usati, con nome e unità; gli altri con il loro numero</td><td data-it><span>La scala della corrente dipende dalla taglia del drive: PVR mostra il numero grezzo.</span> <em>Può fermarsi quando i messaggi in rete cessano: controlla il time-out, H5-04, H5-05 e H5-09, 2 s di fabbrica.</em></td>
+            <td data-en>serial port, through a Modbus gateway</td><td data-en>the 42 most used, with name and unit; the others by their number</td><td data-en><span>The scale of the output current follows the size of the drive: PVR shows the raw number.</span> <em>It may stop when the messages on its network stop: check its time-out, H5-04, H5-05 and H5-09, 2 s as delivered.</em></td>
+          </tr>
+          <!-- /drives:table -->
+        </tbody>
+      </table>
+      </div>
+    </details>
+    <div class="ruled" style="margin-top:56px">
       <div>
         <h3 data-it>ABB: la serie si riconosce da sola</h3><h3 data-en>ABB: the range is recognised by itself</h3>
-        <p data-it>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 e le serie precedenti: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR guarda quali parametri ha il drive e mostra l'elenco della sua serie: da 500 a 2000 parametri circa, con nome, unità e significato.</p>
-        <p data-en>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 and the earlier ranges: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR looks at which parameters the drive has and shows the list of its range: about 500 to 2000 parameters, with name, unit and meaning.</p>
+        <p data-it>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 e le serie precedenti: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR guarda quali parametri ha il drive e mostra l'elenco della sua serie: da circa 500 a 2000 parametri, con nome, unità e significato.</p>
+        <p data-en>ACS880, ACS580, ACH580, ACQ580, ACS530, ACS480, ACS380, ACS180 and the earlier ranges: ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR looks at which parameters the drive has and shows the list for its range: about 500 to 2000 parameters, with name, unit and meaning.</p>
       </div>
       <div>
         <h3>Siemens SINAMICS</h3>
-        <p data-it>G120, S120, S210, V90 PN, G220, DCM e altri, dalla loro porta di rete. PVR mostra i parametri che quel drive ha; di un S120, quelli di tutti i suoi assi. Non serve caricare niente nel drive. Un G120 deve avere il firmware 4.7 o successivo; su un G220 l'accesso S7 va acceso.</p>
-        <p data-en>G120, S120, S210, V90 PN, G220, DCM and others, on their own network port. PVR shows the parameters that drive has; of an S120, those of all its axes. Nothing has to be loaded into the drive. A G120 needs firmware 4.7 or later; on a G220 S7 access has to be switched on.</p>
+        <p data-it>G120, S120, S210, V90 PN, G220, DCM e altri, dalla loro porta di rete. PVR mostra i parametri che quel drive ha; di un S120, quelli di tutti i suoi assi. Non serve caricare niente nel drive. Un G120 deve avere il firmware 4.7 o successivo; su un G220 l'accesso S7 va abilitato.</p>
+        <p data-en>G120, S120, S210, V90 PN, G220, DCM and others, on their own network port. PVR shows the parameters that drive has; for an S120, those of all its axes. Nothing has to be loaded into the drive. A G120 needs firmware 4.7 or later; on a G220 S7 access has to be enabled.</p>
       </div>
       <div>
         <h3 data-it>Altri costruttori</h3><h3 data-en>Other makers</h3>
-        <p data-it>Con Modbus/TCP acceso nel drive: Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi e altri. Per dodici serie, tra cui Danfoss VLT e VACON 100, l'elenco ha da 150 a 1800 parametri; per le altre i più usati. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</p>
-        <p data-en>With Modbus/TCP switched on in the drive: Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi and others. For twelve ranges, among them Danfoss VLT and VACON 100, the list has from 150 to 1800 parameters; for the others, the most used ones. For a drive PVR does not know, type the register numbers of its manual.</p>
+        <p data-it>Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi e altri, con Modbus/TCP: dalla porta di rete del drive o, per molti modelli, dalla porta seriale con un gateway Modbus. Per dodici serie, tra cui Danfoss VLT e VACON 100, l'elenco ha da circa 150 a 1800 parametri; per le altre i più usati. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</p>
+        <p data-en>Danfoss, Schneider, Yaskawa, Rockwell, Lenze, Nord, WEG, Delta, Omron, Mitsubishi and others, over Modbus/TCP: on the drive's own network port or, for many models, on its serial port through a Modbus gateway. For twelve ranges, among them Danfoss VLT and VACON 100, the list has from about 150 to 1800 parameters; for the others, the most used ones. For a drive PVR does not know, type the register numbers of its manual.</p>
       </div>
     </div>
     <p style="margin-top:34px"><a href="datasheet.html#azionamenti"><span data-it>Elenco completo nella scheda tecnica</span><span data-en>Full list in the datasheet</span></a></p>
@@ -98,19 +425,19 @@
     <div style="height:48px"></div>
     <ul class="checks indent cols" data-it>
       <li><h3>Legge soltanto</h3><p>Nel programma non c'è nessuna funzione che scriva su un drive: né un parametro, né un comando, né una velocità.</p></li>
-      <li><h3>Prima chiede</h3><p>Su alcuni drive una lettura vale come un messaggio del PLC. Per questo la prima domanda parte solo dopo che una persona ha letto l'avviso e ha detto di sì.</p></li>
-      <li><h3>La scala la prende dal drive</h3><p>Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit. PVR le confronta e se il drive conta in modo diverso dal manuale lo corregge da solo, dal primo valore.</p></li>
+      <li><h3>Prima chiede</h3><p>Su alcuni drive una lettura vale come un messaggio del PLC. Per questo la prima domanda parte solo dopo che una persona ha letto l'avviso e ha detto di sì. Poi PVR controlla il drive e, se non è sicuro, si ferma e chiede di nuovo.</p></li>
+      <li><h3>La scala la prende dal drive</h3><p>Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit. PVR le confronta: se il drive usa una scala diversa dal manuale la trova da solo, e se non può deciderlo ti dice di guardare il pannello.</p></li>
       <li><h3>Si rimette a posto da solo</h3><p>Cavo staccato, drive spento e riacceso, un parametro che non risponde: PVR riprende da solo, e nel file resta un vuoto, mai un valore vecchio.</p></li>
-      <li><h3>Il rapporto del drive</h3><p>Un clic salva in una tabella tutti i parametri com'erano quel giorno. Dopo una sostituzione si sa che cosa rimettere.</p></li>
-      <li><h3>Un modulo su PROFINET non risponde a PVR</h3><p>Serve Modbus/TCP, oppure si leggono i valori attraverso il PLC. PVR non è ancora stato provato su drive veri di ogni serie: i primi valori si confrontano con il pannello.</p></li>
+      <li><h3>Il rapporto del drive</h3><p>«Drive report…» salva in una tabella i parametri dell'elenco di PVR, com'erano quel giorno. Dopo una sostituzione sai che cosa rimettere.</p></li>
+      <li><h3>Un modulo su PROFINET non risponde a PVR</h3><p>Serve Modbus/TCP, oppure si leggono i valori attraverso il PLC. Non cambiare il modulo di un drive comandato da un PLC: il PLC perderebbe il drive.</p></li>
     </ul>
     <ul class="checks indent cols" data-en>
       <li><h3>It only reads</h3><p>The program has no function that writes to a drive: no parameter, no command, no speed.</p></li>
-      <li><h3>It asks first</h3><p>On some drives a reading counts as a message of the PLC. So the first question leaves only after a person has read the warning and said yes.</p></li>
-      <li><h3>It takes the scale from the drive</h3><p>The present ABB ranges give nearly every value twice, in 32 and in 16 bits. PVR compares them, and if the drive counts differently from the manual it corrects this by itself, from the first value.</p></li>
+      <li><h3>It asks first</h3><p>On some drives a reading counts as a message from the PLC. So the first request is sent only after a person has read the warning and said yes. Then PVR checks the drive and, when it is not sure, stops and asks again.</p></li>
+      <li><h3>It takes the scale from the drive</h3><p>The present ABB ranges give nearly every value twice, in 32 and in 16 bits. PVR compares them: if the drive uses a different scale from the manual it finds it by itself, and when it cannot decide it tells you to look at the panel.</p></li>
       <li><h3>It recovers by itself</h3><p>Cable out, drive switched off and on, a parameter that does not answer: PVR picks up again by itself, and the file keeps a gap, never an old value.</p></li>
-      <li><h3>The drive report</h3><p>One click saves every parameter as it was that day in a table. After a replacement you know what to set again.</p></li>
-      <li><h3>A module on PROFINET does not answer PVR</h3><p>It takes Modbus/TCP, or the values are read through the PLC. PVR has not yet been tried on real drives of every range: the first values are compared with the panel.</p></li>
+      <li><h3>The drive report</h3><p>"Drive report…" saves the parameters of PVR's list in a table, as they were that day. After a replacement you know what to set again.</p></li>
+      <li><h3>A module on PROFINET does not answer PVR</h3><p>Modbus/TCP is needed, or the values are read through the PLC. Do not change the module of a drive that a PLC controls: the PLC would lose the drive.</p></li>
     </ul>
   </div>
 </section>
@@ -126,5 +453,6 @@
 </dialog>
 
 <script src="assets/js/site.js"></script>
+<script src="assets/js/drives.js"></script>
 </body>
 </html>
