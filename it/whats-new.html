@@ -117,15 +117,16 @@
           <ol>
             <li><a href="#n1"><span>3.3.0 · Drive elettrici (PRO)</span></a></li>
             <li><a href="#n2"><span>3.3.0 · Un altro PC, e più registrazioni insieme</span></a></li>
-            <li><a href="#n3"><span>3.3.0 · Versioni nuove, e come scriverci</span></a></li>
-            <li><a href="#n4"><span>3.3.0 · PVR SCADA Server</span></a></li>
-            <li><a href="#n5"><span>3.3.0 · Corretto</span></a></li>
-            <li><a href="#n6"><span>3.2.1 · Analisi avanzata (PRO)</span></a></li>
-            <li><a href="#n7"><span>3.2.1 · Corretto e migliorato</span></a></li>
-            <li><a href="#n8"><span>3.2.0 · Un nome nuovo</span></a></li>
-            <li><a href="#n9"><span>3.2.0 · Corretto</span></a></li>
-            <li><a href="#n10"><span>3.1.2 · PVR SCADA Server</span></a></li>
-            <li><a href="#n11"><span>3.1.2 · Process Value Recorder</span></a></li>
+            <li><a href="#n3"><span>3.3.0 · La dashboard web</span></a></li>
+            <li><a href="#n4"><span>3.3.0 · Versioni nuove, e come scriverci</span></a></li>
+            <li><a href="#n5"><span>3.3.0 · PVR SCADA Server</span></a></li>
+            <li><a href="#n6"><span>3.3.0 · Corretto</span></a></li>
+            <li><a href="#n7"><span>3.2.1 · Analisi avanzata (PRO)</span></a></li>
+            <li><a href="#n8"><span>3.2.1 · Corretto e migliorato</span></a></li>
+            <li><a href="#n9"><span>3.2.0 · Un nome nuovo</span></a></li>
+            <li><a href="#n10"><span>3.2.0 · Corretto</span></a></li>
+            <li><a href="#n11"><span>3.1.2 · PVR SCADA Server</span></a></li>
+            <li><a href="#n12"><span>3.1.2 · Process Value Recorder</span></a></li>
           </ol>
         </aside>
 
@@ -158,6 +159,14 @@
             </ul>
           </article>
           <article class="doc-sec" id="n3">
+            <h2><span>3.3.0 · La dashboard web</span></h2>
+            <ul>
+              <li><b>Ogni campione sul grafico.</b> Le pagine ricevevano un valore ogni 150 ms e, con migliaia di segnali, dopo poco tenevano un solo punto ogni due secondi: un segnale veloce sembrava un altro. Ora una pagina mostra ogni campione dei segnali che ha sullo schermo, all'istante in cui è stato preso, proprio come va nel file, FastCapture compreso. La finestra va da 1 secondo a 10 minuti, e un impulso lungo un solo campione si vede sempre.</li>
+              <li><b>Trova un segnale.</b> Scrivi una parte del suo nome in cima alla Dashboard: il suo grafico è subito lì, scelto per la pagina o no. Con una spunta resta.</li>
+              <li><b>Veloce da un altro PC, con qualsiasi numero di segnali.</b> Con un collegamento lento l'elenco di 20.000 segnali si apre in meno di mezzo secondo; prima ne servivano più di dieci. Il browser riceve solo quello che lo schermo mostra: circa 5 KB invece di 4,4 MB.</li>
+            </ul>
+          </article>
+          <article class="doc-sec" id="n4">
             <h2><span>3.3.0 · Versioni nuove, e come scriverci</span></h2>
             <ul>
               <li><b>PVR dice quando c'è una versione nuova.</b> Una riga in fondo alla finestra di analisi, con il suo numero; resta lì anche quando internet non c'è più. Se vuoi anche una finestra all'apertura c'è una spunta nelle impostazioni, all'inizio spenta.</li>
@@ -167,13 +176,13 @@
               <li><b>Inviare un messaggio.</b> Nel menu ?, per una domanda o un'idea.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n4">
+          <article class="doc-sec" id="n5">
             <h2><span>3.3.0 · PVR SCADA Server</span></h2>
             <ul>
               <li><b>Una linea può essere un drive.</b> I suoi tag stanno nella stessa tabella dei tag di un PLC e hanno lo stesso storico, le stesse pagine, gli stessi allarmi e le stesse esportazioni. Su un drive non si scrive mai, e niente parte finché una persona non ha letto l'avviso e acconsentito.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n5">
+          <article class="doc-sec" id="n6">
             <h2><span>3.3.0 · Corretto</span></h2>
             <ul>
               <li><b>La dashboard web con due programmi PVR aperti</b> mostrava a turno i valori di uno sotto i nomi dell'altro. Ora ogni finestra resta separata. I file registrati sono sempre stati giusti.</li>
@@ -194,7 +203,7 @@
               <li><b>La guida (pulsante ?)</b> non chiede più PUT/GET per il modo S7comm-Plus, a cui non serve, e il suo inglese è stato riletto da capo a fondo.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n6">
+          <article class="doc-sec" id="n7">
             <h2><span>3.2.1 · Analisi avanzata (PRO)</span></h2>
             <ul>
               <li><b>A un clic.</b> Il pulsante Advanced analysis ora è anche nella barra della finestra principale, dopo SCADA. Fa la stessa cosa di Tools → Advanced analysis…, che c'è sempre: in una finestra stretta il pulsante può essere tagliato o non vedersi.</li>
@@ -203,7 +212,7 @@
               <li><b>Un segnale per ogni calcolo.</b> Premi di nuovo Add as signal e lo stesso segnale prende i valori nuovi, anche se gli hai dato un altro nome. Un grafico principale che già lo disegna mostra i valori nuovi e tiene il suo tempo e le sue scale; si riadatta solo quando nel tempo che mostra non resta niente del segnale. Se due calcoli danno risultati con lo stesso nome, il secondo segnale si chiama «… (2)». Una finestra di dettaglio già aperta sul segnale tiene i valori di prima: riaprila per vedere quelli nuovi.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n7">
+          <article class="doc-sec" id="n8">
             <h2><span>3.2.1 · Corretto e migliorato</span></h2>
             <ul>
               <li><b>Stop di una registrazione a PC occupato.</b> La scrittura delle ultime righe non passa più dopo gli altri lavori del PC. Se non si riesce comunque a scriverle entro 30 secondi (cartella lenta, PC molto occupato), il log dice che il file non è ancora completo e, finché PVR resta aperto e collegato, dice quando lo è. Fino ad allora non aprire, copiare o spostare il file. Se prima PVR viene chiuso o scollegato, le righe tenute su questo PC entrano nel file al prossimo avvio di PVR su questo PC. Se il log dice che non si sono potute tenere su questo PC, non chiudere PVR, non scollegarti e non spegnere il PC finché il file non è completo: quelle righe andrebbero perse.</li>
@@ -214,7 +223,7 @@
               <li><b>Licenza.</b> Miglioramenti generali alla gestione delle licenze.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n8">
+          <article class="doc-sec" id="n9">
             <h2><span>3.2.0 · Un nome nuovo</span></h2>
             <ul>
               <li><b>Il prodotto ora si chiama PVR – Process Value Recorder</b>, e il suo server PVR SCADA Server. È lo stesso prodotto, dello stesso autore, con un logo nuovo e un sito nuovo, www.processvaluerecorder.com.</li>
@@ -231,7 +240,7 @@
               <li><b>Per chi gestisce i PC:</b> i servizi ora sono PVRWeb, PVRRecorder e PVRScada; le cartelle %LOCALAPPDATA%\Programs\PVR e PVRScada, %APPDATA%\PVR, %PROGRAMDATA%\PVR e PVRScada; le porte sono le stesse (8085 e 8086). Un'icona fissata sulla barra delle applicazioni va fissata di nuovo.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n9">
+          <article class="doc-sec" id="n10">
             <h2><span>3.2.0 · Corretto</span></h2>
             <ul>
               <li><b>PVR SCADA Server, le pagine non mostrano mai un valore vecchio come buono.</b> Quando il server non si raggiunge più, anche con il cavo staccato o il suo PC senza corrente, entro 15 secondi ogni valore diventa un trattino, anche a schermo intero; dove la pagina tiene l'ultimo valore, questo è sbiadito. Una lampada senza valore è vuota, con il bordo tratteggiato: prima sembrava spenta. Un valore che non viene più letto (linea disattivata, tag cancellato, server riavviato con il PLC spento) sparisce da solo.</li>
@@ -242,7 +251,7 @@
               <li><b>Installare o togliere i servizi funziona anche con il servizio «Server» di Windows spento</b>, come su molti PC di impianto: prima lo script poteva rilanciarsi senza fine.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n10">
+          <article class="doc-sec" id="n11">
             <h2><span>3.1.2 · PVR SCADA Server</span></h2>
             <ul>
               <li><b>Si apre senza login.</b> https://server:8086/ per guardare, https://server:8086/editor per disegnare; non c'è nessun amministratore da creare.</li>
@@ -257,7 +266,7 @@
               <li>Dopo l'aggiornamento, chi usava lo SCADA in https deve rientrare una volta.</li>
             </ul>
           </article>
-          <article class="doc-sec" id="n11">
+          <article class="doc-sec" id="n12">
             <h2><span>3.1.2 · Process Value Recorder</span></h2>
             <ul>
               <li><b>Importante: corrette le registrazioni senza valori dopo una caduta di rete.</b> Quando la rete verso il PLC cadeva, PVR si ricollegava da solo e mostrava tutti i valori, ma una registrazione avviata dopo non conteneva nessun valore per i canali letti per nome, e niente lo diceva. Riguarda le versioni dalla 2.1.13 alla 3.1.0. Una registrazione già in corso quando la rete cadeva continuava a salvare, a meno che dopo la caduta si rinominasse un canale. L'aggiornamento è consigliato a chiunque registri.</li>

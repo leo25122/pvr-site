@@ -507,10 +507,10 @@
         <article class="doc-sec" id="dashboard">
           <h2 data-it>9. Dashboard web</h2><h2 data-en>9. Web dashboard</h2>
           <p data-it>
-            Un servizio di Windows pubblica i valori correnti su una pagina consultabile dai browser della rete locale. La pagina invia i comandi all'applicazione: la registrazione avviata dalla dashboard è quella dell'applicazione, non una seconda registrazione.
+            Un servizio di Windows pubblica i segnali su una pagina consultabile dai browser della rete locale. La pagina invia i comandi all'applicazione: la registrazione avviata dalla dashboard è quella dell'applicazione, non una seconda registrazione.
           </p>
           <p data-en>
-            A Windows service publishes the current values on a page that browsers on the local network can open. The page sends the commands to the application: a recording started from the dashboard is the application's own, not a second recording.
+            A Windows service publishes the signals on a page that browsers on the local network can open. The page sends the commands to the application: a recording started from the dashboard is the application's own, not a second recording.
           </p>
           <table class="spec">
             <tr><td data-it>Servizio</td><td data-en>Service</td>
@@ -520,8 +520,14 @@
               <td data-it>HTTP sulla porta 8085 (configurabile)</td>
               <td data-en>HTTP on port 8085 (configurable)</td></tr>
             <tr><td data-it>Funzioni</td><td data-en>Functions</td>
-              <td data-it>un pulsante per ogni finestra Live e per ogni registrazione con la finestra chiusa; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; valori in tempo reale, andamento recente, avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
-              <td data-en>one button for each Live window and for each recording whose window has been closed; each page has its own choice of recording and signals, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+              <td data-it>un pulsante per ogni finestra Live e per ogni registrazione con la finestra chiusa; scelta della registrazione e dei segnali propria di ogni pagina, conservata nel suo indirizzo; avvio e arresto della registrazione (lo stop chiede la password se la registrazione è protetta), stato del disco</td>
+              <td data-en>one button for each Live window and for each recording whose window has been closed; each page has its own choice of recording and signals, kept in its address; start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+            <tr><td data-it>Grafici</td><td data-en>Charts</td>
+              <td data-it>ogni campione dei segnali sullo schermo, all'istante in cui è stato preso, come nel file (FastCapture compreso); finestra da 1 s a 10 min; con più campioni che pixel, il più basso e il più alto di ogni pixel; con la finestra Live chiusa, dal momento in cui si apre la pagina</td>
+              <td data-en>every sample of the signals on screen, at the instant it was taken, as in the file (FastCapture included); window from 1 s to 10 min; with more samples than pixels, the lowest and the highest of each pixel; when the Live window is closed, from the moment the page is opened</td></tr>
+            <tr><td data-it>Molti segnali</td><td data-en>Many signals</td>
+              <td data-it>ricerca per una o più parole del nome su tutti i segnali, con i grafici subito; in rete viaggia solo ciò che lo schermo mostra: nel banco di prova, con 20 000 segnali l'elenco si apre con circa 5 KB e in meno di mezzo secondo su un collegamento da 4 Mbit/s</td>
+              <td data-en>search by one or more words of the name among all the signals, with their charts at once; only what the screen shows travels over the network: on the test bench, with 20,000 signals the list opens with about 5 KB and in less than half a second over a 4 Mbit/s connection</td></tr>
             <tr><td data-it>Autenticazione</td><td data-en>Authentication</td>
               <td data-it>nessuna: solo per reti di impianto protette</td>
               <td data-en>none: for protected plant networks only</td></tr>

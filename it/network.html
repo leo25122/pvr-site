@@ -105,7 +105,7 @@
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>Browser e altri PC</b></p>
       <h1><span>La registrazione resta sul suo PC, tu la segui da un altro</span> <span class="pro">PRO</span></h1>
-      <p class="lead">Dal browser si guardano i valori e si avvia o si ferma la registrazione. Da un altro PC con PVR si lavora con la finestra Live, come se si fosse lì.</p>
+      <p class="lead">Dal browser si guardano i segnali, campione per campione, e si avvia o si ferma la registrazione. Da un altro PC con PVR si lavora con la finestra Live, come se si fosse lì.</p>
       <ul class="onpage">
         <li><a href="#web"><span>Dal browser</span></a></li>
         <li><a href="#another-pc"><span>Da un altro PC</span></a></li>
@@ -126,8 +126,8 @@
   <div class="wrap">
     <div class="split wide-r">
       <div>
-        <h2><span>Valori e registrazione dal browser</span><span class="pro">PRO</span></h2>
-        <p style="color:var(--ink-2)">Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: valori in tempo reale, andamento recente, stato del disco, avvio e arresto della registrazione.</p>
+        <h2><span>Segnali e registrazione dal browser</span><span class="pro">PRO</span></h2>
+        <p style="color:var(--ink-2)">Un servizio di Windows pubblica una pagina accessibile da qualsiasi PC della rete di impianto: i grafici dal vivo, i valori, lo stato del disco, l'avvio e l'arresto della registrazione.</p>
         <p style="color:var(--ink-2)"><strong>La registrazione avviata dalla pagina è la stessa dell'applicazione</strong>, non una copia separata: un solo registratore e un solo file. Se la registrazione è protetta da password, anche lo stop dalla pagina la chiede.</p>
         <div class="note warn">
           <b>Solo su una rete di impianto protetta.</b>
@@ -137,9 +137,27 @@
       <div>
         <p style="color:var(--ink-2);margin-top:22px"><strong>Più PLC, drive e registrazioni insieme.</strong> Sotto l'intestazione c'è un pulsante per ogni finestra Live e per ogni registrazione che continua con la finestra chiusa. Ogni pagina tiene la sua scelta e i suoi segnali: aprine una sul PLC e una sul drive, e salva il loro indirizzo.</p>
         <figure>
-          <div class="win flat"><img src="../assets/img/web-choice.webp" width="1280" height="460" loading="lazy" decoding="async" data-zoom="../assets/img/web-choice.webp" alt="La pagina web di PVR con tre pulsanti sotto l&#39;intestazione: un PLC in registrazione, un drive e una registrazione con la finestra chiusa."></div>
+          <div class="win flat"><img src="../assets/img/web-choice.webp" width="1770" height="660" loading="lazy" decoding="async" data-zoom="../assets/img/web-choice.webp" alt="La pagina web di PVR con tre pulsanti sotto l&#39;intestazione: un PLC in registrazione, un drive e una registrazione con la finestra chiusa."></div>
           <figcaption><span>Un PLC in registrazione, un drive e una registrazione con la finestra chiusa: si sceglie quale vedere.</span></figcaption>
         </figure>
+      </div>
+    </div>
+    <div class="pair" style="margin-top:64px">
+      <div>
+        <figure>
+          <div class="win flat"><img src="../assets/img/web-samples.webp" width="1770" height="759" loading="lazy" decoding="async" data-zoom="../assets/img/web-samples.webp" alt="La pagina web di PVR con una finestra di un secondo: ogni campione ha il suo punto, e il puntatore legge il valore e l'istante di uno di loro."></div>
+          <figcaption><span>Un secondo di segnale: ogni punto è un campione (dati di esempio).</span></figcaption>
+        </figure>
+        <h3 style="margin-top:26px"><span>Ogni campione, all'istante in cui è stato preso</span></h3>
+        <p style="color:var(--ink-2)">Il grafico nel browser disegna quello che va nel file, FastCapture compreso. La finestra va da 1 secondo, dove i campioni si vedono uno per uno, a 10 minuti: un impulso lungo un solo campione si vede sempre.</p>
+      </div>
+      <div>
+        <figure>
+          <div class="win flat"><img src="../assets/img/web-find.webp" width="1770" height="759" loading="lazy" decoding="async" data-zoom="../assets/img/web-find.webp" alt="La pagina web di PVR dopo aver scritto «drive_07 pressure»: i grafici dei segnali trovati, ognuno con la casella che lo tiene sulla pagina."></div>
+          <figcaption><span>Due parole nella ricerca, e i grafici dei segnali trovati (dati di esempio).</span></figcaption>
+        </figure>
+        <h3 style="margin-top:26px"><span>Un segnale si trova scrivendone il nome</span></h3>
+        <p style="color:var(--ink-2)">Basta una parte del nome: i grafici di tutti i segnali che la contengono compaiono subito, e con una spunta restano sulla pagina. In rete viaggia solo quello che lo schermo mostra: con 20.000 segnali l'elenco si apre con circa 5 KB, anche da lontano.</p>
       </div>
     </div>
   </div>

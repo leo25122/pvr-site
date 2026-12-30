@@ -27,7 +27,7 @@
 - [Quick start](https://www.processvaluerecorder.com/quickstart.html): From installing to your first recorded file: connecting to the S7 PLC or to a drive, signal names, choosing channels, recording and analysis.
 - [FAQ](https://www.processvaluerecorder.com/faq.html): Frequently asked questions about PVR licensing, requirements, installation, activation, use and support.
 - [What's new](https://www.processvaluerecorder.com/whats-new.html): What is new in PVR 3.3.0, for the program and for the SCADA server, and what the versions before it had brought.
-- [Every function](https://www.processvaluerecorder.com/functions.html): 113 functions and 2,196 individual controls of PVR: charts, analysis, live S7 recording, trigger, FastCapture, electric drives and SCADA Server. Each one explained, with real pictures.
+- [Every function](https://www.processvaluerecorder.com/functions.html): 115 functions and 2,201 individual controls of PVR: charts, analysis, live S7 recording, trigger, FastCapture, electric drives and SCADA Server. Each one explained, with real pictures.
 
 ## Pagine in italiano
 
@@ -48,7 +48,7 @@
 - [Guida rapida](https://www.processvaluerecorder.com/it/quickstart.html): Dall'installazione al primo file registrato: collegamento al PLC S7 o a un drive, nomi dei segnali, scelta dei canali, registrazione e analisi.
 - [FAQ](https://www.processvaluerecorder.com/it/faq.html): Domande frequenti su licenza, requisiti, installazione, attivazione, uso e supporto di PVR.
 - [Novità](https://www.processvaluerecorder.com/it/whats-new.html): Che cosa c'è di nuovo in PVR 3.3.0, per il programma e per il server SCADA, e che cosa avevano portato le versioni prima.
-- [Tutte le funzioni](https://www.processvaluerecorder.com/it/functions.html): Le 113 funzioni e i 2.196 singoli comandi di PVR: grafici, analisi, registrazione dal vivo di PLC S7, trigger, FastCapture, drive elettrici e SCADA Server. Ognuno spiegato, con figure vere.
+- [Tutte le funzioni](https://www.processvaluerecorder.com/it/functions.html): Le 115 funzioni e i 2.201 singoli comandi di PVR: grafici, analisi, registrazione dal vivo di PLC S7, trigger, FastCapture, drive elettrici e SCADA Server. Ognuno spiegato, con figure vere.
 
 ## Downloads and support
 

@@ -473,7 +473,7 @@
         <article class="doc-sec" id="dashboard">
           <h2>9. Web dashboard</h2>
           <p>
-            A Windows service publishes the current values on a page that browsers on the local network can open. The page sends the commands to the application: a recording started from the dashboard is the application's own, not a second recording.
+            A Windows service publishes the signals on a page that browsers on the local network can open. The page sends the commands to the application: a recording started from the dashboard is the application's own, not a second recording.
           </p>
           <table class="spec">
             <tr><td>Service</td>
@@ -481,7 +481,11 @@
             <tr><td>Access</td>
               <td>HTTP on port 8085 (configurable)</td></tr>
             <tr><td>Functions</td>
-              <td>one button for each Live window and for each recording whose window has been closed; each page has its own choice of recording and signals, kept in its address; live values, recent trend, start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+              <td>one button for each Live window and for each recording whose window has been closed; each page has its own choice of recording and signals, kept in its address; start and stop of the recording (stop asks for the password when the recording is protected), disk status</td></tr>
+            <tr><td>Charts</td>
+              <td>every sample of the signals on screen, at the instant it was taken, as in the file (FastCapture included); window from 1 s to 10 min; with more samples than pixels, the lowest and the highest of each pixel; when the Live window is closed, from the moment the page is opened</td></tr>
+            <tr><td>Many signals</td>
+              <td>search by one or more words of the name among all the signals, with their charts at once; only what the screen shows travels over the network: on the test bench, with 20,000 signals the list opens with about 5 KB and in less than half a second over a 4 Mbit/s connection</td></tr>
             <tr><td>Authentication</td>
               <td>none: for protected plant networks only</td></tr>
             <tr id="another-pc"><td>From another PC with PVR</td>
