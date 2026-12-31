@@ -148,7 +148,7 @@
       <details>
         <summary><span>Can I see every OB1 scan, or every execution of one of my FCs?</span></summary>
         <div class="a">
-          <span>Yes, with PVR FastCapture: its block is called in OB1 or inside the FC, and every execution becomes a sample at the PLC's exact time. The Cycle_us channel shows how long each scan lasted. The limit is how much the link can read: the program works it out beforehand and checks it during the recording.</span>
+          <span>Yes, with PVR FastCapture, on S7-1500 (firmware 2.5 or later) and S7-1200 (firmware 4.2 or later): its block is called in OB1 or inside the FC, and every execution becomes a sample at the PLC's exact time. The Cycle_us channel shows how long each scan lasted. The limit is how much the link can read: the program works it out beforehand and checks it during the recording.</span>
         </div>
       </details>
       <details>
@@ -166,19 +166,19 @@
       <details>
         <summary><span>Do I need the TIA project?</span></summary>
         <div class="a">
-          <span>No. It helps to get the signal names, but on S7-1200/1500 the block list and structure are read from the CPU. On S7-300/400 you can use the CPU's symbol table, a tag table or the block sources.</span>
+          <span>No. It helps to get the signal names, but on S7-1200/1500 the block list and structure are read from the CPU. An S7-300/400, however, does not hold the names: you read by address, or import the names from the .zip archive of the STEP 7 project, from a symbol or tag table, or from the block sources.</span>
         </div>
       </details>
       <details id="faq-free">
         <summary><span>What can I do without a licence?</span></summary>
         <div class="a">
-          <span>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording, PVR FastCapture, reading a TIA project, advanced analysis, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once and the web dashboard. Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
+          <span>Open and analyse recordings, one file at a time, with charts, markers, ΔT, frequency and statistics. PRO features are: acquisition and recording from PLCs and drives, PVR FastCapture, reading a TIA project, advanced analysis, computed signals, exports (CSV, image, clipboard), separate analysis windows, several files open at once, the web dashboard and working on a recording of another PC (with the PRO licence on both). Activation does not need internet; if the licence expires during a recording, the recording is not interrupted and the file stays complete.</span>
         </div>
       </details>
       <details id="faq-scada">
         <summary><span>What is the difference between PVR and PVR SCADA Server?</span></summary>
         <div class="a">
-          <span>PVR is the recorder and analyser: it samples down to 1 ms (every scan with PVR FastCapture) when a fault has to be understood, and runs as an application on the engineer's PC. PVR SCADA Server is the always-on service that reads the PLCs all year from 50 ms up, keeps the history, the alarms and the plant pages for the browsers, and can write to the PLC with protections. They are two products in one setup; the server's history exports as a .drug recording that PVR opens. <a href="scada.html">The server's page</a>.</span>
+          <span>PVR is the recorder and analyser: it samples down to 1 ms (every scan with PVR FastCapture) when a fault has to be understood, and runs as an application on the engineer's PC. PVR SCADA Server is the always-on service that reads the PLCs and the drives all year from 50 ms up, keeps the history, the alarms and the plant pages for the browsers, and can write to the PLC with protections. They are two products in one setup; the server's history exports as a .drug recording that PVR opens. <a href="scada.html">The server's page</a>.</span>
         </div>
       </details>
       <details id="faq-internet">
@@ -190,13 +190,13 @@
       <details>
         <summary><span>What files does it produce and how are they read?</span></summary>
         <div class="a">
-          <span>A proprietary, encrypted binary format (.drug), compact while it records and organised in one folder per day. From there you export the channels and time spans you need as CSV. The program also reads CSV and TXT files from other tools.</span>
+          <span>A proprietary, encrypted binary format (.drug), compact while it records. The files go into the folder you choose, with date and time in their names. From the program you export the channels and time spans you need as CSV. The program also reads CSV and TXT files from other tools.</span>
         </div>
       </details>
       <details>
         <summary><span>Can I leave it recording all night?</span></summary>
         <div class="a">
-          <span>Yes. Files rotate by size; the oldest are deleted according to the retention period you set, without touching the recording in progress. Every row is also kept on the PC until it is in the file: if writing stops, this is reported and no rows are lost.</span>
+          <span>Yes. Files rotate by size or by duration. When less than 2 GB are free on the disk, PVR deletes the oldest closed recordings in the folder it records to and goes on; the one in progress and the last one closed are never touched. To keep them all, untick “At the limit, delete the oldest recording” (Settings → Live → Recording space): then, below 2 GB, the recording stops with its files whole. Every row is also kept on the PC until it is in the file: if writing stops, this is reported and no rows are lost.</span>
         </div>
       </details>
       <details>
@@ -248,7 +248,7 @@
                 <div class="a">
                   <ul>
                     <li>64-bit Windows 10 or 11. The application runtime is included in the installer.</li>
-                    <li>Windows 7 SP1, 32 or 64-bit: a separate setup with the same functions installs .NET Framework 4.8 if missing; on Windows 7 the web dashboard opens in Chrome 109 or Firefox ESR 115.</li>
+                    <li>Windows 7 SP1, 32 or 64-bit: a separate setup with the same functions installs .NET Framework 4.8 if missing; on Windows 7 the web dashboard opens in Chrome 109 or Firefox ESR 115. A Windows 7 that was never updated may first need the Microsoft updates KB4474419, KB4490628 and KB4019990.</li>
                     <li>.NET Framework 4.8 is needed only by the optional module that reads TIA projects; it is already part of Windows 10 from version 1903 and of Windows 11.</li>
                     <li>Reading a project requires TIA Portal with Openness, installed and licensed by the customer, and the Windows user in the local <em>Siemens TIA Openness</em> group. TIA Portal and Openness are not included in PVR and are not needed to acquire from the PLC.</li>
                     <li>A PDF reader is needed to open the PDF manual or the EULA.</li>
@@ -257,7 +257,7 @@
               </details>
               <details id="a-aggiornare">
                 <summary><span>How is PVR updated?</span></summary>
-                <div class="a"><span>A line at the bottom of the analysis window says when there is a new version. Update downloads the setup, checks that it is the one published, asks you to close PVR and then runs the setup. With Not now the setup stays in your Downloads folder; if PVR has been closed in the meantime, just press Update again and it finds the setup already downloaded. In Settings → General → New versions you can add a notice that appears when PVR opens, or check straight away with Check now. Without internet, download the setup on another PC and install it over the version you have. Recordings, settings and licence stay.</span></div>
+                <div class="a"><span>From 3.3.0 on, a line at the bottom of the analysis window says when there is a new version. Update downloads the setup, checks that it is the one published, asks you to close PVR and then runs the setup. With Not now the setup stays in your Downloads folder; if PVR has been closed in the meantime, just press Update again and it finds the setup already downloaded. In Settings → General → New versions you can add a notice that appears when PVR opens, or check straight away with Check now. From an earlier version, or without internet, download the setup from the <a href="download.html">Download</a> page (on another PC if needed) and install it over the version you have. Recordings, settings and licence stay.</span></div>
               </details>
               <details id="a-firewall">
                 <summary><span>What does the company firewall have to open?</span></summary>
@@ -265,7 +265,7 @@
               </details>
               <details id="a-dati">
                 <summary><span>What data leaves the PC?</span></summary>
-                <div class="a"><span>PLC values, signal names and recording files stay on the PC and are not uploaded to cloud services. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. When it opens and once a day PVR asks the site for the number of the latest version, and sends nothing. A report leaves only when you press Send (<a href="#a-segnalazioni">what it contains</a>); <a href="#a-uso">usage data</a> only if you agreed. For use without internet, see also the <a href="#faq-internet">general answer</a>.</span></div>
+                <div class="a"><span>The values of PLCs and drives, signal names and recording files are not uploaded to cloud services. Other PCs on the plant network can see values and names if the <a href="#g-servizio">web dashboard</a> is installed, and can copy the files if you switch on <a href="network.html#another-pc">work from another PC</a>. Activation does not need internet. If a connection is available, the licence-status check sends only the licence serial and the Machine Code, no plant data. When it opens and once a day PVR asks the site for the number of the latest version, and sends nothing. A report leaves only when you press Send (<a href="#a-segnalazioni">what it contains</a>); <a href="#a-uso">usage data</a> only if you agreed. For use without internet, see also the <a href="#faq-internet">general answer</a>.</span></div>
               </details>
               <details id="a-segnalazioni">
                 <summary><span>What is in a report sent from the program?</span></summary>
@@ -273,7 +273,7 @@
               </details>
               <details id="a-uso">
                 <summary><span>Does PVR send data about me?</span></summary>
-                <div class="a"><span>Only if you agree. The first time it opens with an internet connection, PVR asks whether it may tell us once a day how it is doing: errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, your name or your company: the data of the plant do not leave the PC. Yes and no are equally welcome, and the program is the same either way. You can change your mind at any time in Settings, General: what was sent is then deleted. In any case the data is deleted after 24 months. The administrator can switch it off for every PC of the company.</span>
+                <div class="a"><span>Only if you agree. The first time it opens with an internet connection, PVR asks whether it may tell us once a day how it is doing: the versions of PVR and Windows (32 or 64 bit, language), FREE or PRO, errors, functions used and how often, the family of PLCs and drives, how many times and for how long PVR was open, how long it takes to open. The PC is a number drawn by chance. Never names or values of signals, addresses, files, recordings, your name or your company: the data of the plant do not leave the PC. Yes and no are equally welcome, and the program is the same either way. You can change your mind at any time in Settings, General: what was sent is then deleted. In any case the data is deleted after 24 months. The administrator can switch it off for every PC of the company.</span>
                   <figure class="shot" style="max-width:544px;margin-top:14px" data-zoom="assets/img/usage-window.webp">
                     <img src="assets/img/usage-window.webp" width="544" height="479" loading="lazy" decoding="async" alt="The question PVR asks the first time it opens: what is sent once a day, what is never sent, and the two answers No, thanks and Yes, I agree.">
                   </figure>
@@ -405,7 +405,7 @@
             <div class="faq">
               <details id="g-nome">
                 <summary><span>I already have the program, under the name it had before: what do I have to do?</span></summary>
-                <div class="a"><span>Download PVR and install it: the setup recognises the version you have and takes its place. Settings, recordings and licence stay; the Windows services and, with PVR SCADA Server, pages, configuration and history are taken over. Windows asks for administrator rights once. The licence stays valid until it expires: there is nothing to activate again. The recordings move to the folder Documents\PVR\Traces, and the old ones open as before.</span></div>
+                <div class="a"><span>Download PVR and install it: the setup recognises the version you have and takes its place. Settings, recordings and licence stay; the Windows services and, with PVR SCADA Server, pages, configuration and history are taken over. Windows asks for administrator rights once. The licence stays valid until it expires: there is nothing to activate again, except <a href="#d-aggiorna">licences issued for versions before 2.1</a>, which have to be replaced. The recordings move to the folder Documents\PVR\Traces, and the old ones open as before.</span></div>
               </details>
               <details id="g-smartscreen">
                 <summary><span>Windows SmartScreen shows a warning: what do I do?</span></summary>

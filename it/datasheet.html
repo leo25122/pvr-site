@@ -373,7 +373,7 @@
               <td>ogni riga è conservata anche sul PC finché non è nel file: dopo un arresto imprevisto del programma o di Windows le righe vanno nel file al riavvio; se la cartella non accetta scritture (rete, disco pieno, unità rimossa) la registrazione continua e le righe vanno nel file quando la cartella torna</td>
               </tr>
             <tr><td>Organizzazione</td>
-              <td>una cartella per giorno; suddivisione dei file per dimensione, configurabile; cartella proposta all'inizio PVR\Traces in Documenti, in qualsiasi lingua sia Windows</td>
+              <td>tutti i file nella cartella scelta, con data e ora nel nome; suddivisione per dimensione o per durata, configurabile; cartella proposta all'inizio PVR\Traces in Documenti, in qualsiasi lingua sia Windows</td>
               </tr>
             <tr><td>Marcatura temporale</td>
               <td>per campione, riferita all'istante della risposta del controllore; con PVR FastCapture, al tempo del PLC, tenuto insieme a quello del PC (entro 20 ms le durate sono esattamente quelle del PLC) per tutta la registrazione</td>
@@ -385,7 +385,7 @@
               <td>controllo continuo dell'avanzamento della scrittura, con avviso all'utente</td>
               </tr>
             <tr><td>Gestione dello spazio</td>
-              <td>conservazione per durata o per spazio; i file più vecchi vengono eliminati per primi; la registrazione in corso non viene mai toccata</td>
+              <td>per spazio: sotto 2 GB liberi sul disco, o oltre lo spazio massimo impostato, si eliminano le registrazioni chiuse più vecchie della cartella (si spegne in Settings → Live → Recording space); la registrazione in corso non viene mai toccata</td>
               </tr>
             <tr><td>Protezione della registrazione</td>
               <td>password facoltativa per fermare una registrazione (STOP, scollegamento, chiusura della finestra, Stop dalla dashboard, disconnessione di Windows); spenta finché non viene impostata; dimenticata, si toglie solo a registrazione ferma; tutto senza internet</td>
@@ -558,7 +558,7 @@
               <td>utilizzabile senza attivazione e senza scadenza. Apertura e analisi delle registrazioni (un file alla volta): grafici, marker, statistiche</td>
               </tr>
             <tr><td>Versione PRO</td>
-              <td>si attiva con la licenza. Acquisizione e registrazione, lettura di un progetto TIA, PVR FastCapture (campionamento nel PLC), dashboard web, segnali calcolati, più file aperti insieme con assi sincronizzati, finestre di analisi separate, analisi avanzata, esportazione CSV e immagine, copia negli appunti</td>
+              <td>si attiva con la licenza. Acquisizione e registrazione da PLC e drive, lettura di un progetto TIA, PVR FastCapture (campionamento nel PLC), dashboard web, lavoro su una registrazione di un altro PC (licenza PRO su entrambi), segnali calcolati, più file aperti insieme con assi sincronizzati, finestre di analisi separate, analisi avanzata, esportazione CSV e immagine, copia negli appunti</td>
               </tr>
             <tr><td>Attivazione</td>
               <td>non richiede internet; se una connessione è disponibile, lo stato della licenza viene verificato sul portale senza inviare dati d'impianto</td>
@@ -570,7 +570,7 @@
               <td>un errore o un messaggio si inviano dal programma, solo quando premi Send. Non partono mai registrazioni né il numero della licenza. Indirizzi, cartelle, nomi di file, di segnali e di PC vengono tolti dove PVR li riconosce, e la finestra mostra ogni parola prima dell'invio. La segnalazione si cancella dopo 24 mesi; l'indirizzo IP da cui arriva si tiene 30 giorni, contro gli abusi.</td>
               </tr>
             <tr><td>Dati sull'uso</td>
-              <td>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno errori, funzioni usate, versioni, famiglia dei PLC e dei drive, tempo di apertura. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; in ogni caso dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
+              <td>solo con il consenso, chiesto alla prima apertura con internet: una volta al giorno versioni di PVR e di Windows (32 o 64 bit, lingua), FREE o PRO, errori, funzioni usate e quante volte, famiglia dei PLC e dei drive, quante volte e per quanto tempo PVR è stato aperto, quanto ci mette ad aprirsi; il PC è un numero estratto a caso. Mai nomi o valori di segnali, indirizzi, file, registrazioni, persona o azienda. Si spegne in Settings, General, e quello che è stato inviato viene cancellato; in ogni caso dopo 24 mesi. L'amministratore può spegnerlo per tutti i PC</td>
               </tr>
             <tr><td>Porte in uscita (facoltative)</td>
               <td>443 verso www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com e *.githubusercontent.com</td>

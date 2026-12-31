@@ -106,7 +106,7 @@
     <div class="wrap">
       <p class="crumb"><a href="./">PVR</a> / <b>Browser and other PCs</b></p>
       <h1><span>The recording stays on its PC, you follow it from another</span> <span class="pro">PRO</span></h1>
-      <p class="lead">From a browser you watch the signals, sample by sample, and start or stop the recording. From another PC with PVR you work with the Live window, as if you were there.</p>
+      <p class="lead">From a browser you watch the signals, sample by sample, and start or stop the recording. From another PC, with the PRO licence on both, you work with the Live window, as if you were there.</p>
       <ul class="onpage">
         <li><a href="#web"><span>From a browser</span></a></li>
         <li><a href="#another-pc"><span>From another PC</span></a></li>
@@ -128,7 +128,7 @@
     <div class="split wide-r">
       <div>
         <h2><span>Signals and recording from a browser</span><span class="pro">PRO</span></h2>
-        <p style="color:var(--ink-2)">A Windows service publishes a page that any PC on the plant network can open: live charts, values, disk status, start and stop of the recording.</p>
+        <p style="color:var(--ink-2)">A Windows service publishes a page that any PC on the plant network can open: live charts, values, disk status, start and stop of the recording. It shows what PVR reads and records on the PC where it is installed: to start a recording from the page, a connected Live window must be open there.</p>
         <p style="color:var(--ink-2)"><strong>The recording started from the page is the application's own</strong>, not a separate copy: one recorder and one file. When the recording is protected by a password, stopping it from the page asks for it too.</p>
         <div class="note warn">
           <b>Only on a protected plant network.</b>
@@ -169,7 +169,7 @@
     <header class="sec-h"><div><h2>Any PC can be a server</h2></div></header>
     <div class="split mid">
       <div>
-        <p style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach.</p>
+        <p style="color:var(--ink-2)">Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP; for a PLC and for a drive, even when the PLC is on a network your PC does not reach. It needs the same version of PVR and a PRO licence on both PCs.</p>
       </div>
         <figure>
           <div class="win flat"><img src="assets/img/link-list.webp" width="844" height="258" loading="lazy" decoding="async" data-zoom="assets/img/link-list.webp" alt="The recordings another PC is making: what each one records, since when, how many signals, and who is in command."></div>
@@ -208,7 +208,7 @@
       <div>
         <div class="note" style="margin-top:0">
           <b>Off until that PC sets a password.</b>
-          <span> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here. Whoever knows the password can also start recordings on that PC and copy its files, unless that PC shows only the list.</span>
+          <span> The connection is encrypted and the password never travels. It needs the same version of PVR and the PRO licence on both PCs, and port 8087. Recordings from an OPC UA server are seen on the web page, not here. Whoever knows the password can also start recordings on that PC and copy its files, unless that PC shows only the list. This function was tested on one PC with simulated devices: the first time you use it between two PCs, check the values and the file.</span>
         </div>
         <p style="color:var(--ink-2);margin-top:22px">Who looks at the list, who takes command, who starts or copies, from where, and every wrong password are written in <span class="mono">link.log</span>.</p>
       </div>

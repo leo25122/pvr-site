@@ -362,7 +362,7 @@
             <tr><td>No row lost</td>
               <td>every row is also kept on the PC until it is in the file: after the program or Windows stop unexpectedly, the rows go into the file at the next start; if the folder does not accept writes (network, full disk, drive removed) the recording goes on and the rows go into the file when the folder is back</td></tr>
             <tr><td>Organisation</td>
-              <td>one folder per day; files split by size, configurable; folder offered at first PVR\Traces in Documents, whatever the language of Windows</td></tr>
+              <td>all files in the chosen folder, with date and time in their names; split by size or by duration, configurable; folder offered at first PVR\Traces in Documents, whatever the language of Windows</td></tr>
             <tr><td>Time stamping</td>
               <td>per sample, referring to the time of the controller's answer; with PVR FastCapture, to the PLC's time, kept together with the PC's (within 20 ms the durations are exactly the PLC's) for as long as the recording lasts</td></tr>
             <tr><td>Unavailable values</td>
@@ -370,7 +370,7 @@
             <tr><td>Supervision</td>
               <td>continuous check that writing is progressing, with a warning to the user</td></tr>
             <tr><td>Space management</td>
-              <td>retention by age or by space; the oldest files are deleted first; the recording in progress is never touched</td></tr>
+              <td>by space: under 2 GB free on the disk, or over the maximum space you set, the oldest closed recordings of the folder are deleted (can be switched off in Settings → Live → Recording space); the recording in progress is never touched</td></tr>
             <tr><td>Recording protection</td>
               <td>optional password to stop a recording (STOP, disconnect, closing the window, Stop on the dashboard, signing out of Windows); off until one is set; if forgotten, it can be removed only while nothing records; no internet needed</td></tr>
             <tr><td>Sleep and the Windows session</td>
@@ -506,7 +506,7 @@
             <tr><td>Free edition</td>
               <td>usable without activation and without expiry. Opening and analysing recordings (one file at a time): charts, markers, statistics</td></tr>
             <tr><td>PRO edition</td>
-              <td>enabled by the licence. Acquisition and recording, reading a TIA project, PVR FastCapture (sampling in the PLC), web dashboard, computed signals, several files open at once with synchronised axes, separate analysis windows, advanced analysis, CSV and image export, copy to clipboard</td></tr>
+              <td>enabled by the licence. Acquisition and recording from PLCs and drives, reading a TIA project, PVR FastCapture (sampling in the PLC), web dashboard, working on a recording of another PC (PRO licence on both), computed signals, several files open at once with synchronised axes, separate analysis windows, advanced analysis, CSV and image export, copy to clipboard</td></tr>
             <tr><td>Activation</td>
               <td>does not need internet; if a connection is available, the licence status is checked on the portal without sending plant data</td></tr>
             <tr id="new-versions"><td>New versions</td>
@@ -514,7 +514,7 @@
             <tr><td>Reports</td>
               <td>an error or a message is sent from the program, only when you press Send. Recordings and the licence number are never sent. Addresses, folders and the names of files, signals and PCs are taken out where PVR recognises them, and the window shows every word before it is sent. A report is deleted after 24 months; the IP address it comes from is kept for 30 days, against abuse.</td></tr>
             <tr><td>Usage data</td>
-              <td>only with your consent, asked the first time PVR opens with an internet connection: once a day errors, functions used, versions, the family of PLCs and drives, how long it takes to open. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; in any case after 24 months. The administrator can switch it off for every PC</td></tr>
+              <td>only with your consent, asked the first time PVR opens with an internet connection: once a day the versions of PVR and Windows (32 or 64 bit, language), FREE or PRO, errors, functions used and how often, the family of PLCs and drives, how many times and for how long PVR was open, how long it takes to open; the PC is a number drawn by chance. Never names or values of signals, addresses, files, recordings, person or company. Switched off in Settings, General, and what was sent is then deleted; in any case after 24 months. The administrator can switch it off for every PC</td></tr>
             <tr><td>Outgoing ports (optional)</td>
               <td>443 to www.processvaluerecorder.com, license.processvaluerecorder.com, github.com, api.github.com and *.githubusercontent.com</td></tr>
             <tr><td>Binding to the PC</td>

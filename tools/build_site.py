@@ -331,7 +331,7 @@ def llms(sources):
            '- Made by Leonardo Dogariu. PVR is an independent product: it is not affiliated with, sponsored or endorsed by Siemens AG.',
            '- One setup installs both programs on Windows 10 and 11 (64-bit); Process Value Recorder also has a setup for Windows 7 SP1.',
            # the editions as their page states them (editions.html): change the two together
-           '- The Free edition of Process Value Recorder opens and analyses recordings, with no activation, no expiry and no account. Connecting to the PLC, recording and '
+           '- The Free edition of Process Value Recorder opens and analyses recordings, with no activation, no expiry and no account. Connecting to the PLC and to drives, recording and '
            'exporting are PRO features, enabled by a licence file bound to the PC and activated without internet. PVR SCADA Server runs 30 days as an evaluation with every '
            'function, then needs a licence per server by number of tags.',
            '- Every page is in English (the addresses below) and in Italian (the same pages under /it/).',
