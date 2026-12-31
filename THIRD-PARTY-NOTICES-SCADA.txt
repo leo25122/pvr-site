@@ -46,5 +46,8 @@ list of assemblies shipped is in PVRScada.Server.deps.json next to this file.
   its complete corresponding source is at
   https://github.com/leo25122/pvr-site/releases/download/v3.3.0/TKH.S7Plus.Net-0.6.1-source.zip (also on request).
 
-Siemens, SIMATIC, S7, TIA Portal and PLCSIM are trademarks of Siemens AG. PVR SCADA Server is an
-independent product and is not affiliated with, sponsored or endorsed by Siemens AG.
+Siemens, SIMATIC, S7, SINAMICS, TIA Portal and PLCSIM are trademarks of Siemens AG. PVR SCADA
+Server is an independent product and is not affiliated with, sponsored or endorsed by Siemens
+AG. ABB, and the names of other makers of drives and of their products, are trademarks of their
+owners: they are named only to say which devices can be read. The product is not affiliated
+with, sponsored or endorsed by them.

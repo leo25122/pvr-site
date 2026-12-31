@@ -105,7 +105,7 @@
     <div class="wrap">
     <p class="crumb"><a href="./">PVR</a> / <b>What's new</b></p>
       <h1>What's new in PVR 3.3.0</h1>
-      <p class="lead">28 December 2026. It installs over the version you have: recordings, settings and licence stay. The same list opens from the program: ? → Documents…</p>
+      <p class="lead">31 December 2026. It installs over the version you have: recordings, settings and licence stay. The same list opens from the program: ? → Documents…</p>
       <p style="margin:26px 0 0"><a class="btn" href="download.html"><span>Download PVR 3.3.0</span></a></p>
     </div>
   </section>
@@ -117,7 +117,7 @@
           <h2>On this page</h2>
           <ol>
             <li><a href="#n1"><span>3.3.0 · Electric drives (PRO)</span></a></li>
-            <li><a href="#n2"><span>3.3.0 · Another PC, and several recordings at once</span></a></li>
+            <li><a href="#n2"><span>3.3.0 · Another PC, and several recordings at once (PRO)</span></a></li>
             <li><a href="#n3"><span>3.3.0 · The web dashboard</span></a></li>
             <li><a href="#n4"><span>3.3.0 · New versions, and getting in touch</span></a></li>
             <li><a href="#n5"><span>3.3.0 · PVR SCADA Server</span></a></li>
@@ -137,7 +137,7 @@
             <ul>
               <li><b>PVR reads drives, without going through the PLC.</b> Type the IP address: speed, current, torque, temperatures, status words and any other parameter become channels like those of a PLC, with charts, trigger, formulas, recording and analysis. PVR only reads: it has no function that writes a parameter, a command or a speed.</li>
               <li><b>The address is enough.</b> With Mode on Automatic PVR finds out whether a PLC or a drive answers, and which one. Everything can still be set by hand in S7 setup: choosing PLC shows only the fields of a PLC, choosing Drive only those of a drive.</li>
-              <li><b>ABB, all the common ranges.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, and the earlier ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR recognises the range by the parameters of the drive and shows the full list for that range, with name, unit and meaning. The network module of the drive must be on Modbus/TCP, or its serial port needs a gateway.</li>
+              <li><b>ABB, all the common ranges.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, and the earlier ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR recognises the range by the parameters of the drive and shows the full list for that range, with name, unit and meaning. The network module of the drive must be on Modbus/TCP, or its serial port needs a gateway. Do not change the module of a drive that a PLC controls: the PLC would lose the drive.</li>
               <li><b>SINAMICS.</b> On their own network port, with the list of the parameters that drive really has. For an S120 you see the control unit, the infeed and every axis together.</li>
               <li><b>Other makers.</b> Danfoss, Schneider, Yaskawa, Rockwell and many others over Modbus/TCP, on the drive's own network port or, for many models, on its serial port through a Modbus gateway. For twelve ranges (among them Danfoss VLT and VACON 100, WEG, Hitachi, Inovance, LS) the list has from about 150 to 1800 parameters. For a drive PVR does not know, type the register numbers of its manual.</li>
               <li><b>It takes the scale from the drive.</b> The present ABB ranges give nearly every value twice, in 32 and in 16 bits: PVR compares the two, and if the drive uses a different scale from the manual it finds it by itself; when it cannot decide, it tells you to look at the panel.</li>
@@ -149,9 +149,9 @@
             </ul>
           </article>
           <article class="doc-sec" id="n2">
-            <h2><span>3.3.0 · Another PC, and several recordings at once</span></h2>
+            <h2><span>3.3.0 · Another PC, and several recordings at once (PRO)</span></h2>
             <ul>
-              <li><b>Any PC can be a server.</b> Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP. The recording stays on that PC and never stops because somebody comes, goes, or loses the network. The function is off until that PC sets a password; the connection is encrypted and the password never travels.</li>
+              <li><b>Any PC can be a server.</b> Type the address of a PC that is recording: PVR shows how many recordings it is making and which ones. Choose one and your Live window works on it as if you were there: signals added and removed, charts, analysis, trigger, STOP. The recording stays on that PC and never stops because somebody comes, goes, or loses the network. It needs the same version of PVR and a PRO licence on both PCs. The function is off until that PC sets a password; the connection is encrypted and the password never travels. Recordings from an OPC UA server are not in the list: the web page shows them.</li>
               <li><b>The web page lets you choose.</b> With several PLCs, drives or recordings there is one button for each. Every page keeps its own choice and its own signals: open one for the PLC and one for the drive, and save their addresses.</li>
               <li><b>A recording whose window was closed</b> is on the web page too, and can be stopped from there.</li>
               <li><b>New recordings on that PC.</b> From your window you can also start a new recording there: you choose the PLC or the drive, that PC reads it and writes the file, with its own licence and in its own folder.</li>
@@ -201,6 +201,9 @@
               <li><b>A recording file deleted, or truncated, while its folder accepted no writes</b> no longer holds back the files after it.</li>
               <li><b>A PC with its memory nearly full no longer makes PVR fall behind.</b> With another heavy program running, the window still responded, but for seconds, and sometimes for minutes, new channels were not read, the values on the screen stood still and a name just changed could be missing from the file. Now this work always gets its turn within a third of a second, and PVR also waits for a process that is slow to start.</li>
               <li><b>The ACQUISITION box</b> could show a negative rate in the first second after a new connection. This concerned PLCs too.</li>
+              <li><b>"Same range on every scale" keeps every trace in sight.</b> In the Chart view of the Live window, two seconds after it was chosen, the range of the quietest signal could go to every scale of the lane, and the other traces left the chart. In the detail windows and in the charts of a recording every second Fit did the same, and a signal without values, or always 0, forced −10…10 on the others. Now one range holds them all. The choice stays when a signal is taken out of the lane, and Ctrl+Z also undoes "Align the zeros".</li>
+              <li><b>A closed Live window is really closed, whatever it was doing.</b> Closed while it was opening a recording in progress, connecting, looking for a name among the blocks, or right after START REC, it could go on unseen: that recording was not offered to another window, the PLC had one connection less, and the PC no longer went to sleep by itself until PVR was closed. The recorded files were never affected. An analysis window closed while a Live window stays open now gives back the memory of its recordings.</li>
+              <li><b>A CSV export that is stopped leaves no half file.</b> The file takes the name you chose only when it is whole, and one that was already there stays as it was until then. Closing the window during an export asks first.</li>
               <li><b>The "?" window of the formula editor</b> still showed the functions of an earlier version: windows in samples instead of seconds, and a few words in Italian. A formula copied from it gave different numbers. Now the list comes from the engine itself, with all 175 functions, and every example is tested.</li>
               <li><b>The letters of the markers A, B and C</b> in the main window are now shown in full. A marker just placed showed its letter cut in half by the upper edge of the chart.</li>
               <li><b>The guide (? button)</b> no longer asks for PUT/GET for the S7comm-Plus mode, which does not need it, and its English was read again from beginning to end.</li>

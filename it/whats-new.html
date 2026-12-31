@@ -104,7 +104,7 @@
     <div class="wrap">
     <p class="crumb"><a href="./">PVR</a> / <b>Novità</b></p>
       <h1>Novità di PVR 3.3.0</h1>
-      <p class="lead">28 dicembre 2026. Si installa sopra la versione che hai: registrazioni, impostazioni e licenza restano. Lo stesso elenco si apre dal programma: ? → Documents…</p>
+      <p class="lead">31 dicembre 2026. Si installa sopra la versione che hai: registrazioni, impostazioni e licenza restano. Lo stesso elenco si apre dal programma: ? → Documents…</p>
       <p style="margin:26px 0 0"><a class="btn" href="download.html"><span>Scarica PVR 3.3.0</span></a></p>
     </div>
   </section>
@@ -116,7 +116,7 @@
           <h2>In questa pagina</h2>
           <ol>
             <li><a href="#n1"><span>3.3.0 · Drive elettrici (PRO)</span></a></li>
-            <li><a href="#n2"><span>3.3.0 · Un altro PC, e più registrazioni insieme</span></a></li>
+            <li><a href="#n2"><span>3.3.0 · Un altro PC, e più registrazioni insieme (PRO)</span></a></li>
             <li><a href="#n3"><span>3.3.0 · La dashboard web</span></a></li>
             <li><a href="#n4"><span>3.3.0 · Versioni nuove, e come scriverci</span></a></li>
             <li><a href="#n5"><span>3.3.0 · PVR SCADA Server</span></a></li>
@@ -136,7 +136,7 @@
             <ul>
               <li><b>PVR legge i drive, senza passare dal PLC.</b> Si scrive l'indirizzo IP: velocità, corrente, coppia, temperature, parole di stato e ogni altro parametro diventano canali come quelli di un PLC, con grafici, trigger, formule, registrazione e analisi. PVR legge soltanto: non ha nessuna funzione che scriva un parametro, un comando o una velocità.</li>
               <li><b>Basta l'indirizzo.</b> Con Mode su Automatic PVR capisce se risponde un PLC o un drive, e quale. In S7 setup si può comunque impostare tutto a mano: scegliendo PLC si vedono solo le voci del PLC, scegliendo Drive solo quelle del drive.</li>
-              <li><b>ABB, tutte le serie più diffuse.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, e le precedenti ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR riconosce la serie dai parametri del drive e mostra l'elenco intero di quella serie, con nome, unità e significato. Il modulo di rete del drive deve essere su Modbus/TCP, oppure serve un gateway sulla porta seriale.</li>
+              <li><b>ABB, tutte le serie più diffuse.</b> ACS880, ACS580, ACS480, ACS380, ACS180, ACH580, ACQ580, ACS530, e le precedenti ACS850, ACQ810, ACSM1, ACS355, ACS310, ACS550, ACH550, ACS800, DCS800, DCS550. PVR riconosce la serie dai parametri del drive e mostra l'elenco intero di quella serie, con nome, unità e significato. Il modulo di rete del drive deve essere su Modbus/TCP, oppure serve un gateway sulla porta seriale. Non cambiare il modulo di un drive comandato da un PLC: il PLC perderebbe il drive.</li>
               <li><b>SINAMICS.</b> Dalla loro porta di rete, con l'elenco dei parametri che quel drive ha davvero. Di un S120 si vedono insieme l'unità di controllo, l'alimentatore e tutti gli assi.</li>
               <li><b>Altri costruttori.</b> Danfoss, Schneider, Yaskawa, Rockwell e molti altri con Modbus/TCP, dalla porta di rete del drive o, per molti modelli, dalla porta seriale con un gateway Modbus. Per dodici serie (tra cui Danfoss VLT e VACON 100, WEG, Hitachi, Inovance, LS) l'elenco ha da circa 150 a 1800 parametri. Per un drive che PVR non conosce si scrivono i numeri di registro del suo manuale.</li>
               <li><b>La scala la prende dal drive.</b> Le serie ABB attuali danno quasi ogni valore due volte, a 32 e a 16 bit: PVR le confronta, e se il drive usa una scala diversa dal manuale la trova da solo; se non può deciderlo, dice di guardare il pannello.</li>
@@ -148,9 +148,9 @@
             </ul>
           </article>
           <article class="doc-sec" id="n2">
-            <h2><span>3.3.0 · Un altro PC, e più registrazioni insieme</span></h2>
+            <h2><span>3.3.0 · Un altro PC, e più registrazioni insieme (PRO)</span></h2>
             <ul>
-              <li><b>Ogni PC fa da server.</b> Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali. Ne scegli una e la tua finestra Live ci lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP. La registrazione resta su quel PC e non si ferma mai perché qualcuno arriva, se ne va o perde la rete. È spento finché quel PC non imposta una password; il collegamento è cifrato e la password non viaggia mai.</li>
+              <li><b>Ogni PC fa da server.</b> Scrivi l'indirizzo di un PC che sta registrando: PVR mostra quante registrazioni sta facendo e quali. Ne scegli una e la tua finestra Live ci lavora come se fossi lì: segnali aggiunti e tolti, grafici, analisi, trigger, STOP. La registrazione resta su quel PC e non si ferma mai perché qualcuno arriva, se ne va o perde la rete. Servono la stessa versione di PVR e una licenza PRO su tutti e due i PC. È spento finché quel PC non imposta una password; il collegamento è cifrato e la password non viaggia mai. Le registrazioni da un server OPC UA non sono nell'elenco: le mostra la pagina web.</li>
               <li><b>La pagina web fa scegliere.</b> Con più PLC, drive o registrazioni c'è un pulsante per ognuno. Ogni pagina tiene la sua scelta e i suoi segnali: aprine una per il PLC e una per il drive, e salva i loro indirizzi.</li>
               <li><b>Una registrazione rimasta senza finestra</b> è anche lei sulla pagina web, e si può fermare da lì.</li>
               <li><b>Registrazioni nuove su quel PC.</b> Dalla tua finestra avvii anche una registrazione nuova su quel PC: scegli il PLC o il drive, quel PC lo legge e scrive il file, con la sua licenza e nella sua cartella.</li>
@@ -200,6 +200,9 @@
               <li><b>Un file di registrazione cancellato, o troncato, mentre la sua cartella non accettava scritture</b> non trattiene più i file che vengono dopo.</li>
               <li><b>Un PC con la memoria quasi piena non lascia più indietro PVR.</b> Con un altro programma pesante in funzione la finestra rispondeva, ma per secondi, a volte per minuti, i canali nuovi non venivano letti, i valori sullo schermo stavano fermi e un nome appena cambiato poteva mancare nel file. Ora questo lavoro ha sempre il suo turno entro un terzo di secondo, e PVR aspetta anche un processo lento a partire.</li>
               <li><b>Il riquadro ACQUISITION</b> nel primo secondo dopo un nuovo collegamento poteva mostrare una frequenza negativa. Valeva anche per i PLC.</li>
+              <li><b>«Same range on every scale» tiene in vista tutte le tracce.</b> Nella vista Chart della finestra Live, due secondi dopo averlo scelto, l'intervallo del segnale più tranquillo poteva passare a tutte le scale della corsia, e le altre tracce uscivano dal grafico. Nelle finestre di dettaglio e nei grafici di una registrazione lo faceva un Fit sì e uno no, e un segnale senza valori, o sempre a 0, imponeva −10…10 agli altri. Ora un solo intervallo li contiene tutti. La scelta resta quando un segnale viene tolto dalla corsia, e Ctrl+Z annulla anche «Align the zeros».</li>
+              <li><b>Una finestra Live chiusa è chiusa davvero, qualunque cosa stesse facendo.</b> Chiusa mentre apriva una registrazione in corso, si collegava, cercava un nome fra i blocchi, o subito dopo START REC, poteva andare avanti senza farsi vedere: quella registrazione non veniva proposta a un'altra finestra, il PLC aveva una connessione in meno e il PC non andava più in sospensione da solo finché non si chiudeva PVR. I file registrati non ne hanno mai risentito. Una finestra di analisi chiusa mentre resta aperta una finestra Live ora restituisce la memoria delle sue registrazioni.</li>
+              <li><b>Un'esportazione CSV fermata non lascia un file a metà.</b> Il file prende il nome scelto solo quando è intero, e uno già presente resta com'era fino a quel momento. Chiudere la finestra durante un'esportazione prima chiede.</li>
               <li><b>La finestra «?» dell'editor delle formule</b> mostrava ancora le funzioni di una versione precedente: finestre in campioni invece che in secondi, e qualche parola in italiano. Una formula copiata da lì dava altri numeri. Ora l'elenco viene dal motore stesso, con tutte le 175 funzioni, e ogni esempio è provato.</li>
               <li><b>Le lettere dei marker A, B e C</b> nella finestra principale si vedono intere. Un marker appena messo aveva la lettera tagliata a metà dal bordo superiore del grafico.</li>
               <li><b>La guida (pulsante ?)</b> non chiede più PUT/GET per il modo S7comm-Plus, a cui non serve, e il suo inglese è stato riletto da capo a fondo.</li>

@@ -1,28 +1,28 @@
 {
   "product": "PVR",
   "version": "3.3.0",
-  "date": "2026-12-28",
+  "date": "2026-12-31",
   "page": "https://www.processvaluerecorder.com/",
   "news": [
     "PVR reads drives, without going through the PLC.",
     "The address is enough.",
     "ABB, all the common ranges.",
-    "Every PC a server.",
+    "Any PC can be a server.",
     "The web page lets you choose.",
-    "PVR says when there is a new version.",
-    "Update, in one press.",
+    "Every sample on the chart.",
+    "Find a signal.",
     "Corrections: see the whole list on the site."
   ],
   "setups": {
     "windows10": {
       "url": "https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0.exe",
-      "size": 85649419,
-      "sha256": "c38655703632d1e330f486c51f40a07622df856e5ea3fb4ede98c03576f08f2f"
+      "size": 86452810,
+      "sha256": "7387cb43decec88053be9ee4d3541fe581d95b93c1bce55c58c4d347917b9be1"
     },
     "windows7": {
       "url": "https://github.com/leo25122/pvr-site/releases/download/v3.3.0/PVR_Setup_v3.3.0_Windows7.exe",
-      "size": 150148153,
-      "sha256": "ca8760ea38f36db295cf7f3feb7bbaa88234a2bcbb2d6f0aadf7f24992eaee77"
+      "size": 151293760,
+      "sha256": "0beb108c23efd65ca08c06598e0a2e9e503c99290feaf97fbd8454489a8d29fa"
     }
   }
 }

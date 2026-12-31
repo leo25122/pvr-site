@@ -36,7 +36,10 @@ Leonardo Dogariu ("the Owner"), you ("the Licensee") accept these terms.
    machines and people. The Licensee decides which tags may be written, by whom
    and with which limits, trains its operators, and bears every consequence of
    values written through the Software. The Software keeps a register of every
-   write; the Licensee must keep it available for its own checks.
+   write; the Licensee must keep it available for its own checks. An electric
+   drive is only read, never written, and only after a person has read the warning
+   and agreed: some drives take a reading for a message of the PLC that commands
+   them. Whether a drive in service may be read is decided by the Licensee.
 6. NETWORK SECURITY. The Software serves web pages on the network. The Licensee
    is responsible for running it on a protected network, for using HTTPS and
    strong passwords, for managing user accounts, and for never exposing it to the
@@ -98,7 +101,11 @@ queste condizioni.
    persone. Il Licenziatario decide quali tag possono essere scritti, da chi e con
    quali limiti, forma i propri operatori e risponde di ogni conseguenza dei valori
    scritti tramite il Software. Il Software tiene un registro di ogni scrittura; il
-   Licenziatario deve mantenerlo disponibile per le proprie verifiche.
+   Licenziatario deve mantenerlo disponibile per le proprie verifiche. Un drive
+   elettrico si legge soltanto, non si scrive mai, e solo dopo che una persona ha
+   letto l'avviso e acconsentito: alcuni drive prendono una lettura per un messaggio
+   del PLC che li comanda. Se un drive in servizio si può leggere lo decide il
+   Licenziatario.
 6. SICUREZZA DI RETE. Il Software serve pagine web sulla rete. Il Licenziatario è
    responsabile di eseguirlo su una rete protetta, di usare HTTPS e password
    robuste, di gestire gli account degli utenti e di non esporlo mai a internet

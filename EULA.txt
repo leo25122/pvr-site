@@ -21,7 +21,10 @@ Leonardo Dogariu ("the Owner"), you ("the Licensee") accept these terms.
    access; always agree its use in advance with the plant owner; never use it to
    acquire or disclose third-party data. The Licensee is solely responsible for
    the use of the Software and for compliance with applicable law.
-5. READ-ONLY. The Software only reads and never writes to the PLC.
+5. READ-ONLY. The Software only reads and never writes to the PLC or to an electric
+   drive. Some drives take a reading for a message of the PLC that commands them:
+   the Software says so and asks before it reads. Whether a drive in service may be
+   read is decided by the person responsible for the plant.
 6. NO WARRANTY. The Software is provided "as is", without warranty of any kind.
 7. LIABILITY. To the maximum extent permitted by law, the Owner is not liable for
    indirect or consequential damages, or loss of data, production or profit.
@@ -33,8 +36,10 @@ Leonardo Dogariu ("the Owner"), you ("the Licensee") accept these terms.
    available as stated in THIRD-PARTY-NOTICES.
 9. GOVERNING LAW: Italy.
 
-Siemens, SIMATIC, S7, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value Recorder is an
-independent product and is not affiliated with, sponsored or endorsed by Siemens AG.
+Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 and PLCSIM are trademarks of Siemens AG. Process Value
+Recorder is an independent product and is not affiliated with, sponsored or endorsed by Siemens AG. ABB, and the
+names of other makers of drives and of their products, are trademarks of their owners: they are named only to
+say which devices can be read. The product is not affiliated with, sponsored or endorsed by them.
 
 =============================================================================
 ITALIANO
@@ -56,7 +61,10 @@ Installando o usando PVR ("il Software"), opera di Leonardo Dogariu
    iscritto; concordane sempre l'utilizzo in anticipo con il titolare dell'impianto;
    non usarlo mai per acquisire o divulgare dati altrui. Il Licenziatario e' l'unico
    responsabile dell'uso del Software e del rispetto delle norme applicabili.
-5. SOLA LETTURA. Il Software legge soltanto e non scrive mai sul PLC.
+5. SOLA LETTURA. Il Software legge soltanto e non scrive mai sul PLC né su un drive
+   elettrico. Alcuni drive prendono una lettura per un messaggio del PLC che li
+   comanda: il Software lo dice e chiede prima di leggere. Se un drive in servizio
+   si può leggere lo decide il responsabile dell'impianto.
 6. NESSUNA GARANZIA. Il Software e' fornito "cosi' com'e'", senza garanzie.
 7. RESPONSABILITA'. Nei limiti di legge, il Titolare non risponde di danni indiretti
    o consequenziali, ne' di perdita di dati, produzione o profitto.
@@ -68,5 +76,7 @@ Installando o usando PVR ("il Software"), opera di Leonardo Dogariu
    modifiche. Il suo codice sorgente e' disponibile come indicato in THIRD-PARTY-NOTICES.
 9. LEGGE APPLICABILE: italiana.
 
-Siemens, SIMATIC, S7, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è un
-prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG.
+Siemens, SIMATIC, S7, SINAMICS, TIA Portal, STEP 7 e PLCSIM sono marchi di Siemens AG. Process Value Recorder è
+un prodotto indipendente e non è affiliato, sponsorizzato né approvato da Siemens AG. ABB, e i nomi degli altri
+costruttori di azionamenti e dei loro prodotti, sono marchi dei rispettivi titolari: sono citati solo per dire
+quali apparecchi si possono leggere. Il prodotto non è affiliato, sponsorizzato né approvato da loro.
